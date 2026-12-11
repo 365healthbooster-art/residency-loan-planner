@@ -88,7 +88,7 @@ svg{max-width:100%}
 .rtool .btn.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
 #rscale{overflow:hidden}#rwrap{width:210mm;transform-origin:top left}
 @page{size:A4 portrait;margin:0}
-@media print{html,body{background:#fff!important}.nav,.tabs,.panel:not(#p-rep),.rtool,#rhid,#toast,.rhint,main>footer{display:none!important}.wrap{padding:0!important;max-width:none!important}#rscale{height:auto!important;overflow:visible!important}#rwrap{transform:none!important;width:auto!important}#rpages .pg{margin:0!important;box-shadow:none!important;break-after:page}#rpages .pg:last-child{break-after:auto}#rpages .tools{display:none!important}#rpages .blk{outline:none!important}}
+@media print{html,body{margin:0!important;padding:0!important;width:210mm!important;background:#fff!important;color:#101828!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}.app,.main,.content{display:block!important;width:210mm!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important}.side,.top,footer,.rtool,#rhid,#toast,.rhint,.panel:not(#p-rep){display:none!important}#p-rep{display:block!important;width:210mm!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important}#rscale{height:auto!important;overflow:visible!important}#rwrap{transform:none!important;transform-origin:top left!important;width:210mm!important}#rpages{width:210mm!important;margin:0!important;padding:0!important}#rpages .pg{width:210mm!important;height:297mm!important;margin:0!important;padding:11mm 12mm 9mm!important;box-shadow:none!important;overflow:hidden!important;break-after:page!important;page-break-after:always!important}#rpages .pg:last-child{break-after:auto!important;page-break-after:auto!important}#rpages .tools{display:none!important}#rpages .blk{outline:none!important}}
 /* ===== [V8] dashboard design system ===== */
 :root{--bg:#f4f7fc;--bg2:#f1f4fa;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e5eaf3;--acc:#2563eb;--acc2:#e8f0ff;--pos:#0f8a5f;--neg:#d92d20;--on:#fff;--c1:#2563eb;--c2:#0f8a5f;--c3:#d97706;--c4:#d92d20;--c5:#7c3aed;--sh:0 1px 2px rgba(15,23,42,.04),0 12px 28px -14px rgba(15,23,42,.16);--glass:rgba(255,255,255,.86);--grid:#c9d3e6}
 :root[data-theme=light]{--bg:#f4f7fc;--bg2:#f1f4fa;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e5eaf3;--acc:#2563eb;--acc2:#e8f0ff;--pos:#0f8a5f;--neg:#d92d20;--on:#fff;--c1:#2563eb;--c2:#0f8a5f;--c3:#d97706;--c4:#d92d20;--c5:#7c3aed;--sh:0 1px 2px rgba(15,23,42,.04),0 12px 28px -14px rgba(15,23,42,.16);--glass:rgba(255,255,255,.86);--grid:#c9d3e6}
@@ -724,7 +724,7 @@ async function exportPDF(){try{if(TAB!=='rep')showTab('rep');ensureReport();toas
   const jp=[];for(const pg of $('rpages').querySelectorAll('.pg'))jp.push(await raster(pg));
   const a=document.createElement('a');a.href=URL.createObjectURL(makePDF(jp));a.download='Residency_Loan_Report.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(tr('PDF downloaded'))
  }catch(e){toast(tr('Direct download is not available in this browser. Opening the print dialog: choose Save as PDF.'));setTimeout(()=>window.print(),500)}}
-function printReport(){exportPDF()}
+function printReport(){if(TAB!=='rep')showTab('rep');ensureReport();window.print()}
 
 /* ===== tabs and language ===== */
 const TABS=['dash','plan','pay','cmp','rep'];
