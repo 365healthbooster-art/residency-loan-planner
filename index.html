@@ -709,8 +709,7 @@ async function raster(pg){
  const W=pg.offsetWidth,H=pg.offsetHeight;c.style.width=W+'px';c.style.height=H+'px';
  const css=$('rcss').textContent+'\n.pg{width:'+W+'px!important;height:'+H+'px!important;margin:0!important;box-shadow:none!important}.pg .pb{overflow:hidden!important}.pg svg{max-width:100%;height:auto;overflow:visible!important}';
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><foreignObject x="0" y="0" width="${W}" height="${H}"><div xmlns="http://www.w3.org/1999/xhtml"><style>${css}</style>${new XMLSerializer().serializeToString(c)}</div></foreignObject></svg>`;
- const img=new Image();img.onload=()=>{try{const S=2,cv=document.createElement('canvas');cv.width=W*S;cv.height=H*S;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.scale(S,S);x.drawImage(img,0,0,W,H);res({d:cv.toDataURL('image/jpeg',.96),w:cv.width,h:cv.height})}catch(e){rej(e)}};img.onerror=()=>rej(new Error('render'));
- img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
+ const img=new Image();const svgUrl=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));img.onload=()=>{URL.revokeObjectURL(svgUrl);try{const S=2,cv=document.createElement('canvas');cv.width=W*S;cv.height=H*S;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.scale(S,S);x.drawImage(img,0,0,W,H);res({d:cv.toDataURL('image/jpeg',.96),w:cv.width,h:cv.height})}catch(e){rej(e)}};img.onerror=()=>{URL.revokeObjectURL(svgUrl);rej(new Error('render'))};img.src=svgUrl})}
 function makePDF(jp){const enc=new TextEncoder(),parts=[],off=[];let len=0;const add=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length};
  const obj=(n,body,stream)=>{off[n]=len;add(`${n} 0 obj\n${body}\n`);if(stream){add('stream\n');add(stream);add('\nendstream\n')}add('endobj\n')};
  const N=jp.length,PW=595.28,PH=841.89;add('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');
@@ -720,10 +719,10 @@ function makePDF(jp){const enc=new TextEncoder(),parts=[],off=[];let len=0;const
   obj(p+2,`<</Type/XObject/Subtype/Image/Width ${j.w}/Height ${j.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${bin.length}>>`,bin)});
  const x=len,tot=3+N*3;add(`xref\n0 ${tot}\n0000000000 65535 f \n`);for(let i=1;i<tot;i++)add(String(off[i]).padStart(10,'0')+' 00000 n \n');
  add(`trailer\n<</Size ${tot}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
-async function exportPDF(){try{if(TAB!=='rep')showTab('rep');ensureReport();toast(tr('Preparing PDF…'));await new Promise(r=>setTimeout(r,80));
+async function exportPDF(){const pdfTab=window.open('about:blank','_blank');try{if(TAB!=='rep')showTab('rep');ensureReport();toast(tr('Preparing PDF…'));await new Promise(r=>setTimeout(r,80));
   const jp=[];for(const pg of $('rpages').querySelectorAll('.pg'))jp.push(await raster(pg));
-  const a=document.createElement('a');a.href=URL.createObjectURL(makePDF(jp));a.download='Residency_Loan_Report.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(tr('PDF downloaded'))
- }catch(e){toast(tr('Direct download is not available in this browser. Opening the print dialog: choose Save as PDF.'));setTimeout(()=>window.print(),500)}}
+  const pdfUrl=URL.createObjectURL(makePDF(jp));if(pdfTab&&!pdfTab.closed){pdfTab.location.href=pdfUrl;toast(tr('PDF ready — use the viewer download button to save it'))}else{const a=document.createElement('a');a.href=pdfUrl;a.download='Residency_Loan_Report.pdf';a.target='_blank';document.body.appendChild(a);a.click();a.remove();toast(tr('PDF ready — if it opens in a viewer, use its download button'))}setTimeout(()=>URL.revokeObjectURL(pdfUrl),120000)
+ }catch(e){if(pdfTab&&!pdfTab.closed)pdfTab.close();toast(tr('PDF download failed. Opening the print dialog: choose Save as PDF.'));setTimeout(()=>window.print(),500)}}
 function printReport(){if(TAB!=='rep')showTab('rep');ensureReport();window.print()}
 
 /* ===== tabs and language ===== */
