@@ -67,7 +67,6 @@ footer{color:var(--mut);font-size:12.5px;margin:8px 4px}
 h3{font-size:14px;margin:14px 0 4px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90%;text-align:center}#toast.show{opacity:1}
 
-
 /* ===== [V7] language switch, tabs, charts, compare tab ===== */
 :root{--c1:#1d4ed8;--c2:#0f8a5f;--c3:#d97706;--c4:#d92d20;--c5:#7c3aed}
 @media(prefers-color-scheme:dark){:root{--c1:#6e9bff;--c2:#34d399;--c3:#fbbf24;--c4:#ff7a6e;--c5:#a78bfa}}
@@ -196,7 +195,7 @@ footer{margin:6px 2px 0}
 
 .tl2{display:none}@media(max-width:760px){.tl2{display:inline}}
 
-/* Stable scrolling and the independent comparison workspace */
+/* Stable scrolling */
 html{scroll-behavior:auto;scrollbar-gutter:stable}
 body{overflow-x:hidden;overflow-anchor:none}
 .app,.main{min-width:0;min-height:100vh}
@@ -204,181 +203,16 @@ body{overflow-x:hidden;overflow-anchor:none}
 .top{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
 .content{overflow-anchor:none}
 .mrow{grid-template-columns:minmax(0,1fr)}
-.cp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.cp-editor{min-width:0;border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--bg2)}
-.cp-editor h3{font-size:16px;margin:0 0 10px}
-.cp-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.cp-field{min-width:0;margin:4px 0}
-.cp-field label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}
-.cp-field input,.cp-field select{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:8px 9px;min-height:39px;font:inherit;font-size:14px}
-.cp-fees{margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow-x:auto;background:var(--card)}
-.cp-fees table{font-size:12px;white-space:nowrap}
-.cp-compare-table{table-layout:fixed;white-space:normal}.cp-compare-table th,.cp-compare-table td{white-space:normal;overflow-wrap:anywhere}
-.cp-fees th,.cp-fees td{padding:6px 5px}
-.cp-fees input{width:112px;max-width:100%;min-width:72px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);padding:6px 5px;text-align:right;font:inherit;font-size:13px}
-.cp-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px}
-.cp-result{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:var(--sh);min-width:0}
-.cp-result h3{margin:0 0 8px;font-size:16px}
-.cp-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.cp-kpi{background:var(--bg2);border-radius:10px;padding:8px}
-.cp-kpi small{display:block;color:var(--mut);font-size:10.5px;line-height:1.3}
-.cp-kpi b{display:block;font-size:16px;overflow-wrap:anywhere}
-.cp-assumption{line-height:1.5;margin:8px 4px 18px}
-@media(max-width:760px){.side{height:auto;align-self:auto}.cp-grid,.cp-summary{grid-template-columns:1fr}.cp-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.nv{min-width:0}.nv span{font-size:9.5px}}
-@media(max-width:390px){.cp-fields{grid-template-columns:1fr}.cp-kpis{grid-template-columns:1fr 1fr}}
-
-@media(max-width:760px){.side{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--card)}}
-
-/* Full-engine comparison editor popup and print-safe charts */
-.cp-modal[hidden]{display:none!important}
-.cp-modal{position:fixed;inset:0;z-index:1000;background:rgba(6,13,26,.62);display:flex;align-items:center;justify-content:center;padding:14px}
-.cp-dialog{width:min(1280px,100%);max-height:min(94vh,980px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 80px #0005;padding:16px;overscroll-behavior:contain}
-.cp-modal-head{position:sticky;top:-16px;z-index:3;margin:-16px -16px 12px;padding:14px 16px;background:var(--card);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.cp-modal-head h2{margin:0 0 3px;font-size:19px}.cp-modal-head .note{margin:0}
-.cp-modal-tools{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
-.cp-modal-foot{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
-.cp-editor{min-width:0;border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--bg2)}
-.cp-editor h3{font-size:16px;margin:0 0 8px}.cp-editor h4{font-size:13px;margin:12px 0 5px;color:var(--ink)}
-.cp-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.cp-field{min-width:0;margin:4px 0}.cp-field label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}
-.cp-field input,.cp-field select{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:8px 9px;min-height:38px;font:inherit;font-size:13px}
-.cp-field small{display:block;color:var(--mut);font-size:10.5px;line-height:1.35;margin-top:3px}
-.cp-checks{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0}.cp-check{display:flex;gap:7px;align-items:center;font-size:12px;font-weight:600}.cp-check input{width:17px;height:17px;flex:none}
-.cp-editor .sem{background:var(--card);margin:7px 0}.cp-editor .sem summary{font-size:13px}.cp-editor .sem .cp-fields{padding:0 10px 10px}
-.cp-editor .cp-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.cp-auto{font-size:11px;padding:2px 5px;border:0;background:none;color:var(--acc);cursor:pointer}
-.cp-lumps{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px;margin-top:8px}.cp-lump-row{display:grid;grid-template-columns:1fr 1.5fr auto;gap:7px;align-items:end;margin:4px 0}
-.cp-result .cp-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.cp-kpi b{font-size:15px}
-.cp-help{margin:0 0 14px}.cp-help p{margin:4px 0 0}
-.cp-compare-table{table-layout:fixed;white-space:normal}.cp-compare-table th,.cp-compare-table td{white-space:normal;overflow-wrap:anywhere;vertical-align:top}
-.cp-compare-table th{font-size:11px}.cp-compare-table td{font-size:11px}
-#cp-main-chart svg,#cp-emi-chart svg,#cp-prepay-chart svg,#cp-tenure-interest-chart svg,#cp-fee-chart svg,#cp-int-chart svg,#cp-balance-chart svg,#cp-stage-chart svg{max-width:100%;height:auto}
-.cp-modal-open{overflow:hidden}
-@media(max-width:760px){.cp-grid,.cp-summary{grid-template-columns:1fr}.cp-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.cp-result .cp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cp-modal{padding:5px;align-items:flex-start}.cp-dialog{max-height:99vh;padding:11px;border-radius:13px}.cp-modal-head{top:-11px;margin:-11px -11px 10px;padding:11px}.cp-lump-row{grid-template-columns:1fr 1fr auto}}
-
-/* Compare-plan product polish: calm hierarchy, focused charts and clear export controls */
-.cp-hero{align-items:flex-end;gap:18px}.cp-eyebrow{font-size:10px;letter-spacing:.13em;font-weight:800;color:var(--acc);margin-bottom:5px}.cp-actions{display:flex;gap:8px;flex-wrap:wrap}.cp-help{display:flex;align-items:flex-start;gap:12px;padding:15px 17px;border-color:color-mix(in srgb,var(--acc) 18%,var(--line));background:linear-gradient(110deg,color-mix(in srgb,var(--acc) 5%,var(--card)),var(--card))}.cp-help-icon{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--acc);color:white;font-size:20px;font-weight:700}.cp-help b{font-size:14px}.cp-help p{max-width:850px}.cp-summary{gap:14px}.cp-result{box-shadow:none;border-radius:13px;padding:16px}.cp-result h3{font-size:15px;padding-bottom:9px;border-bottom:1px solid var(--line)}.cp-kpi{padding:10px;border:1px solid var(--line);background:var(--bg2)}.cp-kpi b{font-variant-numeric:tabular-nums}.cp-chart-section{padding:18px}.cp-section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px}.cp-section-head h2{margin:0}.cp-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cp-chart-grid .cc{min-width:0;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}.cp-chart-grid .cc h3{font-size:13px;margin:0 0 10px}.cp-chart-primary{grid-column:1/-1}.cp-chart-grid svg{width:100%;height:auto;display:block}.cp-compare-table{font-variant-numeric:tabular-nums}.cp-export-modal[hidden]{display:none!important}.cp-export-modal{position:fixed;inset:0;z-index:1100;background:#071426a8;display:grid;place-items:center;padding:16px}.cp-export-dialog{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 24px 80px #0005}.cp-export-dialog .cp-modal-head{position:static;margin:-18px -18px 14px;padding:16px 18px}.cp-export-options{display:grid;gap:8px}.cp-export-options label{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:11px;cursor:pointer}.cp-export-options label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 5%,var(--card))}.cp-export-options input{width:17px;height:17px;margin:2px 0 0;accent-color:var(--acc)}.cp-export-options b,.cp-export-options small{display:block}.cp-export-options b{font-size:13px}.cp-export-options small{font-size:11px;color:var(--mut);margin-top:2px}.cp-export-footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.cp-export-dialog>.note{margin:10px 0 0;font-size:11px}
-@media(max-width:760px){.cp-hero{align-items:flex-start;flex-direction:column}.cp-actions{width:100%}.cp-actions button{flex:1}.cp-chart-grid{grid-template-columns:1fr}.cp-chart-primary{grid-column:auto}.cp-export-footer>*{width:100%}}
-/* Simplified Compare Plan workspace */
-.cp-hero{align-items:flex-end;gap:22px;margin-bottom:16px}
-.cp-hero-copy{min-width:0;flex:1}
-.cp-hero .pt{letter-spacing:-.035em}
-.cp-hero .ps{max-width:650px}
-.cp-steps{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:13px;color:var(--mut);font-size:11px;font-weight:650}
-.cp-steps span{display:inline-flex;align-items:center;gap:6px}
-.cp-steps b{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--bg2);border:1px solid var(--line);font-size:10px;color:var(--ink)}
-.cp-steps i{width:24px;height:1px;background:var(--line)}
-.cp-help{margin-bottom:20px;background:var(--card);border-color:var(--line)}
-.cp-plan-overview{margin-bottom:14px}
-.cp-plan-overview>.cp-section-head{margin-bottom:10px}
-.cp-summary{gap:12px;margin:0}
-.cp-result{position:relative;padding:15px 16px;border:1px solid var(--line);background:var(--card);border-radius:13px;box-shadow:none}
-.cp-plan-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
-.cp-plan-title{display:flex;align-items:flex-start;gap:9px;min-width:0}
-.cp-plan-tag{display:grid;place-items:center;min-width:30px;height:30px;border-radius:8px;background:var(--bg2);color:var(--acc);font-size:10px;font-weight:850;letter-spacing:.02em}
-.cp-plan-title h3{font-size:14px;line-height:1.35;margin:0 0 3px;overflow-wrap:anywhere}
-.cp-plan-title small{display:block;color:var(--mut);font-size:10px}
-.cp-edit-small{padding:6px 9px!important;font-size:11px;white-space:nowrap}
-.cp-result .cp-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.cp-kpi{background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:9px 10px;min-width:0}
-.cp-kpi small{font-size:10px;line-height:1.35}
-.cp-kpi b{font-size:16px;line-height:1.35;margin-top:3px;font-variant-numeric:tabular-nums}
-.cp-insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 16px}
-.cp-insight{border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:var(--bg2);min-width:0}
-.cp-insight small{display:block;color:var(--mut);font-size:10px;font-weight:700;margin-bottom:4px}
-.cp-insight b{display:block;font-size:15px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.cp-insight span{display:block;color:var(--mut);font-size:10px;margin-top:3px}
-.cp-chart-section{padding:16px;margin-bottom:14px}
-.cp-section-head{margin-bottom:10px}
-.cp-section-head h2{font-size:17px;letter-spacing:-.02em}
-.cp-chart-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.cp-chart-grid .cc{padding:12px;border-color:var(--line);box-shadow:none}
-.cp-chart-grid .cc h3{font-size:12px;min-height:32px;line-height:1.35}
-.cp-chart-grid svg{width:100%;height:auto;display:block}
-.cp-overview-table-section{padding:16px;margin-bottom:14px}
-.cp-overview-table-section .cp-section-head{margin-bottom:8px}
-.cp-overview-table-section .cp-compare-table{min-width:560px}
-.cp-compare-table{font-variant-numeric:tabular-nums}
-.cp-compare-table th{background:var(--bg2);color:var(--mut);font-size:10px;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
-.cp-compare-table td{font-size:11px;padding:9px 10px;border-bottom:1px solid var(--line);color:var(--ink)}
-.cp-compare-table tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--bg2) 50%,var(--card))}
-.cp-details-section{padding:0;margin-bottom:10px;overflow:hidden}
-.cp-details-section>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;font-size:13px;font-weight:750}
-.cp-details-section>summary::-webkit-details-marker{display:none}
-.cp-details-section>summary:after{content:'＋';font-size:16px;color:var(--acc);margin-left:auto}
-.cp-details-section[open]>summary:after{content:'−'}
-.cp-details-section>summary small{font-size:10px;font-weight:450;color:var(--mut);margin-left:auto}
-.cp-details-section>.tw,.cp-details-section>.cp-assumption{padding:0 16px 14px;margin:0}
-.cp-details-section .cp-compare-table{min-width:760px}
-.cp-assumption{line-height:1.6}
-.cp-modal-toolbar{align-items:center}
-.cp-editor-tabs,.cp-modal-commands{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.cp-editor-tabs .btn{min-width:76px}
-.cp-editor-tabs .btn[aria-selected="true"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--card));color:var(--acc)}
-.cp-grid{grid-template-columns:minmax(0,1fr)}
-.cp-editor[hidden]{display:none!important}
-.cp-export-dialog{width:min(660px,100%);padding:20px}
-.cp-export-dialog .cp-modal-head{margin:-20px -20px 16px;padding:17px 20px}
-.cp-export-dialog .cp-modal-head h2{font-size:20px}
-.cp-export-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cp-export-choice{border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;flex-direction:column;min-width:0;background:var(--card)}
-.cp-export-choice-primary{border-color:color-mix(in srgb,var(--acc) 40%,var(--line));background:color-mix(in srgb,var(--acc) 4%,var(--card))}
-.cp-export-choice-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mut);font-size:9px;font-weight:850;letter-spacing:.11em}
-.cp-export-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bg2);font-size:17px;color:var(--acc)}
-.cp-export-choice h3{font-size:15px;margin:10px 0 5px}
-.cp-export-choice p{font-size:11px;color:var(--mut);line-height:1.5;margin:0 0 13px;min-height:50px}
-.cp-export-choice button{margin-top:auto;width:100%;justify-content:center}
-.cp-export-custom{border:1px solid var(--line);border-radius:11px;margin-top:12px;overflow:hidden}
-.cp-export-custom>summary{list-style:none;padding:12px 13px;cursor:pointer;font-size:12px;font-weight:750}
-.cp-export-custom>summary::-webkit-details-marker{display:none}
-.cp-export-custom>summary:after{content:'＋';float:right;color:var(--acc);font-size:15px}
-.cp-export-custom[open]>summary:after{content:'−'}
-.cp-export-custom>summary small{display:block;font-size:10px;font-weight:450;color:var(--mut);margin-top:2px}
-.cp-export-custom .cp-export-options{padding:0 12px 12px;gap:7px}
-.cp-export-custom .cp-export-options label{padding:9px 10px}
-.cp-export-footer{align-items:center}
-.cp-export-footnote{font-size:10px;color:var(--mut);margin:12px 0 0}
-.cp-export-dialog .cp-eyebrow{margin-bottom:4px}
-@media(max-width:760px){
- .cp-hero{align-items:flex-start;flex-direction:column;gap:14px}
- .cp-actions{width:100%}.cp-actions button{flex:1}
- .cp-steps{gap:6px}.cp-steps i{width:13px}
- .cp-summary{grid-template-columns:1fr}
- .cp-insights{grid-template-columns:1fr}
- .cp-chart-grid{grid-template-columns:1fr}
- .cp-details-section>summary{align-items:flex-start;flex-wrap:wrap}
- .cp-details-section>summary small{width:100%;margin:0 25px 0 0}
- .cp-export-choices{grid-template-columns:1fr}
- .cp-export-choice p{min-height:0}
- .cp-modal-toolbar{align-items:stretch}
- .cp-editor-tabs,.cp-modal-commands{width:100%}
- .cp-editor-tabs>*{flex:1}
- .cp-modal-commands>*{flex:1}
-}
-@media(max-width:390px){.cp-result .cp-kpis{grid-template-columns:1fr 1fr}.cp-steps{font-size:10px}.cp-export-dialog{padding:13px}.cp-export-dialog .cp-modal-head{margin:-13px -13px 12px;padding:13px}}
-
-
-
-/* Small-screen comparison table: turn each measure into a readable two-plan card. */
-@media(max-width:760px){
- #p-cp-plan{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
- .cp-overview-table-section .tw{overflow:visible}
- .cp-overview-table-section .cp-compare-table{min-width:0;width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0 7px}
- .cp-overview-table-section .cp-compare-table thead{display:none}
- .cp-overview-table-section .cp-compare-table tbody{display:grid;gap:2px}
- .cp-overview-table-section .cp-compare-table tbody tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
- .cp-overview-table-section .cp-compare-table tbody td{display:block;min-width:0;border:0;padding:8px 9px;overflow-wrap:anywhere;word-break:break-word;font-size:11px}
- .cp-overview-table-section .cp-compare-table tbody td:first-child{grid-column:1/-1;background:var(--bg2);font-weight:750;border-bottom:1px solid var(--line)}
- .cp-overview-table-section .cp-compare-table tbody td:nth-child(2):before,.cp-overview-table-section .cp-compare-table tbody td:nth-child(3):before{content:attr(data-plan);display:block;color:var(--mut);font-size:9px;font-weight:700;margin-bottom:3px}
-}
+@media(max-width:760px){.side{height:auto;align-self:auto;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--card)}.nv{min-width:0}.nv span{font-size:9.5px}}
 </style>
 <style id="rcss">
 /* A4 report pages: light, self-contained (also used when the page is rasterised for the PDF) */
 .pg{--ink:#101828;--mut:#5b6678;--line:#d6dce7;--acc:#1d4ed8;--acc2:#eef3ff;--card:#fff;--pos:#0f8a5f;--neg:#d92d20;--nav:#0b1f3a;--c1:#1d4ed8;--c2:#0f8a5f;--c3:#d97706;--c4:#d92d20;--c5:#7c3aed;width:210mm;height:297mm;box-sizing:border-box;background:#fff;color:var(--ink);font:11px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Gujarati","Noto Sans Devanagari","Nirmala UI",sans-serif;display:flex;flex-direction:column;padding:11mm 12mm 9mm;position:relative;overflow:hidden;margin:0 auto 14px;box-shadow:0 2px 14px #0003;font-variant-numeric:tabular-nums}
 .pg *{box-sizing:border-box}
 .pg .ph{display:flex;justify-content:space-between;font-size:9px;color:var(--mut);border-bottom:1.5px solid var(--acc);padding-bottom:3px;height:9mm;flex:none}
-.pg .pb{flex:1;overflow:hidden;padding-top:7px}
+.pg .pb{flex:1;overflow:hidden;padding-top:7px;min-height:0}
 .pg .pf{display:flex;justify-content:space-between;font-size:8.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:3px;height:8mm;flex:none}
-.pg .blk{position:relative;margin:0 0 9px}
+.pg .blk{position:relative;margin:0 0 9px;break-inside:avoid}
 .pg .bc{outline:none}
 .pg .tools{display:none;position:absolute;right:0;top:-3px;gap:3px;z-index:3}
 .editing .tools{display:flex!important}.editing .blk{outline:1px dashed #1d4ed8;outline-offset:3px}.editing .bc{cursor:text}
@@ -395,158 +229,12 @@ body{overflow-x:hidden;overflow-anchor:none}
 .pg th{background:#0b1f3a;color:#fff;font-weight:600;padding:3px 4px;text-align:right}
 .pg td{padding:2.5px 4px;text-align:right;border-bottom:1px solid var(--line)}
 .pg th:first-child,.pg td:first-child{text-align:left}.pg tbody tr:nth-child(even) td{background:#f6f8fc}
-.pg .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pg svg{width:100%;height:auto;display:block}.pg svg text{fill:#5b6678;font-size:10px}.pg .g{stroke:#d6dce7}
+.pg .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.pg .g2>div{min-width:0;overflow:hidden}
+.pg svg{width:100%;height:auto;max-height:260px;overflow:visible;display:block}.pg svg text{fill:#5b6678;font-size:10px}.pg .g{stroke:#d6dce7}
 .pg p{margin:3px 0}.pg .n9{font-size:9px;color:var(--mut)}.pg .n9 li{margin:1px 0}.pg ul{margin:3px 0;padding-left:15px}
 .pg .cont h2{display:none}
 .pg .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0}.pg .tile{border:1px solid var(--line);border-radius:6px;padding:5px 7px;background:#f6f8fc}.pg .tile b{display:block;font-size:12px}.pg .tile small{display:block;font-size:8.5px;color:var(--mut)}
-
-/* PDF graph and table legibility */
-.pg .pb{overflow:hidden;min-height:0}
-.pg .blk{break-inside:avoid}
-.pg .g2{align-items:start}
-.pg .g2>div{min-width:0;overflow:hidden}
-.pg svg{width:100%;height:auto;max-height:260px;overflow:visible}
-.pg .cp-compare-table{table-layout:fixed;width:100%;white-space:normal}
-.pg .cp-compare-table th,.pg .cp-compare-table td{white-space:normal;overflow-wrap:anywhere;padding:4px 5px;font-size:8.5px}
-.pg .cp-pdf-chart{display:block;width:100%;margin:4px 0 12px;overflow:visible;break-inside:avoid;page-break-inside:avoid}
-.pg .cp-pdf-chart svg{display:block;width:100%;height:auto;max-height:none;overflow:visible;min-height:0}
-.pg .cp-pdf-chart svg text{font-size:11px}
-.pg .cp-pdf-note{font-size:9px;color:var(--mut);margin:5px 0 8px;line-height:1.4}
-.pg .cp-pdf-note{font-size:9px;color:var(--mut);margin:4px 0}
-.pg .cp-detail th,.pg .cp-detail td{font-size:8px;padding:3px 4px}
-
-/* Dedicated comparison PDF system: clean editorial hierarchy, compact tables, and intentional whitespace */
-.pg.cp-pdf-page{--ink:#152238;--mut:#637188;--line:#dbe3ee;--acc:#2458a6;--nav:#102846;padding:12mm 13mm 10mm;font:10px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Gujarati","Noto Sans Devanagari",sans-serif;color:#152238}
-.pg.cp-pdf-page .ph{height:8mm;border-bottom:1px solid #dbe3ee;padding-bottom:3mm;font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:#53647c}
-.pg.cp-pdf-page .pb{padding-top:6mm}
-.pg.cp-pdf-page .pf{height:8mm;padding-top:3mm;font-size:7.5px;border-top:1px solid #dbe3ee;color:#66758b}
-.pg.cp-pdf-page h1,.pg.cp-pdf-page h2,.pg.cp-pdf-page h3,.pg.cp-pdf-page p{margin-top:0}
-.pg.cp-pdf-page h2{font-size:13px;letter-spacing:-.01em;color:#142a47;border:0;padding:0;margin:0 0 3px}
-.pg.cp-pdf-page h3{font-size:10px;color:#1b3455;margin:0 0 5px}
-.pg.cp-pdf-page .cp-pdf-lead{font-size:9px;color:#637188;line-height:1.5;margin:0 0 13px}
-.pg.cp-pdf-page .cp-pdf-cover{background:#102846;color:#fff;border-radius:12px;padding:18px 20px;margin:0 0 15px}
-.pg.cp-pdf-page .cp-pdf-kicker{font-size:7.5px;font-weight:800;letter-spacing:.17em;color:#b9c9df;margin-bottom:7px}
-.pg.cp-pdf-page .cp-pdf-cover h1{font-size:23px;line-height:1.15;letter-spacing:-.03em;color:#fff;margin:0 0 7px}
-.pg.cp-pdf-page .cp-pdf-cover p{font-size:9px;color:#d8e3f2;margin:0;line-height:1.5}
-.pg.cp-pdf-page .cp-pdf-plan-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
-.pg.cp-pdf-page .cp-pdf-plan{border:1px solid #ffffff40;background:#ffffff0d;border-radius:8px;padding:8px 10px;min-width:0}
-.pg.cp-pdf-page .cp-pdf-plan small{display:block;color:#b9c9df;font-size:7px;font-weight:800;letter-spacing:.1em;margin-bottom:3px}
-.pg.cp-pdf-page .cp-pdf-plan b{display:block;color:#fff;font-size:11px;overflow-wrap:anywhere}
-.pg.cp-pdf-page .cp-pdf-section{margin:0 0 12px}
-.pg.cp-pdf-page .cp-pdf-section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:7px}
-.pg.cp-pdf-page .cp-pdf-section-head p{font-size:8px;color:#748198;margin:0}
-.pg.cp-pdf-page .cp-pdf-measures{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pg.cp-pdf-page .cp-pdf-measure{border:1px solid #dbe3ee;border-radius:8px;background:#fff;padding:9px 10px;min-width:0}
-.pg.cp-pdf-page .cp-pdf-measure>small{display:block;font-size:7px;letter-spacing:.07em;text-transform:uppercase;font-weight:800;color:#6b7890;margin-bottom:6px}
-.pg.cp-pdf-page .cp-pdf-values{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pg.cp-pdf-page .cp-pdf-values span{display:block;font-size:7px;color:#748198;margin-bottom:2px}
-.pg.cp-pdf-page .cp-pdf-values b{font-size:12px;color:#142a47;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.pg.cp-pdf-page .cp-pdf-callout{border-left:3px solid #2458a6;background:#f2f6fc;padding:8px 10px;margin-top:10px;border-radius:0 7px 7px 0;color:#44546c;font-size:8.5px;line-height:1.45}
-.pg.cp-pdf-page .cp-pdf-table{width:100%;border-collapse:collapse;font-size:8.5px}
-.pg.cp-pdf-page .cp-pdf-table th{background:#edf2f8;color:#44546c;text-transform:uppercase;letter-spacing:.045em;font-size:7px;padding:6px 7px;text-align:left;border-bottom:1px solid #dbe3ee}
-.pg.cp-pdf-page .cp-pdf-table td{padding:6px 7px;border-bottom:1px solid #e7edf4;text-align:right;color:#243751;font-size:8px;vertical-align:middle}
-.pg.cp-pdf-page .cp-pdf-table td:first-child{text-align:left;color:#53647c;font-weight:600}
-.pg.cp-pdf-page .cp-pdf-table tbody tr:nth-child(even) td{background:#f8fafd}
-.pg.cp-pdf-page .cp-pdf-chart-grid{display:grid;grid-template-columns:1fr;gap:13px;align-items:start}
-.pg.cp-pdf-page .cp-pdf-chart-card{border:1px solid #dbe3ee;border-radius:9px;padding:10px;min-width:0;overflow:hidden}
-.pg.cp-pdf-page .cp-pdf-chart-card h3{font-size:10px;margin-bottom:3px}
-.pg.cp-pdf-page .cp-pdf-chart-card p{font-size:7.5px;color:#77849a;margin-bottom:6px}
-.pg.cp-pdf-page .cp-pdf-chart-card svg{width:100%;height:auto;max-height:none}
-.pg.cp-pdf-page .cp-pdf-sem-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pg.cp-pdf-page .cp-pdf-sem-card{border:1px solid #dbe3ee;border-radius:8px;padding:8px;min-width:0;background:#fff}
-.pg.cp-pdf-page .cp-pdf-sem-head{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #e7edf4;padding-bottom:5px;margin-bottom:6px}
-.pg.cp-pdf-page .cp-pdf-sem-head b{font-size:9px;color:#142a47}
-.pg.cp-pdf-page .cp-pdf-sem-head span{font-size:7px;color:#748198}
-.pg.cp-pdf-page .cp-pdf-sem-metrics{display:grid;grid-template-columns:1fr 1fr;gap:5px 9px}
-.pg.cp-pdf-page .cp-pdf-sem-metrics small{display:block;font-size:6.6px;color:#748198;margin-bottom:1px}
-.pg.cp-pdf-page .cp-pdf-sem-metrics b{display:block;font-size:8px;color:#243751;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.pg.cp-pdf-page .cp-pdf-moratorium{margin-top:10px;border:1px solid #dbe3ee;border-radius:8px;padding:9px;background:#f8fafd}
-.pg.cp-pdf-page .cp-pdf-moratorium h3{margin-bottom:7px}
-.pg.cp-pdf-page .cp-pdf-moratorium-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.pg.cp-pdf-page .cp-pdf-moratorium-grid small{display:block;font-size:6.8px;color:#748198}
-.pg.cp-pdf-page .cp-pdf-moratorium-grid b{display:block;font-size:8.5px;color:#243751;overflow-wrap:anywhere}
-.pg.cp-pdf-page .cp-pdf-note{font-size:7.5px;color:#748198;line-height:1.45;margin-top:8px}
-
-
-/* Optional what-if controls: independent, reversible scenario overrides */
-.cp-whatif-section{padding:0;margin:0 0 16px;overflow:hidden;border:1px solid var(--line)}
-.cp-whatif-section>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;cursor:pointer}
-.cp-whatif-section>summary::-webkit-details-marker{display:none}
-.cp-whatif-section>summary>span{display:grid;gap:3px}
-.cp-whatif-section>summary b{font-size:13px;color:var(--ink)}
-.cp-whatif-section>summary small,.cp-whatif-section>summary em{font-size:10px;color:var(--mut);font-style:normal;font-weight:450}
-.cp-whatif-section>summary:after{content:'＋';font-size:17px;color:var(--acc);margin-left:auto}
-.cp-whatif-section[open]>summary:after{content:'−'}
-.cp-whatif-note{padding:0 16px 10px;color:var(--mut);font-size:11px;line-height:1.5}
-.cp-whatif-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 16px 16px}
-.cp-whatif-card{border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:13px;min-width:0}
-.cp-whatif-card h3{font-size:13px;margin:0 0 10px}
-.cp-whatif-control{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,.62fr);align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
-.cp-whatif-control:first-of-type{border-top:0}
-.cp-whatif-toggle{display:flex;align-items:flex-start;gap:8px;min-width:0;cursor:pointer}
-.cp-whatif-toggle input{margin:2px 0 0;accent-color:var(--acc)}
-.cp-whatif-toggle b{display:block;font-size:11px;color:var(--ink)}
-.cp-whatif-toggle small{display:block;margin-top:2px;font-size:9px;color:var(--mut);line-height:1.4}
-.cp-whatif-input label{display:block;font-size:9px;color:var(--mut);margin-bottom:4px}
-.cp-whatif-input input{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px 9px;background:var(--card);color:var(--ink);font:inherit;font-size:12px}
-.cp-whatif-input[hidden]{display:none!important}
-.cp-adjustments{display:flex;flex-wrap:wrap;gap:5px;margin:-2px 0 10px}
-.cp-adjustments span{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--bg2);padding:3px 7px;color:var(--mut);font-size:9px;font-weight:650}
-.cp-adjustments .cp-adjustment-active{background:color-mix(in srgb,var(--acc) 8%,var(--card));border-color:color-mix(in srgb,var(--acc) 30%,var(--line));color:var(--acc)}
-#cp-emi-schedule .cp-compare-table{min-width:1040px}
-#cp-emi-schedule .cp-compare-table th,#cp-emi-schedule .cp-compare-table td{font-size:9px;padding:6px 7px;white-space:nowrap}
-@media(max-width:760px){.cp-whatif-grid{grid-template-columns:1fr}.cp-whatif-section>summary{align-items:flex-start;flex-wrap:wrap}.cp-whatif-section>summary em{width:100%;padding-left:1px}.cp-whatif-control{grid-template-columns:minmax(0,1fr) minmax(112px,.6fr)}}
-/* Compact, balanced comparison PDF composition: overview + data + two charts share a page */
-.pg.cp-pdf-page{padding:9mm 11mm 8mm;font-size:9px;line-height:1.35}
-.pg.cp-pdf-page .ph{height:7mm;padding-bottom:2mm;font-size:7px}
-.pg.cp-pdf-page .pb{padding-top:4mm}
-.pg.cp-pdf-page .pf{height:7mm;padding-top:2mm;font-size:7px}
-.pg.cp-pdf-page .cp-pdf-cover{padding:12px 15px;margin:0 0 9px;border-radius:9px}
-.pg.cp-pdf-page .cp-pdf-cover h1{font-size:19px;margin-bottom:4px}
-.pg.cp-pdf-page .cp-pdf-cover p{font-size:8px;line-height:1.35}
-.pg.cp-pdf-page .cp-pdf-kicker{font-size:6.5px;margin-bottom:4px}
-.pg.cp-pdf-page .cp-pdf-plan-pair{margin-top:8px;gap:6px}
-.pg.cp-pdf-page .cp-pdf-plan{padding:6px 8px}
-.pg.cp-pdf-page .cp-pdf-plan b{font-size:9px}
-.pg.cp-pdf-page .cp-pdf-section{margin:0 0 8px}
-.pg.cp-pdf-page .cp-pdf-section-head{margin-bottom:5px}
-.pg.cp-pdf-page .cp-pdf-section-head h2{font-size:11px}
-.pg.cp-pdf-page .cp-pdf-section-head p{font-size:7px}
-.pg.cp-pdf-page .cp-pdf-measures{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-.pg.cp-pdf-page .cp-pdf-measure{padding:6px 7px;border-radius:6px}
-.pg.cp-pdf-page .cp-pdf-measure>small{font-size:6px;margin-bottom:3px}
-.pg.cp-pdf-page .cp-pdf-values{gap:5px}
-.pg.cp-pdf-page .cp-pdf-values span{font-size:5.8px;margin-bottom:1px}
-.pg.cp-pdf-page .cp-pdf-values b{font-size:9px}
-.pg.cp-pdf-page .cp-pdf-callout{padding:5px 7px;margin-top:6px;font-size:7px}
-.pg.cp-pdf-page .cp-pdf-table{font-size:7px}
-.pg.cp-pdf-page .cp-pdf-table th{font-size:6px;padding:3px 5px}
-.pg.cp-pdf-page .cp-pdf-table td{font-size:6.8px;padding:3px 5px}
-.pg.cp-pdf-page .cp-pdf-chart-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:start}
-.pg.cp-pdf-page .cp-pdf-chart-card{padding:7px;border-radius:7px}
-.pg.cp-pdf-page .cp-pdf-chart-card h3{font-size:8px;margin-bottom:2px}
-.pg.cp-pdf-page .cp-pdf-chart-card p{font-size:6px;margin-bottom:3px}
-.pg.cp-pdf-page .cp-pdf-chart-card svg{width:100%;height:auto}
-.pg.cp-pdf-page .cp-pdf-sem-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-.pg.cp-pdf-page .cp-pdf-sem-card{padding:6px;border-radius:6px}
-.pg.cp-pdf-page .cp-pdf-sem-head{padding-bottom:3px;margin-bottom:4px}
-.pg.cp-pdf-page .cp-pdf-sem-head b{font-size:7px}
-.pg.cp-pdf-page .cp-pdf-sem-head span{font-size:6px}
-.pg.cp-pdf-page .cp-pdf-sem-metrics{gap:3px 6px}
-.pg.cp-pdf-page .cp-pdf-sem-metrics small{font-size:5.5px}
-.pg.cp-pdf-page .cp-pdf-sem-metrics b{font-size:6.6px}
-.pg.cp-pdf-page .cp-pdf-moratorium{margin-top:6px;padding:6px}
-.pg.cp-pdf-page .cp-pdf-moratorium h3{font-size:8px;margin-bottom:4px}
-.pg.cp-pdf-page .cp-pdf-moratorium-grid{gap:4px}
-.pg.cp-pdf-page .cp-pdf-moratorium-grid small{font-size:5.5px}
-.pg.cp-pdf-page .cp-pdf-moratorium-grid b{font-size:6.8px}
-.pg.cp-pdf-page .cp-pdf-note{font-size:6.5px;margin-top:5px}
-.pg.cp-pdf-page .cp-pdf-table.cp-pdf-monthly th,.pg.cp-pdf-page .cp-pdf-table.cp-pdf-monthly td{font-size:5.8px;padding:2px 3px}
-.pg.cp-pdf-page .cp-pdf-page-title{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid #dbe3ee}
-.pg.cp-pdf-page .cp-pdf-page-title h2{margin:0;font-size:12px}
-.pg.cp-pdf-page .cp-pdf-page-title p{margin:0;font-size:7px;color:#748198}
-
 </style></head><body>
 <div class="app">
 <aside class="side" id="side">
@@ -556,7 +244,6 @@ body{overflow-x:hidden;overflow-anchor:none}
 <button class="nv" data-tab="plan"><svg viewBox="0 0 24 24"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span data-t>Plan</span></button>
 <button class="nv" data-tab="pay"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-t>Repayment</span></button>
 <button class="nv" data-tab="cmp"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span data-t>Compare</span></button>
-<button class="nv" data-tab="cp-plan"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><path d="M6 8h2M6 12h2M16 8h2M16 12h2"/></svg><span data-t>Compare plan</span></button>
 <button class="nv" data-tab="rep"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span data-t>Report</span></button>
 <div class="sidefoot" data-t>Estimates only. Works offline; nothing leaves your device.</div>
 </aside>
@@ -630,50 +317,6 @@ body{overflow-x:hidden;overflow-anchor:none}
 <section class="card" id="sec-amt"><h2 data-t>Loan amount (fee per semester)</h2><div class="grid2"><div class="cc"><h3 data-t>Borrowed vs covered by savings</h3><div id="cp1"></div></div><div class="cc"><h3 data-t>Monthly EMI</h3><div id="cp2"></div></div></div><div id="cp-b"></div></section>
 <section class="card"><h2 data-t>Semester by semester</h2><div class="grid2"><div class="cc"><h3 data-t>How each fee is funded</h3><div id="cs1"></div></div><div class="cc"><h3 data-t>Interest each semester</h3><div id="cs2"></div></div></div></section>
 <section class="card" id="sec-type"><h2 data-t>Simple vs compound interest</h2><p class="note" id="tyn"></p><div class="cc"><h3 data-t>Extra loan when EMIs start, compared with the cheapest option</h3><div id="cy1"></div></div></section>
-</div>
-
-
-<!-- ================= FULL-ENGINE COMPARE PLAN ================= -->
-<div class="panel cmp" id="p-cp-plan" hidden>
-<div class="ph0 cp-hero"><div class="cp-hero-copy"><div class="cp-eyebrow">EDUCATION FINANCING · DECISION VIEW</div><h1 class="pt" data-t>Compare your options</h1><p class="ps" data-t>Put two colleges or loan structures side by side. Start with the key numbers, then open the details only when you need them.</p><div class="cp-steps" aria-label="Comparison workflow"><span><b>1</b> Set up plans</span><i></i><span><b>2</b> Review differences</span><i></i><span><b>3</b> Export report</span></div></div><div class="pact cp-actions"><button class="tb" id="cpReset" data-t>Reset</button><button class="tb" id="cpOpenEditor" data-t>✎ Edit plans</button><button class="tb pri" id="cpPdf" data-t>↓ Download PDF</button></div></div>
-<div class="cp-help card"><div class="cp-help-icon">↔</div><div><b data-t>Separate inputs. Same calculation method.</b><p class="note" data-t>Plan A and Plan B have independent fees, savings, income, loan terms, interest settings, moratorium and prepayments. Your main Plan is not changed.</p></div></div>
-<details class="card cp-whatif-section" id="cp-whatif-section"><summary><span><b data-t>Optional rate & tenure what-if controls</b><small data-t>Test a different annual rate or repayment tenure for either plan.</small></span><em>Temporary scenario · saved plan inputs stay unchanged</em></summary><div class="cp-whatif-note">Turn on only the adjustments you need. You can apply a rate change, a tenure change, or both — separately for Plan A and Plan B.</div><div class="cp-whatif-grid" id="cp-whatif-controls"></div></details>
-<section class="cp-plan-overview"><div class="cp-section-head"><div><div class="cp-eyebrow">01 · YOUR SCENARIOS</div><h2 data-t>Plan snapshot</h2><p class="note" data-t>Edit either plan to update the figures and comparisons below.</p></div></div><div class="cp-summary" id="cp-summary"></div></section>
-<div class="cp-insights" id="cp-insights" aria-live="polite"></div>
-<section class="card cp-chart-section"><div class="cp-section-head"><div><div class="cp-eyebrow">02 · VISUAL COMPARISON</div><h2 data-t>Two useful views</h2><p class="note" data-t>See how much you need to borrow and what repayment could look like.</p></div></div><div class="cp-chart-grid"><div class="cc"><h3 data-t>Borrowing at key stages</h3><div id="cp-main-chart"></div></div><div class="cc"><h3 data-t>Monthly EMI by repayment period</h3><div id="cp-emi-chart"></div></div></div><div hidden id="cp-prepay-chart"></div><div hidden id="cp-tenure-interest-chart"></div><div hidden id="cp-fee-chart"></div><div hidden id="cp-int-chart"></div><div hidden id="cp-balance-chart"></div><div hidden id="cp-stage-chart"></div></section>
-<section class="card cp-overview-table-section"><div class="cp-section-head"><div><div class="cp-eyebrow">03 · THE NUMBERS</div><h2 data-t>Financial comparison</h2><p class="note" data-t>Key measures in one table, with Plan A and Plan B shown together.</p></div></div><div class="tw" id="cp-table"></div></section>
-<details class="card cp-details-section"><summary><span data-t>Semester-by-semester breakdown</span><small data-t>Open to compare fees, funding, loan drawn and interest for each semester.</small></summary><div class="tw" id="cp-sem-table"></div></details>
-<details class="card cp-details-section"><summary><span data-t>Monthly EMI schedule · first instalment to final payment</span><small data-t>See the total EMI due each month, interest, principal and remaining balance for both plans.</small></summary><div class="tw" id="cp-emi-schedule"></div></details>
-<details class="card cp-details-section"><summary><span data-t>Calculation scope and assumptions</span><small data-t>Open for details about what is included and what is not modelled.</small></summary><p class="note cp-assumption" data-t>Calculation method: this comparison uses the same calculation engine as the main Plan tab. It includes semester-level fees, stipend, expenses, other income, carried savings, other funds, optional loan and savings overrides, course-period interest payments, simple or monthly compound interest, moratorium income and savings, interest capitalisation, each loan's rate and tenure, net or full outstanding EMI base, and optional monthly lump-sum prepayments. Estimates exclude lender fees, subsidies, floating-rate changes and tax benefits.</p></details>
-</div>
-<div class="cp-modal" id="cp-modal" hidden>
- <div class="cp-dialog" role="dialog" aria-modal="true" aria-labelledby="cp-modal-title">
-  <div class="cp-modal-head"><div><h2 id="cp-modal-title" data-t>Edit comparison inputs</h2><p class="note" data-t>All calculation controls from the regular planner are available independently for Plan A and Plan B.</p></div><button class="tb" id="cpClose" aria-label="Close">✕</button></div>
-  <div class="cp-modal-tools cp-modal-toolbar"><div class="cp-editor-tabs" role="tablist" aria-label="Choose a plan to edit"><button type="button" class="btn on" data-cp-edit-tab="0" role="tab" aria-selected="true">Plan A</button><button type="button" class="btn" data-cp-edit-tab="1" role="tab" aria-selected="false">Plan B</button></div><div class="cp-modal-commands"><button class="btn" id="cpCopyAtoB" data-t>Copy Plan A to Plan B</button><button class="btn on" id="cpDone" data-t>Done editing</button></div></div>
-  <div id="cp-editors" class="cp-grid"></div>
-  <div class="cp-modal-foot"><span class="note" data-t>Changes recalculate the graphs and tables immediately. They do not alter your main Plan.</span><button class="tb pri" id="cpDone2" data-t>Close editor</button></div>
- </div>
-</div>
-<div class="cp-export-modal" id="cp-export-modal" hidden>
- <div class="cp-export-dialog" role="dialog" aria-modal="true" aria-labelledby="cp-export-title">
-  <div class="cp-modal-head"><div><div class="cp-eyebrow">PDF EXPORT</div><h2 id="cp-export-title">Choose your report</h2><p class="note">Your comparison download stays separate from the full planner report.</p></div><button class="tb" id="cpExportClose" aria-label="Close">✕</button></div>
-  <div class="cp-export-choices">
-   <section class="cp-export-choice cp-export-choice-primary"><div class="cp-export-choice-top"><span>COMPARISON ONLY</span><span class="cp-export-icon">↔</span></div><h3>Compare Plan PDF</h3><p>Download just this comparison: the key figures and two focused charts. No other planner tabs are included.</p><button class="tb pri" id="cpExportQuick">↓ Download comparison PDF</button></section>
-   <section class="cp-export-choice"><div class="cp-export-choice-top"><span>ALL PLANNER SECTIONS</span><span class="cp-export-icon">▤</span></div><h3>Full planner PDF</h3><p>Open the complete planner report with the main plan, scenario comparisons and report sections.</p><button class="tb" id="cpExportFull">Download full planner PDF</button></section>
-  </div>
-  <details class="cp-export-custom"><summary><span>Customize comparison PDF</span><small>Choose exactly which sections to include.</small></summary>
-   <div class="cp-export-options">
-    <label><input type="checkbox" id="cpExpSummary" checked><span><b>Comparison overview</b><small>Plan names and the key financial measures</small></span></label>
-    <label><input type="checkbox" id="cpExpCharts" checked><span><b>Key charts</b><small>Borrowing stages and monthly EMI by tenure</small></span></label>
-    <label><input type="checkbox" id="cpExpSemesters"><span><b>Semester comparison</b><small>Fees, funding, loan drawn and interest for each semester</small></span></label>
-    <label><input type="checkbox" id="cpExpDetailA"><span><b>Plan A detailed calculation</b><small>Semester-level calculations and moratorium summary</small></span></label>
-    <label><input type="checkbox" id="cpExpDetailB"><span><b>Plan B detailed calculation</b><small>Semester-level calculations and moratorium summary</small></span></label>
-    <label><input type="checkbox" id="cpExpEMI"><span><b>Monthly EMI schedule</b><small>Month-by-month EMI, interest, principal and closing balance; adds pages for long tenures</small></span></label>
-   </div>
-   <div class="cp-export-footer"><span class="note">Only Compare Plan content will be exported.</span><button class="tb pri" id="cpExportSelected">Download customised PDF</button></div>
-  </details>
-  <p class="cp-export-footnote">All figures are estimates based on the inputs currently saved in Compare Plan.</p>
- </div>
 </div>
 
 <!-- ================= PAGE 5: REPORT ================= -->
@@ -905,7 +548,7 @@ function renderDash(){
  $('sched').innerHTML=sched()+'<h3>'+tr('Moratorium period')+'</h3>'+morT()}
 
 /* ===== [V8] jump search (top bar) and theme switch ===== */
-const JUMPS=[['Dashboard','dash',''],['Basics','plan','sec-basics'],['Semester-by-semester plan','plan','sec-sems'],['Repaying after residency','pay','sec-repay'],['EMI amortisation schedule','pay','sec-t6'],['Compare scenarios side by side','cmp',''],['Compare plan','cp-plan',''],['Interest rate','cmp','sec-rate'],['Repayment period','cmp','sec-period'],['Loan amount (fee per semester)','cmp','sec-amt'],['Simple vs compound interest','cmp','sec-type'],['Report','rep',''],['⬇ Download PDF (A4)','pdf','']];
+const JUMPS=[['Dashboard','dash',''],['Basics','plan','sec-basics'],['Semester-by-semester plan','plan','sec-sems'],['Repaying after residency','pay','sec-repay'],['EMI amortisation schedule','pay','sec-t6'],['Compare scenarios side by side','cmp',''],['Interest rate','cmp','sec-rate'],['Repayment period','cmp','sec-period'],['Loan amount (fee per semester)','cmp','sec-amt'],['Simple vs compound interest','cmp','sec-type'],['Report','rep',''],['⬇ Download PDF (A4)','pdf','']];
 function jumpSearch(v){const q=v.trim().toLowerCase(),r=$('qr'),m=JUMPS.map((j,i)=>[i,tr(j[0])]).filter(x=>!q||x[1].toLowerCase().includes(q)||JUMPS[x[0]][0].toLowerCase().includes(q)).slice(0,8);r.innerHTML=m.map(x=>`<button data-jump="${x[0]}">${x[1]}</button>`).join('');r.hidden=!m.length}
 function doJump(i){const j=JUMPS[i];$('qr').hidden=true;$('q').value='';if(j[1]==='pdf'){exportPDF();return}showTab(j[1]);if(j[2])setTimeout(()=>{const e=$(j[2]);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},60)}
 let TH='auto';try{TH=localStorage.getItem('rlp-theme')||'auto'}catch(e){}
@@ -997,7 +640,8 @@ function renderCmp(){
  $('cr1').innerHTML=stackC({cats:rates.map(r=>(r===G.rate?'★':'')+r+'%'),series:[{n:tr('Loan borrowed'),v:rs.map(s=>s.tl),i:0},{n:tr('Total interest'),v:rs.map(s=>s.int),i:3}]});
  $('cr2').innerHTML=barC({cats:rates.map(r=>(r===G.rate?'★':'')+r+'%'),series:[{n:tr('Monthly EMI'),v:rs.map(s=>s.emi)}],pat:rates.map(r=>r===G.rate?1:0)});
  $('cr-b').innerHTML=(dr?badge(tf('Each +1 point of interest adds about {0} to the EMI and {1} to total interest',inr((rs[3].emi-rs[0].emi)/dr),inr((rs[3].int-rs[0].int)/dr)),'r'):'')+badge(tf('Lowest EMI {0} at {1}%',inr(Math.min(...rs.map(s=>s.emi))),rates[rs.findIndex(s=>s.emi===Math.min(...rs.map(q=>q.emi)))]),'g')+badge('★ '+tr('= your current rate'));
- /* B. repayment period with an EMI limit */ const bT=bset(R),cap=G.cap!=null?G.cap:A()[G.n-1].stipend,ce=$('cmpCap');if(document.activeElement!==ce)ce.value=Math.round(cap);
+ /* B. repayment period with an EMI limit */
+ const bT=bset(R),cap=G.cap!=null?G.cap:A()[G.n-1].stipend,ce=$('cmpCap');if(document.activeElement!==ce)ce.value=Math.round(cap);
  const ts=TN.map(y=>{const p=plan(bT,y);return{y,e:p.e,int:costOf(R,p)}}),bi=ts.findIndex(t=>t.e<=cap),L0=ts[0],L1=ts[ts.length-1];
  $('ct1').innerHTML=barC({cats:TN.map(y=>y+tr('y')),series:[{n:tr('Monthly EMI'),v:ts.map(t=>t.e)}],pat:ts.map(t=>t.e>cap?3:0),cap,hi:bi});
  $('ct2').innerHTML=barC({cats:TN.map(y=>y+tr('y')),series:[{n:tr('Total interest'),v:ts.map(t=>t.int)}],pat:ts.map((t,i)=>i===bi?2:3),hi:bi});
@@ -1017,7 +661,7 @@ function renderCmp(){
 }
 
 /* ===== [V7-4/5] A4 REPORT: blocks are packed onto A4 pages; edit mode moves/hides/edits blocks ===== */
-const BT={head:'Title',kpi:'Key figures',story:'Summary',c2:'Funding and EMI charts',c3:'Cost of borrowing',sem:'Semester table',mor:'Moratorium period',loans:'Your loans',opts:'Repayment options',sens:'Rate and interest-type checks',scmp:'Compare rates and repayment periods',scmp2:'Compare fees and semester funding',scmp3:'Compare interest methods',cpv:'Manual comparison charts',cp:'Manual comparison summary',cpsem:'Manual comparison by semester',amy:'EMI schedule by year',amm:'Month-by-month schedule',notes:'Notes'};
+const BT={head:'Title',kpi:'Key figures',story:'Summary',c2:'Funding and EMI charts',c3:'Cost of borrowing',sem:'Semester table',mor:'Moratorium period',loans:'Your loans',opts:'Repayment options',sens:'Rate and interest-type checks',amy:'EMI schedule by year',amm:'Month-by-month schedule',notes:'Notes'};
 let RB=[],RDV=-1,RLG='',EDIT=false;
 const dateStr=()=>new Date().toLocaleDateString(LOC[LG],{day:'numeric',month:'long',year:'numeric'});
 function bHtml(id,X){const bn=tr(G.base==='net'?'after using your savings':'full loan outstanding');switch(id){
@@ -1031,18 +675,12 @@ function bHtml(id,X){const bn=tr(G.base==='net'?'after using your savings':'full
  case 'loans':return`<h2>${tr('Your loans')}</h2>${loans()}`;
  case 'opts':return`<h2>${tr('Repayment options')}</h2><p class="n9">${tf('EMIs are charged on the amount outstanding when EMIs start ({0}).',bn)}</p>${opts()}`;
  case 'sens':return`<h2>${tr('Rate and interest-type checks')}</h2><h3>${tr('What if interest rates change?')}</h3>${sensT()}<h3>${tr('Simple vs compound interest')}</h3>${tyT()}<p class="n9">${tyNote()}</p>`;
- case 'scmp':return scenarioCompareReportHtml();
- case 'scmp2':return scenarioCompareReportHtml2();
- case 'scmp3':return scenarioCompareReportHtml3();
- case 'cpv':return cpReportChartsHtml();
- case 'cp':return cpReportSummaryHtml();
- case 'cpsem':return cpReportDetailHtml();
  case 'amy':return`<h2>${tr('EMI schedule by year')}</h2><p class="n9">${tf('Month 1 is the first EMI, after the {0}-month moratorium.',G.mor)}${G.lumps.length?' '+tr('Lump sums')+': '+G.lumps.map(x=>tr('Month')+' '+x.m+' '+inr(x.a)).join(', ')+'.':''}</p>${t6sum(X.W,X.Z)}<div class="g2"><div><h3>${tr('Balance left each year')}</h3>${chAm(X.W,X.Z)}</div><div><h3>${tr('Interest vs principal each year')}</h3>${chPI(X.W)}</div></div>${yearT(X.W.rows)}`;
  case 'amm':return`<h2>${tr('Month-by-month schedule')}</h2>${moTable(X.W)}`;
  case 'notes':return`<h2>${tr('Notes and assumptions')}</h2><ul class="n9"><li>${tr('One semester = 6 months. Interest is charged from the start of each semester on the amount disbursed.')}</li><li>${tr('Simple interest is calculated on the original principal. Compound interest is calculated on the principal plus unpaid interest.')}</li><li>${tr('During the moratorium your stipend and savings pay interest first; unpaid interest is added to the loan and EMIs are charged on the total (IBA model scheme practice).')}</li><li>${tr('EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1) on a monthly reducing balance, per loan at its own rate.')}</li><li>${tr('Not modelled: processing fees, interest concessions or subsidies, floating-rate changes, insurance and the Section 80E tax benefit. Estimates only, not financial advice; confirm with your lender.')}</li></ul>`}}
 function mkBlk(id,html,split){const el=document.createElement('section');el.className='blk';el.dataset.b=id;el.innerHTML=`<div class="tools"><button data-bt="up" aria-label="up">▲</button><button data-bt="dn" aria-label="down">▼</button><button data-bt="x" aria-label="hide">✕</button></div><div class="bc" contenteditable="${EDIT}">${html}</div>`;return{id,el,hidden:id==='amm'&&!G.rmo,split}}
-function buildReport(){renderCmp();if(!CP.length)CP=cpDefault();renderCPResults();const bT=bset(R),y=t6y(),X={W:amort(bT,y,G.lumps,G.t6m),Z:amort(bT,y,[],G.t6m)};
- RB=Object.keys(BT).map(id=>mkBlk(id,bHtml(id,X),id==='amm'||id==='cpsem'));RDV=DV;RLG=LG;paginate()}
+function buildReport(){const bT=bset(R),y=t6y(),X={W:amort(bT,y,G.lumps,G.t6m),Z:amort(bT,y,[],G.t6m)};
+ RB=Object.keys(BT).map(id=>mkBlk(id,bHtml(id,X),id==='amm'));RDV=DV;RLG=LG;paginate()}
 function newPage(host){const p=document.createElement('div');p.className='pg';p.innerHTML=`<div class="ph"><span>${tr('Residency Loan Report Card')}</span><span>${dateStr()}</span></div><div class="pb"></div><div class="pf"><span>${tr('Estimates only, not financial advice')}</span><span class="pn"></span></div>`;host.appendChild(p);return p}
 const over=b=>b.scrollHeight>b.clientHeight+1;
 function paginate(){const host=$('rpages');host.innerHTML='';let pg=newPage(host);const body=()=>pg.querySelector('.pb');
@@ -1089,352 +727,15 @@ async function exportPDF(){try{if(TAB!=='rep')showTab('rep');ensureReport();toas
 function printReport(){if(TAB!=='rep')showTab('rep');ensureReport();setTimeout(()=>window.print(),150)}
 
 /* ===== tabs and language ===== */
-const TABS=['dash','plan','pay','cmp','cp-plan','rep'];
+const TABS=['dash','plan','pay','cmp','rep'];
 function showTab(n){TAB=n;TABS.forEach(k=>{$('p-'+k).hidden=k!==n});document.querySelectorAll('.nv').forEach(x=>x.classList.toggle('on',x.dataset.tab===n));
- if(n==='dash')renderDash();if(n==='cmp')renderCmp();if(n==='cp-plan')renderCP();if(n==='rep'){$('rMo').checked=!!G.rmo;if(RDV!==DV||RLG!==LG||!RB.length)buildReport();else fitScale()}window.scrollTo(0,0)}
+ if(n==='dash')renderDash();if(n==='cmp')renderCmp();if(n==='rep'){$('rMo').checked=!!G.rmo;if(RDV!==DV||RLG!==LG||!RB.length)buildReport();else fitScale()}window.scrollTo(0,0)}
 function applyLang(){document.documentElement.lang=LG;document.querySelectorAll('[data-tp]').forEach(e=>{if(e.dataset.en===undefined)e.dataset.en=e.placeholder;e.placeholder=tr(e.dataset.en)});document.querySelectorAll('[data-t]').forEach(e=>{if(e.dataset.en===undefined)e.dataset.en=e.innerHTML;e.innerHTML=tr(e.dataset.en)});$('lang').value=LG}
 function setLang(v){LG=v;try{localStorage.setItem('rlp-lang',v)}catch(_){}applyLang();buildG();buildSems();calc();if(TAB==='rep')buildReport()}
 
-/* ===== Full-engine, isolated two-plan comparison ===== */
-let CP=[];let cpEditorTab=0;
-const cpEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const cpClone=v=>JSON.parse(JSON.stringify(v));
-const cpSum=a=>a.reduce((x,y)=>x+y,0);
-const cpWhatIfDefault=()=>[0,1].map(i=>({rateOn:false,rate:+(CP[i]?.g?.rate??9.5),tenOn:false,years:+(CP[i]?.g?.ten??10),months:+(CP[i]?.g?.tm??0)}));
-let CPW=cpWhatIfDefault();
-function cpWhatIfPlan(i){
- const p=cpClone(CP[i]),w=CPW[i]||{};if(!p)return p;
- if(w.rateOn){const rate=clamp(w.rate==null||w.rate===''?+p.g.rate:+w.rate,0,40);p.g.rate=rate;p.sems.forEach(s=>{s.rate=rate;s.ed={...(s.ed||{}),rate:1}})}
- if(w.tenOn){const years=w.years==null?+p.g.ten:+w.years,months=w.months==null?+p.g.tm:+w.months,total=clamp(Math.round(years*12+months),1,311),y=Math.floor(total/12),m=total%12;p.g.ten=y;p.g.tm=m;p.g.tmode='same';p.g.t6='plan';p.sems.forEach(s=>{s.ten=y;s.tm=m;s.ed={...(s.ed||{}),ten:1,tm:1}})}
- return p;
-}
-function cpWhatIfDescription(i){const w=CPW[i]||{},parts=[];if(w.rateOn)parts.push(`${(+w.rate||0).toFixed(2)}% p.a.`);if(w.tenOn)parts.push(`${(+w.years||0)}y ${+w.months||0}m`);return parts.length?parts.join(' · '):'Using saved inputs'};
-function cpWhatIfControlsHtml(){return CP.map((p,i)=>{const w=CPW[i]||{},idx=i?'B':'A';return `<article class="cp-whatif-card"><h3>Plan ${idx} · ${cpEsc(p.name)}</h3><div class="cp-whatif-control"><label class="cp-whatif-toggle"><input type="checkbox" data-cpw-plan="${i}" data-cpw-toggle="rate"${w.rateOn?' checked':''}><span><b>Test a different interest rate</b><small>Apply one annual rate to all semester loan portions in this plan.</small></span></label><div class="cp-whatif-input" data-cpw-input="rate"${w.rateOn?'':' hidden'}><label for="cp-w-rate-${i}">Annual rate (% p.a.)</label><input id="cp-w-rate-${i}" type="number" min="0" max="40" step="0.05" data-cpw-plan="${i}" data-cpw-field="rate" value="${cpEsc(w.rate??p.g.rate)}"></div></div><div class="cp-whatif-control"><label class="cp-whatif-toggle"><input type="checkbox" data-cpw-plan="${i}" data-cpw-toggle="ten"${w.tenOn?' checked':''}><span><b>Test a different repayment tenure</b><small>Apply the selected tenure to each loan portion and recalculate EMI.</small></span></label><div class="cp-whatif-input" data-cpw-input="ten"${w.tenOn?'':' hidden'}><label>Repayment tenure</label><div class="cp-fields"><input aria-label="Years" type="number" min="0" max="25" step="1" data-cpw-plan="${i}" data-cpw-field="years" value="${cpEsc(w.years??p.g.ten)}"><input aria-label="Months" type="number" min="0" max="11" step="1" data-cpw-plan="${i}" data-cpw-field="months" value="${cpEsc(w.months??p.g.tm)}"></div></div></div></article>`}).join('')}
-function renderCPWhatIfControls(){const host=$('cp-whatif-controls');if(host)host.innerHTML=cpWhatIfControlsHtml()}
-function cpWhatIfBadges(i){const w=CPW[i]||{},parts=[];if(w.rateOn)parts.push(`Test rate · ${(+w.rate||0).toFixed(2)}%`);if(w.tenOn)parts.push(`Test tenure · ${+w.years||0}y ${+w.months||0}m`);return `<div class="cp-adjustments"><span>${parts.length?'WHAT-IF APPLIED':'BASE INPUTS'}</span>${parts.map(v=>`<span class="cp-adjustment-active">${cpEsc(v)}</span>`).join('')}</div>`}
-function cpDefault(){
- const baseG=cpClone(G),baseS=cpClone(A()),baseM=cpClone(M),baseL=cpClone(G.lumps||[]);
- const make=(name)=>({name,course:'MD/MS',g:cpClone(baseG),sems:cpClone(baseS),mor:cpClone(baseM),emiLumps:cpClone(baseL)});
- const a=make('College / Plan A'),b=make('College / Plan B');
- b.course=a.course;
- return[a,b];
-}
-function cpNormalise(p){
- p.g={...cpClone(DG),...(p.g||{})};p.g.n=clamp(Math.round(+p.g.n||1),1,12);
- p.sems=Array.isArray(p.sems)?p.sems:[];
- const seed=()=>({ed:{},o:0,carry:true,sav:null,loan:null,oth:0,fee:p.g.fee,stipend:p.g.stipend,exp:p.g.exp,extra:p.g.extra,rate:p.g.rate,type:p.g.type,ten:p.g.ten,tm:p.g.tm,lump:0});
- while(p.sems.length<p.g.n)p.sems.push(seed());
- p.sems=p.sems.slice(0,p.g.n).map(s=>({...seed(),...s,ed:{...(s.ed||{})},sav:s.sav??null,loan:s.loan??null,oth:+(s.oth||0)}));
- p.g.n=p.sems.length;
- p.mor={ed:{},o:0,carry:true,sav:null,stipend:0,exp:0,extra:0,...(p.mor||{})};
- p.emiLumps=Array.isArray(p.emiLumps)?p.emiLumps.map(x=>({m:Math.max(1,Math.round(+x.m||1)),a:Math.max(0,Math.round(+x.a||0))})).filter(x=>x.a>0):[];
- p.g.auto=!!p.g.auto;p.g.ovw=!!p.g.ovw;p.g.lumps=cpClone(p.emiLumps);
- p.name=String(p.name||'College / Plan');p.course=String(p.course||'Course');
- p.g.rate=clamp(+p.g.rate||0,0,40);p.g.mor=clamp(Math.round(+p.g.mor||0),0,36);
- p.sems.forEach(s=>{s.rate=clamp(+s.rate||0,0,40);s.type=s.type==='c'?'c':'s';s.ten=clamp(+s.ten||0,0,25);s.tm=clamp(Math.round(+s.tm||0),0,11);s.fee=Math.max(0,+s.fee||0);s.stipend=+s.stipend||0;s.exp=+s.exp||0;s.extra=+s.extra||0;s.lump=Math.max(0,+s.lump||0)});
- return p;
-}
-function cpApplyTen(p){
- const base=(+p.g.ten||0)*12+(+p.g.tm||0);
- p.sems.forEach((s,k)=>{if(s.ed?.ten||s.ed?.tm)return;const total=p.g.tmode==='dec'?Math.max(6,base-6*k):base;s.ten=Math.floor(total/12);s.tm=total%12});
-}
-function cpSync(i,overwrite=false){
- const p=CP[i];if(!p)return;
- p.sems.forEach(s=>{SKG.forEach(k=>{if(overwrite||!s.ed?.[k]||k==='type'){s[k]=p.g[k];if(s.ed)delete s.ed[k]}});if(overwrite){s.loan=null;s.sav=null;s.carry=true;s.ed={}}});
- cpApplyTen(p);renderCPEditors();renderCPResults();
-}
-function cpResize(p,n){
- n=clamp(Math.round(+n||1),1,12);const previous=p.sems.length;
- const seed=()=>({ed:{},o:0,carry:true,sav:null,loan:null,oth:0,fee:p.g.fee,stipend:p.g.stipend,exp:p.g.exp,extra:p.g.extra,rate:p.g.rate,type:p.g.type,ten:p.g.ten,tm:p.g.tm,lump:0});
- if(n>previous){for(let i=previous;i<n;i++)p.sems.push(seed())}else p.sems=p.sems.slice(0,n);
- p.g.n=n;cpApplyTen(p);
-}
-function cpSet(i,scope,key,value,semIndex){
- const p=CP[i];if(!p)return;
- if(scope==='p'){p[key]=value;return}
- if(scope==='g'){
-  if(key==='n'){cpResize(p,value);return}
-  const sp=SP[key];if(sp&&value!==null)value=rnd(clamp(+value,sp[1],sp[2]),sp[3]);if(key==='svc'||key==='msvc')value=+value;
-  p.g[key]=value;
-  if(SKG.includes(key)&&(p.g.auto||key==='type'))p.sems.forEach(s=>{if(!s.ed?.[key]||key==='type'){s[key]=value;if(s.ed)delete s.ed[key]}});
-  if(p.g.auto&&['ten','tm','tmode'].includes(key))cpApplyTen(p);
-  return;
- }
- if(scope==='s'){
-  const s=p.sems[semIndex];if(!s)return;
-  if(key==='carry'){s.carry=!!value;return}
-  if(NUL.includes(key)){s[key]=value===''||value==null?null:Math.max(0,+value||0);return}
-  const sp=SP[key];if(sp&&value!==null)value=rnd(clamp(+value,sp[1],sp[2]),sp[3]);
-  s[key]=value;if(SKG.includes(key)){s.ed=s.ed||{};s.ed[key]=1}
-  if(key==='ten'||key==='tm'){const total=(+s.ten||0)*12+(+s.tm||0);if(total<1)s.tm=1;if(s.ten>=25)s.tm=0}
-  return;
- }
- if(scope==='m'){
-  if(key==='carry')p.mor.carry=!!value;
-  else if(key==='sav')p.mor.sav=value===''||value==null?null:+value||0;
-  else p.mor[key]=+value||0;
-  return;
- }
- if(scope==='lump'){
-  const x=p.emiLumps[semIndex];if(x)x[key]=Math.max(key==='m'?1:0,Math.round(+value||0));
- }
-}
-function cpRunCalc(p){
- cpNormalise(p);
- const old={G,S,M,R,B};
- try{
-  G={...cpClone(p.g),lumps:cpClone(p.emiLumps),cmpR:[]};S=cpClone(p.sems);M=cpClone(p.mor);G.n=S.length;
-  const x=sim(),baseLoans=G.base==='net'?x.mnT:x.mT,baseEMI=plan(baseLoans,0),morInt=G.base==='net'?x.mni:x.mi;
-  const balance=sum(baseLoans,own),schedY=G.t6==='plan'?0:G.t6==='cust'?G.cust+(G.cm||0)/12:+G.t6;
-  const prepay=amort(baseLoans,schedY,G.lumps||[],G.t6m||'tenure'),noPrepay=amort(baseLoans,schedY,[],G.t6m||'tenure');
-  const emiPaid=cpSum(prepay.rows.map(r=>r.e)),coursePaid=x.tp,morPaid=G.msvc?x.mp:x.msp;
-  const options=[...YS,G.cust+(G.cm||0)/12,0].map(y=>({years:y,plan:plan(baseLoans,y)}));
-  const stages={course:x.ti,moratorium:x.macc,repayment:baseEMI.i,repaymentAfterPrepay:prepay.ti};
-  return{p,x,rows:x.rows,loans:baseLoans,emiPlan:baseEMI,options,balance,netDrawn:x.tl,totalFees:x.full,totalCovered:x.full-x.tl,courseInterest:x.ti,courseInterestPaid:coursePaid,moratoriumInterest:x.macc,moratoriumInterestPaid:morPaid,moratoriumCapitalised:morInt,preInterest:x.ti+x.macc,preInterestPaid:coursePaid+morPaid,repaymentInterest:baseEMI.i,totalInterest:x.ti+x.macc+baseEMI.i,totalPaid:baseEMI.t,prepay,noPrepay,prepayInterestSaved:noPrepay.ti-prepay.ti,repaymentInterestAfterPrepay:prepay.ti,repaymentEmiPaid:emiPaid,prepayAmount:prepay.applied,prepayAsked:prepay.asked,prepayMonths:prepay.n,netDebtAtGraduation:x.net,owedAtGraduation:x.owed,moSavingsIn:x.mo.inn,moSavingsLeft:x.mleft,morShortfall:x.msh,stages};
- }finally{G=old.G;S=old.S;M=old.M;R=old.R;B=old.B}
-}
-function cpCalc(p){return cpRunCalc(p)}
-function cpField(idx,scope,key,label,value,type='number',hint='',step='any',opts=null){
- if(Array.isArray(step)&&!opts){opts=step;step='any'}
- const data=`data-cp-index="${idx}" data-cp-scope="${scope}" data-cp-field="${key}"`;
- if(opts)return `<div class="cp-field"><label>${tr(label)}</label><select ${data}>${opts.map(o=>`<option value="${cpEsc(o[0])}"${String(value)===String(o[0])?' selected':''}>${tr(o[1])}</option>`).join('')}</select>${hint?`<small>${tr(hint)}</small>`:''}</div>`;
- return `<div class="cp-field"><label>${tr(label)}</label><input type="${type}" ${data} value="${value==null?'':cpEsc(value)}" ${type==='number'?`step="${step}"`:''}>${hint?`<small>${tr(hint)}</small>`:''}</div>`;
-}
-function cpCheck(idx,scope,key,label,value){return `<label class="cp-check"><input type="checkbox" data-cp-index="${idx}" data-cp-scope="${scope}" data-cp-field="${key}"${value?' checked':''}><span>${tr(label)}</span></label>`}
-function cpPair(idx,scope,yk,mk,label,y,m){return `<div class="cp-field"><label>${tr(label)}</label><div class="cp-fields">${cpField(idx,scope,yk,'Years',y)}${cpField(idx,scope,mk,'Months',m)}</div></div>`}
-function cpOverride(idx,k,v,sem,scope='s'){return `<div class="cp-field"><label>${tr(L[k]||k)} <button type="button" class="cp-auto" data-cp-auto="1" data-cp-index="${idx}" data-cp-sem="${sem}" data-cp-field="${k}">${tr('↺ auto')}</button></label><input type="number" data-cp-index="${idx}" data-cp-scope="${scope}" data-cp-field="${k}" data-cp-sem="${sem}" value="${v==null?'':cpEsc(v)}" step="any"><small>${tr(v==null?'Blank = automatic':'Manually overridden')}</small></div>`}
-function cpEditorHtml(p,idx){
- const g=p.g;
- const basics=[cpField(idx,'p','name','College / plan name',p.name,'text'),cpField(idx,'p','course','Course / programme',p.course,'text'),cpField(idx,'g','n','Course length (semesters)',g.n),cpField(idx,'g','fee','Default fee per semester (₹)',g.fee),cpField(idx,'g','stipend','Default stipend per month (₹)',g.stipend),cpField(idx,'g','exp','Default living expenses per month (₹)',g.exp),cpField(idx,'g','extra','Default other income per month (₹)',g.extra),cpField(idx,'g','rate','Default loan interest (% per year)',g.rate),cpField(idx,'g','type','Default interest type',g.type,'text','',[['s','Simple interest'],['c','Compound monthly']]),cpPair(idx,'g','ten','tm','Default repayment tenure',g.ten,g.tm),cpField(idx,'g','tmode','Tenure for later semesters',g.tmode,'text','',[['same','Same for every semester'],['dec','Reduce by 6 months each semester']]),cpField(idx,'g','open','Opening savings (₹)',g.open),cpField(idx,'g','fd','Savings yield (% per year)',g.fd),cpField(idx,'g','svc','Course-period interest handling',g.svc,'text','',[['1','Pay interest monthly from savings'],['0','Pay nothing; unpaid interest accrues']]),cpField(idx,'g','mor','Moratorium after course (months)',g.mor),cpField(idx,'g','msvc','Moratorium interest handling',g.msvc,'text','',[['0','Pay from stipend / savings first; capitalise unpaid interest'],['1','Pay all interest yourself each month']]),cpField(idx,'g','base','EMI basis',g.base,'text','',[['net','After using my savings'],['gross','Full loan outstanding']]),cpPair(idx,'g','cust','cm','Custom repayment tenure',g.cust,g.cm),cpField(idx,'g','t6','Amortisation schedule tenure',g.t6,'text','',[['plan','Each loan uses its own tenure'],['14','14 years'],['10','10 years'],['7','7 years'],['5','5 years'],['3','3 years'],['cust','Custom tenure']]),cpField(idx,'g','t6m','Lump-sum repayment method',g.t6m,'text','',[['tenure','Keep EMI; finish sooner'],['emi','Keep tenure; lower EMI']])].join('');
- const sems=p.sems.map((s,j)=>`<details class="sem" ${j===0?'open':''}><summary><b>${tr('Semester')} ${j+1}</b><em>${tr('Month')} ${j*6+1}–${j*6+6}</em><span>${inr(Math.max(0,(+s.fee||0)-(+s.sav||0)-(+s.oth||0)))}</span></summary><div class="cp-fields">${j?`<div class="cp-field">${cpCheck(idx,'s','carry','Carry forward previous semester savings',s.carry!==false)}</div>`:''}${cpOverride(idx,'sav',s.sav,j)}${cpField(idx,'s','oth','Other funds for this semester (₹)',s.oth)}${cpOverride(idx,'loan',s.loan,j)}${cpField(idx,'s','fee','Fee this semester (₹)',s.fee)}${cpField(idx,'s','stipend','Stipend per month (₹)',s.stipend)}${cpField(idx,'s','exp','Living expenses per month (₹)',s.exp)}${cpField(idx,'s','extra','Other income per month (₹)',s.extra)}${cpField(idx,'s','rate','Loan interest (% per year)',s.rate)}${cpField(idx,'s','type','Interest type',s.type,'text','',[['s','Simple'],['c','Compound monthly']])}${cpPair(idx,'s','ten','tm','Repayment tenure',s.ten,s.tm)}${cpField(idx,'s','lump','Course-period lump sum (₹)',s.lump)}</div></details>`).join('');
- const mor=p.mor;
- const morHtml=`<section class="cp-subsection"><h4>${tr('Moratorium period')}</h4><div class="cp-fields"><div class="cp-field">${cpCheck(idx,'m','carry','Carry forward last semester savings',mor.carry!==false)}</div>${cpOverride(idx,'sav',mor.sav,'m','m')}${cpField(idx,'m','stipend','Stipend per month (₹)',mor.stipend)}${cpField(idx,'m','exp','Living expenses per month (₹)',mor.exp)}${cpField(idx,'m','extra','Other income per month (₹)',mor.extra)}</div></section>`;
- const lumps=`<section class="cp-subsection"><h4>${tr('Monthly lump-sum prepayments after EMIs start')}</h4><p class="note">${tr('Paid with the selected EMI installment number, applied to the highest-rate loan first.')}</p><div class="cp-lumps">${p.emiLumps.map((l,j)=>`<div class="cp-lump-row"><div class="cp-field"><label>${tr('Installment number')}</label><input type="number" min="1" step="1" data-cp-index="${idx}" data-cp-scope="lump" data-cp-field="m" data-cp-sem="${j}" value="${l.m}"></div><div class="cp-field"><label>${tr('Lump-sum amount (₹)')}</label><input type="number" min="0" step="1000" data-cp-index="${idx}" data-cp-scope="lump" data-cp-field="a" data-cp-sem="${j}" value="${l.a}"></div><button class="btn" data-cp-lump-remove="${j}" data-cp-index="${idx}" aria-label="Remove lump sum">✕</button></div>`).join('')||`<p class="note">${tr('No monthly lump sums added.')}</p>`}<button class="btn" data-cp-lump-add="${idx}">+ ${tr('Add monthly lump sum')}</button></div></section>`;
- return `<article class="cp-editor"><h3>${idx===0?'Plan A':'Plan B'} · ${cpEsc(p.name)}</h3><section><h4>${tr('Basics')}</h4><div class="cp-fields">${basics}</div><div class="cp-checks">${cpCheck(idx,'g','auto','Auto-sync Basics to unedited semesters',g.auto)}${cpCheck(idx,'g','ovw','Overwrite manual semester edits when syncing',g.ovw)}</div><div class="cp-actions"><button class="btn" data-cp-sync="${idx}">${tr('Sync Basics → semester plan')}</button><button class="btn" data-cp-sync-all="${idx}">${tr('Apply Basics to all semesters')}</button></div></section><section><h4>${tr('Semester-by-semester plan')}</h4>${sems}</section>${morHtml}${lumps}</article>`;
-}
-function cpMetric(label,value){return `<div class="cp-kpi"><small>${tr(label)}</small><b>${value}</b></div>`}
-function cpInterestAfterPrepay(X){return X.courseInterest+X.moratoriumInterest+X.repaymentInterestAfterPrepay}
-function cpOverviewTableHtml(A,B){
- const rows=[
-  ['Course duration',x=>x.p.g.n+' '+tr('semesters')],
-  ['Total course fees',x=>inr(x.totalFees)],
-  ['Savings and other funds used',x=>inr(x.totalCovered)],
-  ['Total loan borrowed',x=>inr(x.netDrawn)],
-  ['Loan outstanding at EMI start',x=>inr(x.balance)],
-  ['Interest rate used',x=>{const v=[...new Set(x.p.sems.filter(s=>x.rows.some(r=>r.s===s||r.k===x.p.sems.indexOf(s)+1)).map(s=>(+s.rate||0).toFixed(2)))];return v.length===0?tr('No borrowing'):v.length===1?v[0]+'%':(Math.min(...v.map(Number)).toFixed(2)+'%–'+Math.max(...v.map(Number)).toFixed(2)+'%')}],
-  ['Repayment tenure range',x=>`${x.loans.length?Math.min(...x.loans.map(t=>t.y)).toFixed(1):0}–${x.loans.length?Math.max(...x.loans.map(t=>t.y)).toFixed(1):0} ${tr('years')}`],
-  ['Monthly EMI',x=>inr(x.prepay.eNow||x.emiPlan.e)],
-  ['Total interest after prepayments',x=>inr(cpInterestAfterPrepay(x))],
-  ['Interest saved by prepayments',x=>inr(x.prepayInterestSaved)]
- ];
- return `<table class="cp-compare-table"><thead><tr><th>${tr('Measure')}</th><th>${cpEsc(A.p.name)}</th><th>${cpEsc(B.p.name)}</th></tr></thead><tbody>${rows.map(([label,fn])=>`<tr><td>${tr(label)}</td><td data-plan="${cpEsc(A.p.name)}">${fn(A)}</td><td data-plan="${cpEsc(B.p.name)}">${fn(B)}</td></tr>`).join('')}</tbody></table>`;
-}
-function cpInsightCard(label,a,b){
- const gap=Math.abs(a-b),same=gap<1,who=a<b?'A':'B',word=same?tr('Same in both plans'):`${tr('Plan')} ${who} · ${inr(gap)} ${tr('lower')}`;
- return `<div class="cp-insight"><small>${tr(label)}</small><b>${same?tr('No difference'):inr(gap)}</b><span>${word}</span></div>`;
-}
-function cpSummaryTableHtml(A,B){
- const f=[['Course length',x=>x.p.g.n+' '+tr('semesters')],['Total course fees',x=>inr(x.totalFees)],['Savings + other funds used',x=>inr(x.totalCovered)],['Total loan borrowed',x=>inr(x.netDrawn)],['Interest accrued during course',x=>inr(x.courseInterest)],['Course interest paid from savings',x=>inr(x.courseInterestPaid)],['Interest accrued during moratorium',x=>inr(x.moratoriumInterest)],['Moratorium interest paid from cash',x=>inr(x.moratoriumInterestPaid)],['Moratorium interest added to loan',x=>inr(x.moratoriumCapitalised)],['Loan outstanding at graduation',x=>inr(x.owedAtGraduation)],['Loan at EMI start',x=>inr(x.balance)],['Monthly EMI (each loan tenure)',x=>inr(x.emiPlan.e)],['Repayment tenure range',x=>`${x.loans.length?Math.min(...x.loans.map(t=>t.y)):0}–${x.loans.length?Math.max(...x.loans.map(t=>t.y)):0} ${tr('years')}`],['Interest during repayment, without prepayments',x=>inr(x.repaymentInterest)],['Total interest, without prepayments',x=>inr(x.totalInterest)],['Monthly EMI after lump sum (when reduced)',x=>inr(x.prepay.eNow)],['Interest during repayment, with prepayments',x=>inr(x.repaymentInterestAfterPrepay)],['Interest saved by prepayments',x=>inr(x.prepayInterestSaved)],['Prepayment amount applied',x=>inr(x.prepayAmount)],['Repayment duration with prepayments',x=>`${x.prepayMonths} ${tr('months')}`],['Total interest incl. prepayments',x=>inr(x.courseInterest+x.moratoriumInterest+x.repaymentInterestAfterPrepay)]];
- return `<table class="cp-compare-table"><thead><tr><th>${tr('Measure')}</th><th>${cpEsc(A.p.name)}</th><th>${cpEsc(B.p.name)}</th></tr></thead><tbody>${f.map(([k,fn])=>`<tr><td>${tr(k)}</td><td>${fn(A)}</td><td>${fn(B)}</td></tr>`).join('')}</tbody></table>`;
-}
-function cpDetailTableHtml(A,B){
- const n=Math.max(A.rows.length,B.rows.length),out=[];
- for(let i=0;i<n;i++){
-  const a=A.rows[i],b=B.rows[i],v=(r,k)=>r?inr(k==='fee'?r.s.fee:k==='funds'?r.used:k==='loan'?r.fresh:r.si):'–';
-  out.push(`<tr><td>${tr('Semester')} ${i+1}</td><td>${v(a,'fee')}</td><td>${v(a,'funds')}</td><td>${v(a,'loan')}</td><td>${v(a,'interest')}</td><td>${v(b,'fee')}</td><td>${v(b,'funds')}</td><td>${v(b,'loan')}</td><td>${v(b,'interest')}</td></tr>`);
- }
- const cols=['Semester','Fee','Funds used','Loan drawn','Interest','Fee','Funds used','Loan drawn','Interest'];
- return `<table class="cp-compare-table"><thead><tr><th rowspan="2">${tr('Semester')}</th><th colspan="4">${cpEsc(A.p.name)}</th><th colspan="4">${cpEsc(B.p.name)}</th></tr><tr>${cols.slice(1).map(x=>`<th>${tr(x)}</th>`).join('')}</tr></thead><tbody>${out.join('')}</tbody></table><p class="n9">${tr('Interest and loan amounts are calculated using each plan’s own semester settings.')}</p>`;
-}
-function cpDetailPlanHtml(X){
- const rows=X.rows.map(r=>`<tr><td>${r.k}</td><td>${inr(r.s.fee)}</td><td>${inr(r.prev)}</td><td>${inr(r.inn)}</td><td>${inr(r.s.oth||0)}</td><td>${inr(r.used)}</td><td>${inr(r.fresh)}</td><td>${r.rate.toFixed(2)}% ${r.s.type==='c'?tr('Compound'):tr('Simple')}</td><td>${inr(r.si)}</td><td>${inr(r.sp)}</td><td>${inr(r.owed)}</td><td>${inr(r.res)}</td></tr>`).join('');
- return `<h2>${cpEsc(X.p.name)} · ${tr('Semester-wise calculation')}</h2><table class="cp-compare-table cp-detail"><thead><tr>${['Sem','Fee','Prev. savings','Savings in','Other funds','Used for fee','Loan drawn','Rate / type','Interest','Interest paid','Loan owed','Savings end'].map(x=>`<th>${tr(x)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table><h3>${tr('Moratorium calculation')}</h3><table class="cp-compare-table"><tbody><tr><td>${tr('Savings carried in')}</td><td>${inr(X.moSavingsIn)}</td><td>${tr('Interest accrued')}</td><td>${inr(X.moratoriumInterest)}</td></tr><tr><td>${tr('Interest paid')}</td><td>${inr(X.moratoriumInterestPaid)}</td><td>${tr('Interest capitalised')}</td><td>${inr(X.moratoriumCapitalised)}</td></tr><tr><td>${tr('Savings left')}</td><td>${inr(X.moSavingsLeft)}</td><td>${tr('Moratorium shortfall')}</td><td>${inr(X.morShortfall)}</td></tr></tbody></table>`;
-}
-function cpBalanceSeries(X){
- const annual=[];for(let m=12;m<=X.prepay.n;m+=12){const r=X.prepay.rows.find(x=>x.m===m);annual.push(r?r.close:0)}
- if(X.prepay.n%12){const r=X.prepay.rows[X.prepay.rows.length-1];if(r)annual.push(r.close)}
- return [X.balance,...annual];
-}
-function cpChartsHtml(A,B,W=470,H=220){
- const n=Math.max(A.rows.length,B.rows.length),cats=Array.from({length:n},(_,i)=>'S'+(i+1));
- const money=barC({W,H,cats:['Loan borrowed','At graduation','At EMI start','Pre-EMI interest'],series:[{n:cpEsc(A.p.name),v:[A.netDrawn,A.owedAtGraduation,A.balance,A.preInterest],i:0},{n:cpEsc(B.p.name),v:[B.netDrawn,B.owedAtGraduation,B.balance,B.preInterest],i:3}]});
- const periods=[...YS,(A.p.g.cust+(A.p.g.cm||0)/12)],periodLabels=periods.map(y=>fmtT(y));
- const emiChart=barC({W,H,cats:periodLabels,series:[{n:cpEsc(A.p.name),v:periods.map(y=>plan(A.loans,y).e),i:0},{n:cpEsc(B.p.name),v:periods.map(y=>plan(B.loans,y).e),i:3}]});
- const prepayChart=barC({W,H,cats:['Regular EMI','After prepayment'],series:[{n:cpEsc(A.p.name),v:[A.emiPlan.e,A.prepay.eNow],i:0},{n:cpEsc(B.p.name),v:[B.emiPlan.e,B.prepay.eNow],i:3}]});
- const tenureInterest=barC({W,H,cats:periodLabels,series:[{n:cpEsc(A.p.name),v:periods.map(y=>A.preInterest+plan(A.loans,y).i),i:0},{n:cpEsc(B.p.name),v:periods.map(y=>B.preInterest+plan(B.loans,y).i),i:3}]});
- const fees=barC({W,H,cats,series:[{n:cpEsc(A.p.name)+' · '+tr('Fee'),v:Array.from({length:n},(_,i)=>A.rows[i]?.s.fee||0),i:0},{n:cpEsc(B.p.name)+' · '+tr('Fee'),v:Array.from({length:n},(_,i)=>B.rows[i]?.s.fee||0),i:3}]});
- const semInterest=barC({W,H,cats,series:[{n:cpEsc(A.p.name),v:Array.from({length:n},(_,i)=>A.rows[i]?.si||0),i:1},{n:cpEsc(B.p.name),v:Array.from({length:n},(_,i)=>B.rows[i]?.si||0),i:4}]});
- const balN=Math.max(Math.ceil(A.prepay.n/12),Math.ceil(B.prepay.n/12)),labels=Array.from({length:balN+1},(_,i)=>String(i));
- const balance=lineC({W,H,labels,series:[{n:cpEsc(A.p.name),v:cpBalanceSeries(A).slice(0,balN+1),i:0},{n:cpEsc(B.p.name),v:cpBalanceSeries(B).slice(0,balN+1),i:3}]});
- const stage=barC({W,H,cats:['Course','Moratorium','Repayment'],series:[{n:cpEsc(A.p.name),v:[A.courseInterest,A.moratoriumInterest,A.repaymentInterestAfterPrepay],i:0},{n:cpEsc(B.p.name),v:[B.courseInterest,B.moratoriumInterest,B.repaymentInterestAfterPrepay],i:3}]});
- return{money,emiChart,prepayChart,tenureInterest,fees,semInterest,balance,stage};
-}
-function cpEmiScheduleHtml(A,B){
- const ra=A.prepay.rows,rb=B.prepay.rows,n=Math.max(ra.length,rb.length),fmt=(r,k)=>r?inr(r[k]||0):'—',rows=[];
- if(!n)return `<p class="note">${tr('No EMI is due for either plan with the current inputs.')}</p>`;
- for(let i=0;i<n;i++){const a=ra[i],b=rb[i];rows.push(`<tr><td>${i+1}</td><td>${fmt(a,'e')}</td><td>${fmt(a,'i')}</td><td>${fmt(a,'p')}</td><td>${fmt(a,'lump')}</td><td>${fmt(a,'close')}</td><td>${fmt(b,'e')}</td><td>${fmt(b,'i')}</td><td>${fmt(b,'p')}</td><td>${fmt(b,'lump')}</td><td>${fmt(b,'close')}</td></tr>`)}
- return `<p class="n9">Each EMI column is the combined scheduled EMI across all active loan portions for that month. Extra prepayments are shown separately. The table ends when the longer of the two plans is fully repaid (${n} months).</p><table class="cp-compare-table"><thead><tr><th rowspan="2">Month</th><th colspan="5">${cpEsc(A.p.name)}</th><th colspan="5">${cpEsc(B.p.name)}</th></tr><tr>${['Total EMI','Interest','Principal','Extra payment','Balance'].concat(['Total EMI','Interest','Principal','Extra payment','Balance']).map(x=>`<th>${tr(x)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
-}
-function cpReportChartsHtml(){
- const A=cpCalc(CP[0]),B=cpCalc(CP[1]),ch=cpChartsHtml(A,B,340,190);
- return `<h2>${tr('Full-plan comparison · key charts')}</h2><p class="n9">${cpEsc(A.p.name)} vs ${cpEsc(B.p.name)}. Both plans are recalculated using the same engine as the main Plan tab.</p><div class="g2"><div><h3>${tr('Borrowing and balance at EMI start')}</h3>${ch.money}</div><div><h3>${tr('Monthly EMI by repayment period')}</h3>${ch.emiChart}</div><div><h3>${tr('Interest by repayment period')}</h3>${ch.tenureInterest}</div><div><h3>${tr('EMI and lump-sum prepayments')}</h3>${ch.prepayChart}</div><div><h3>${tr('Semester fees and loan drawn')}</h3>${ch.fees}</div><div><h3>${tr('Interest by semester')}</h3>${ch.semInterest}</div><div><h3>${tr('Loan balance during repayment')}</h3>${ch.balance}</div><div><h3>${tr('Interest by stage')}</h3>${ch.stage}</div></div>`;
-}
-function cpReportSummaryHtml(){const A=cpCalc(CP[0]),B=cpCalc(CP[1]);return `<h2>${tr('Full-plan comparison · summary')}</h2>${cpSummaryTableHtml(A,B)}`;}
-function cpReportDetailHtml(){
- const A=cpCalc(CP[0]),B=cpCalc(CP[1]),rows=[];
- const add=(X,name)=>X.rows.forEach(r=>rows.push(`<tr><td>${tr('Semester')} ${r.k}</td><td>${cpEsc(name)}</td><td>${inr(r.s.fee)}</td><td>${inr(r.used)}</td><td>${inr(r.fresh)}</td><td>${r.rate.toFixed(2)}% · ${r.s.type==='c'?tr('Compound'):tr('Simple')}</td><td>${inr(r.si)}</td><td>${inr(r.sp)}</td><td>${inr(r.owed)}</td></tr>`));
- add(A,A.p.name);add(B,B.p.name);
- return `<h2>${tr('Full-plan comparison · semester details')}</h2><table class="cp-compare-table"><thead><tr>${['Semester','Plan','Fee','Funds used','Loan drawn','Rate / type','Interest accrued','Interest paid','Loan owed'].map(x=>`<th>${tr(x)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table><p class="n9">${tr('This comparison includes the same fee funding, cash-flow, interest servicing, moratorium, EMI-base and per-loan tenure calculations as the regular Plan tab.')}</p>`;
-}
-function renderCPEditors(){
- const host=$('cp-editors');if(!host)return;
- host.innerHTML=CP.map(cpEditorHtml).join('');
- [...host.children].forEach((node,i)=>node.hidden=i!==cpEditorTab);
- document.querySelectorAll('[data-cp-edit-tab]').forEach(btn=>{const active=+btn.dataset.cpEditTab===cpEditorTab;btn.classList.toggle('on',active);btn.setAttribute('aria-selected',String(active));});
-}
-function cpSetEditorTab(idx){cpEditorTab=idx===1?1:0;renderCPEditors()}
-
-function renderCPResults(){
- const A=cpCalc(cpWhatIfPlan(0)),B=cpCalc(cpWhatIfPlan(1)),ch=cpChartsHtml(A,B);
- $('cp-summary').innerHTML=[A,B].map((x,i)=>`<article class="cp-result"><div class="cp-plan-head"><div class="cp-plan-title"><span class="cp-plan-tag">${i?'B':'A'}</span><div><h3>${cpEsc(x.p.name)}</h3><small>${x.p.g.n} ${tr('semesters')} · ${cpEsc(x.p.course||'')}</small></div></div><button type="button" class="tb cp-edit-small" data-cp-edit-open="${i}">✎ ${tr('Edit')}</button></div>${cpWhatIfBadges(i)}<div class="cp-kpis">${cpMetric('Total course fees',inr(x.totalFees))}${cpMetric('Loan borrowed',inr(x.netDrawn))}${cpMetric('Monthly EMI',inr(x.prepay.eNow||x.emiPlan.e))}${cpMetric('Total interest',inr(cpInterestAfterPrepay(x)))}</div></article>`).join('');
- $('cp-insights').innerHTML=cpInsightCard('Borrowing difference',A.netDrawn,B.netDrawn)+cpInsightCard('Monthly EMI difference',A.prepay.eNow||A.emiPlan.e,B.prepay.eNow||B.emiPlan.e)+cpInsightCard('Total interest difference',cpInterestAfterPrepay(A),cpInterestAfterPrepay(B));
- $('cp-main-chart').innerHTML=ch.money;$('cp-emi-chart').innerHTML=ch.emiChart;$('cp-prepay-chart').innerHTML=ch.prepayChart;$('cp-tenure-interest-chart').innerHTML=ch.tenureInterest;$('cp-fee-chart').innerHTML=ch.fees;$('cp-int-chart').innerHTML=ch.semInterest;$('cp-balance-chart').innerHTML=ch.balance;$('cp-stage-chart').innerHTML=ch.stage;
- $('cp-table').innerHTML=cpOverviewTableHtml(A,B);$('cp-sem-table').innerHTML=cpDetailTableHtml(A,B);$('cp-emi-schedule').innerHTML=cpEmiScheduleHtml(A,B);
- RDV=-1;
-}
-function renderCP(){if(!CP.length)CP=cpDefault();if(!CPW||CPW.length!==2)CPW=cpWhatIfDefault();CP.forEach(cpNormalise);renderCPWhatIfControls();renderCPResults();if(!$('cp-modal').hidden)renderCPEditors()}
-function cpUpdateNetCell(el){if(el.dataset.cpScope!=='s'||!['fee','sav','oth'].includes(el.dataset.cpField))return;const row=el.closest('details');if(!row)return;const idx=+el.dataset.cpIndex,sem=+el.dataset.cpSem;const p=CP[idx],s=p?.sems[sem];if(!s)return;const badge=row.querySelector('summary span');if(badge)badge.textContent=inr(Math.max(0,(+s.fee||0)-(s.sav==null?0:+s.sav||0)-(+s.oth||0)));}
-function cpHandleField(el,source){
- const idx=+el.dataset.cpIndex,scope=el.dataset.cpScope,key=el.dataset.cpField,sem=el.dataset.cpSem===undefined?null:(el.dataset.cpSem==='m'?'m':+el.dataset.cpSem);
- if(!CP[idx]||!scope||!key)return false;
- let v;
- if(el.type==='checkbox')v=el.checked;
- else if(el.tagName==='SELECT'||el.type==='text')v=el.value;
- else {if(el.value===''&&['sav','loan'].includes(key))v=null;else if(el.value==='')return true;else v=+el.value}
- cpSet(idx,scope,key,v,sem);
- cpUpdateNetCell(el);renderCPResults();
- if(scope==='g'&&key==='n')renderCPEditors();
- if(source==='change'&&(el.tagName==='SELECT'||el.type==='checkbox'||scope==='p'))renderCPEditors();
- return true;
-}
-function cpOpen(idx=0){cpEditorTab=idx===1?1:0;renderCPEditors();$('cp-modal').hidden=false;document.body.classList.add('cp-modal-open');$('cpClose').focus()}
-function cpClose(){ $('cp-modal').hidden=true;document.body.classList.remove('cp-modal-open') }
-function cpCopyAtoB(){CP[1]=cpClone(CP[0]);CP[1].name='College / Plan B';renderCPEditors();renderCPResults()}
-function cpOpenExport(){ $('cp-export-modal').hidden=false; document.body.classList.add('cp-modal-open'); $('cpExportClose').focus(); }
-function cpCloseExport(){ $('cp-export-modal').hidden=true; document.body.classList.remove('cp-modal-open'); }
-function cpPdfPage(host,title,content){
- const pg=newPage(host);pg.classList.add('cp-pdf-page');
- pg.querySelector('.ph').innerHTML=`<span>RESIDENCY LOAN PLANNER <span style="color:#97a5b8">/</span> COMPARISON REPORT</span><span>${dateStr()}</span>`;
- pg.querySelector('.pb').innerHTML=content;
- pg.querySelector('.pf').innerHTML=`<span>Scenario estimate · Not a lender offer or sanction</span><span class="pn"></span>`;
- pg.dataset.cpTitle=title||'';return pg;
-}
-function cpPdfOverviewHtml(A,B){
- const tile=(label,fn)=>`<div class="cp-pdf-measure"><small>${cpEsc(tr(label))}</small><div class="cp-pdf-values"><div><span>PLAN A · ${cpEsc(A.p.name)}</span><b>${fn(A)}</b></div><div><span>PLAN B · ${cpEsc(B.p.name)}</span><b>${fn(B)}</b></div></div></div>`;
- const totalInterest=x=>inr(cpInterestAfterPrepay(x));
- const adjustments=[0,1].map(i=>`Plan ${i?'B':'A'}: ${cpWhatIfDescription(i)}`).join(' | ');
- return `<div class="cp-pdf-cover"><div class="cp-pdf-kicker">EDUCATION FINANCING · DECISION REPORT</div><h1>College & loan comparison</h1><p>Side-by-side funding and repayment estimates, calculated independently using the same model.</p><div class="cp-pdf-plan-pair"><div class="cp-pdf-plan"><small>PLAN A</small><b>${cpEsc(A.p.name)}</b></div><div class="cp-pdf-plan"><small>PLAN B</small><b>${cpEsc(B.p.name)}</b></div></div></div>
- <section class="cp-pdf-section"><div class="cp-pdf-section-head"><h2>At a glance</h2><p>${A.p.g.n} / ${B.p.g.n} semesters · ${dateStr()}</p></div><div class="cp-pdf-measures">${tile('Total course fees',x=>inr(x.totalFees))}${tile('Total loan borrowed',x=>inr(x.netDrawn))}${tile('Monthly EMI',x=>inr(x.prepay.eNow||x.emiPlan.e))}${tile('Total interest',totalInterest)}</div></section>
- <div class="cp-pdf-callout">Scenario settings · ${cpEsc(adjustments)}. What-if adjustments are temporary and do not overwrite saved plan inputs.</div>`;
-}
-function cpPdfKeyTableHtml(A,B){
- const rows=[
-  ['Course duration',x=>x.p.g.n+' '+tr('semesters')],['Savings and other funds used',x=>inr(x.totalCovered)],['Loan outstanding at graduation',x=>inr(x.owedAtGraduation)],['Interest during course + moratorium',x=>inr(x.courseInterest+x.moratoriumInterest)],['Loan outstanding at EMI start',x=>inr(x.balance)],['Interest rate / type used',x=>{const v=[...new Set(x.rows.filter(r=>r.fresh>.005).map(r=>`${r.rate.toFixed(2)}% · ${r.s.type==='c'?'Compound':'Simple'}`))];return v.length===1?v[0]:(v.length?v.join(', '):tr('No borrowing'))}],['Repayment tenure range',x=>`${x.loans.length?Math.min(...x.loans.map(t=>t.y)).toFixed(1):0}–${x.loans.length?Math.max(...x.loans.map(t=>t.y)).toFixed(1):0} ${tr('years')}`],['Interest saved by prepayments',x=>inr(x.prepayInterestSaved)],['Prepayment amount applied',x=>inr(x.prepayAmount)]
- ];
- return `<section class="cp-pdf-section"><div class="cp-pdf-section-head"><h2>Financial details</h2><p>Amounts in Indian rupees</p></div><table class="cp-pdf-table"><thead><tr><th>Measure</th><th>${cpEsc(A.p.name)}</th><th>${cpEsc(B.p.name)}</th></tr></thead><tbody>${rows.map(([label,fn])=>`<tr><td>${cpEsc(tr(label))}</td><td>${fn(A)}</td><td>${fn(B)}</td></tr>`).join('')}</tbody></table></section>`;
-}
-function cpPdfPlanDetailSection(X){
- const rows=X.rows.map(r=>`<tr><td>${r.k}</td><td>${inr(r.s.fee)}</td><td>${inr(r.used)}</td><td>${inr(r.fresh)}</td><td>${r.rate.toFixed(2)}% · ${r.s.type==='c'?'Compound':'Simple'}</td><td>${inr(r.si)}</td><td>${inr(r.sp)}</td><td>${inr(r.owed)}</td></tr>`).join('');
- return `<section class="cp-pdf-section"><div class="cp-pdf-section-head"><h3>${cpEsc(X.p.name)} · ${tr('Semester calculations')}</h3><p>${X.p.g.n} ${tr('semesters')}</p></div><table class="cp-pdf-table"><thead><tr>${['Sem','Fee','Funds used','Loan drawn','Rate / type','Interest','Interest paid','Loan owed'].map(x=>`<th>${tr(x)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></section>`;
-}
-function cpPdfSelectedDetailsHtml(A,B,detailA,detailB){
- const plans=[];if(detailA)plans.push(cpPdfPlanDetailSection(A));if(detailB)plans.push(cpPdfPlanDetailSection(B));
- const morRows=[];if(detailA)morRows.push(`<tr><td>${cpEsc(A.p.name)}</td><td>${inr(A.moratoriumInterest)}</td><td>${inr(A.moratoriumInterestPaid)}</td><td>${inr(A.moratoriumCapitalised)}</td><td>${inr(A.prepay.eNow||A.emiPlan.e)}</td><td>${inr(A.prepayAmount)}</td><td>${inr(A.prepayInterestSaved)}</td></tr>`);if(detailB)morRows.push(`<tr><td>${cpEsc(B.p.name)}</td><td>${inr(B.moratoriumInterest)}</td><td>${inr(B.moratoriumInterestPaid)}</td><td>${inr(B.moratoriumCapitalised)}</td><td>${inr(B.prepay.eNow||B.emiPlan.e)}</td><td>${inr(B.prepayAmount)}</td><td>${inr(B.prepayInterestSaved)}</td></tr>`);
- return `${plans.join('')}<section class="cp-pdf-section"><div class="cp-pdf-section-head"><h3>Moratorium & repayment summary</h3><p>Values in Indian rupees</p></div><table class="cp-pdf-table"><thead><tr>${['Plan','Moratorium interest','Interest paid','Interest capitalised','Monthly EMI','Prepayment applied','Interest saved'].map(x=>`<th>${tr(x)}</th>`).join('')}</tr></thead><tbody>${morRows.join('')}</tbody></table></section>`;
-}
-
-function cpPdfSemesterCards(X,start,end){
- const rows=X.rows.slice(start,end);
- return `<div class="cp-pdf-sem-grid">${rows.map(r=>`<article class="cp-pdf-sem-card"><div class="cp-pdf-sem-head"><b>${tr('Semester')} ${r.k}</b><span>${cpEsc(X.p.name)}</span></div><div class="cp-pdf-sem-metrics"><div><small>${tr('Fee')}</small><b>${inr(r.s.fee)}</b></div><div><small>${tr('Funds used')}</small><b>${inr(r.used)}</b></div><div><small>${tr('Loan drawn')}</small><b>${inr(r.fresh)}</b></div><div><small>${tr('Interest accrued')}</small><b>${inr(r.si)}</b></div><div><small>${tr('Interest rate / type')}</small><b>${r.rate.toFixed(2)}% · ${r.s.type==='c'?tr('Compound'):tr('Simple')}</b></div><div><small>${tr('Interest paid')}</small><b>${inr(r.sp)}</b></div><div><small>${tr('Loan owed')}</small><b>${inr(r.owed)}</b></div><div><small>${tr('Savings carried in')}</small><b>${inr(r.prev)}</b></div><div><small>${tr('Savings at end')}</small><b>${inr(r.res)}</b></div></div></article>`).join('')}</div>`;
-}
-function cpPdfMoratoriumHtml(X){
- return `<div class="cp-pdf-moratorium"><h3>${tr('Moratorium summary')} · ${cpEsc(X.p.name)}</h3><div class="cp-pdf-moratorium-grid"><div><small>${tr('Savings carried in')}</small><b>${inr(X.moSavingsIn)}</b></div><div><small>${tr('Interest accrued')}</small><b>${inr(X.moratoriumInterest)}</b></div><div><small>${tr('Interest paid')}</small><b>${inr(X.moratoriumInterestPaid)}</b></div><div><small>${tr('Interest capitalised')}</small><b>${inr(X.moratoriumCapitalised)}</b></div><div><small>${tr('Savings left')}</small><b>${inr(X.moSavingsLeft)}</b></div><div><small>${tr('Moratorium shortfall')}</small><b>${inr(X.morShortfall)}</b></div><div><small>${tr('Monthly EMI after prepayments')}</small><b>${inr(X.prepay.eNow||X.emiPlan.e)}</b></div><div><small>${tr('Prepayment amount applied')}</small><b>${inr(X.prepayAmount)}</b></div><div><small>${tr('Interest saved by prepayments')}</small><b>${inr(X.prepayInterestSaved)}</b></div></div></div>`;
-}
-async function exportCPPDF(options={}){
- let host=null;
- const opt={summary:options.summary!==false,charts:!!options.charts,semesters:!!options.semesters,detailA:!!options.detailA,detailB:!!options.detailB,monthly:!!options.monthly};
- try{
-  if(!CP.length)CP=cpDefault();
-  if(!Object.values(opt).some(Boolean)){toast(tr('Select at least one section to export.'));return}
-  const A=cpCalc(cpWhatIfPlan(0)),B=cpCalc(cpWhatIfPlan(1)),ch=cpChartsHtml(A,B,340,158);
-  host=document.createElement('div');host.style.cssText='position:fixed;left:-24000px;top:0;width:210mm;z-index:-1;visibility:visible;';document.body.appendChild(host);
-
-  /* Main report page: overview, key values and charts are composed together, not split into sparse pages. */
-  if(opt.summary||opt.charts){
-   const chunks=[];
-   if(opt.summary)chunks.push(cpPdfOverviewHtml(A,B),cpPdfKeyTableHtml(A,B));
-   if(opt.charts){
-    if(!opt.summary)chunks.push(`<div class="cp-pdf-page-title"><div><h2>Visual comparison</h2><p>${cpEsc(A.p.name)} vs ${cpEsc(B.p.name)}</p></div><p>${dateStr()}</p></div>`);
-    chunks.push(`<section class="cp-pdf-section"><div class="cp-pdf-section-head"><h2>Visual comparison</h2><p>Two focused views · exact figures are listed above</p></div><div class="cp-pdf-chart-grid"><article class="cp-pdf-chart-card"><h3>Borrowing at key stages</h3><p>Initial loan, graduation balance and balance when EMI starts.</p>${ch.money}</article><article class="cp-pdf-chart-card"><h3>Monthly EMI by repayment period</h3><p>Illustrative EMI across alternative repayment tenures.</p>${ch.emiChart}</article></div></section>`);
-   }
-   chunks.push(`<p class="cp-pdf-note">All values are estimates, not a lender quotation. Actual EMI can change with lender terms, disbursement timing, rate resets and prepayment rules.</p>`);
-   cpPdfPage(host,'Comparison overview',chunks.join(''));
-  }
-
-  if(opt.semesters||opt.detailA||opt.detailB){
-   const breakdown=[];
-   if(opt.semesters){
-    const n=Math.max(A.rows.length,B.rows.length),rows=[];
-    for(let i=0;i<n;i++){const a=A.rows[i],b=B.rows[i],v=(r,k)=>r?inr(k==='fee'?r.s.fee:k==='funds'?r.used:k==='loan'?r.fresh:r.si):'—';rows.push(`<tr><td>${tr('Semester')} ${i+1}</td><td>${v(a,'fee')}</td><td>${v(a,'funds')}</td><td>${v(a,'loan')}</td><td>${v(a,'interest')}</td><td>${v(b,'fee')}</td><td>${v(b,'funds')}</td><td>${v(b,'loan')}</td><td>${v(b,'interest')}</td></tr>`)}
-    const table=`<table class="cp-pdf-table"><thead><tr><th rowspan="2">Semester</th><th colspan="4">${cpEsc(A.p.name)}</th><th colspan="4">${cpEsc(B.p.name)}</th></tr><tr>${['Fee','Funds','Loan','Interest','Fee','Funds','Loan','Interest'].map(x=>`<th>${tr(x)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
-    breakdown.push(`<section class="cp-pdf-section"><div class="cp-pdf-section-head"><h2>Semester-by-semester comparison</h2><p>${n} semesters · fees, funding, borrowing and interest</p></div>${table}<p class="cp-pdf-note">Funds used include savings and other available funds applied to fees. Loan drawn is the additional borrowing for that semester.</p></section>`);
-   }
-   if(opt.detailA||opt.detailB){
-    if(!opt.semesters)breakdown.push(`<div class="cp-pdf-page-title"><div><h2>Detailed semester calculations</h2><p>Selected plans · funding, interest and loan balances</p></div><p>Calculation detail</p></div>`);
-    breakdown.push(cpPdfSelectedDetailsHtml(A,B,opt.detailA,opt.detailB));
-   }
-   cpPdfPage(host,'Plan breakdown',breakdown.join(''));
-  }
-
-  if(opt.monthly){
-   const ra=A.prepay.rows,rb=B.prepay.rows,n=Math.max(ra.length,rb.length),chunk=64;
-   for(let start=0;start<n;start+=chunk){const end=Math.min(n,start+chunk),rows=[];for(let i=start;i<end;i++){const a=ra[i],b=rb[i],v=(r,k)=>r?inr(r[k]||0):'—';rows.push(`<tr><td>${i+1}</td><td>${v(a,'e')}</td><td>${v(a,'i')}</td><td>${v(a,'p')}</td><td>${v(a,'close')}</td><td>${v(b,'e')}</td><td>${v(b,'i')}</td><td>${v(b,'p')}</td><td>${v(b,'close')}</td></tr>`)}
-    const table=`<table class="cp-pdf-table cp-pdf-monthly"><thead><tr><th rowspan="2">Month</th><th colspan="4">${cpEsc(A.p.name)}</th><th colspan="4">${cpEsc(B.p.name)}</th></tr><tr>${['Total EMI','Interest','Principal','Balance','Total EMI','Interest','Principal','Balance'].map(x=>`<th>${tr(x)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
-    cpPdfPage(host,'Monthly EMI schedule',`<div class="cp-pdf-page-title"><div><h2>Monthly EMI schedule</h2><p>Combined monthly instalment across all active loan portions</p></div><p>Months ${start+1}–${end} of ${n}</p></div>${table}`);
-   }
-  }
-
-  await (document.fonts?.ready||Promise.resolve());
-  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-  const pages=[...host.querySelectorAll('.pg')];pages.forEach((pg,i)=>{const n=pg.querySelector('.pn');if(n)n.textContent=`${i+1} / ${pages.length}`});
-  const pdf=[];for(const pg of pages)pdf.push(await raster(pg));
-  const a=document.createElement('a');a.href=URL.createObjectURL(makePDF(pdf));a.download='College_Plan_Comparison.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-  cpCloseExport();toast(tr('Comparison PDF downloaded'));
- }catch(e){console.error(e);toast(tr('Could not generate the comparison PDF. Please try fewer sections or use Print → Save as PDF.'));}
- finally{if(host)host.remove();}
-}
-
-function scenarioCompareReportHtml(){
- return `<h2>${tr('Compare scenarios · rates and repayment periods')}</h2><div class="g2"><div><h3>${tr('Total loan and interest by rate')}</h3>${$('cr1').innerHTML}</div><div><h3>${tr('Monthly EMI by rate')}</h3>${$('cr2').innerHTML}</div><div><h3>${tr('Monthly EMI by repayment period')}</h3>${$('ct1').innerHTML}</div><div><h3>${tr('Total interest by repayment period')}</h3>${$('ct2').innerHTML}</div></div><p class="n9">${tr('These charts re-run the primary plan with the rate and tenure scenarios from the Compare tab.')}</p>`;
-}
-function scenarioCompareReportHtml2(){
- return `<h2>${tr('Compare scenarios · fees and semesters')}</h2><div class="g2"><div><h3>${tr('Borrowed vs covered by savings')}</h3>${$('cp1').innerHTML}</div><div><h3>${tr('Monthly EMI by semester fee')}</h3>${$('cp2').innerHTML}</div><div><h3>${tr('How each fee is funded')}</h3>${$('cs1').innerHTML}</div><div><h3>${tr('Interest each semester')}</h3>${$('cs2').innerHTML}</div></div><p class="n9">${tr('Fee scenarios scale the current average semester fee. Semester charts show the current detailed plan.')}</p>`;
-}
-function scenarioCompareReportHtml3(){return `<h2>${tr('Simple vs compound interest')}</h2>${$('cy1').innerHTML}<h3>${tr('Loan at EMI start')}</h3>${tyT()}<p class="n9">${tyNote()}</p>`;}
-
 /* ===== events ===== */
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))$('qr').hidden=true;const t=e.target.closest('button');if(!t)return;const d=t.dataset;
- if(d.cpEditOpen!==undefined)cpOpen(+d.cpEditOpen);
- else if(d.cpEditTab!==undefined)cpSetEditorTab(+d.cpEditTab);
- else if(t.id==='cpOpenEditor')cpOpen();
- else if(t.id==='cpClose'||t.id==='cpDone'||t.id==='cpDone2')cpClose();
- else if(t.id==='cpCopyAtoB')cpCopyAtoB();
- else if(d.cpAuto!==undefined){const i=+d.cpIndex,p=CP[i],k=d.cpField,sem=d.cpSem==='m'?'m':+d.cpSem;if(!p)return;if(d.cpSem==='m')p.mor.sav=null;else p.sems[sem][k]=null;renderCPEditors();renderCPResults()}
- else if(d.cpSync!==undefined)cpSync(+d.cpSync,false);
- else if(d.cpSyncAll!==undefined)cpSync(+d.cpSyncAll,true);
- else if(d.cpLumpAdd!==undefined){const i=+d.cpLumpAdd;CP[i].emiLumps.push({m:24,a:500000});renderCPEditors();renderCPResults()}
- else if(d.cpLumpRemove!==undefined){const i=+d.cpIndex;CP[i].emiLumps.splice(+d.cpLumpRemove,1);renderCPEditors();renderCPResults()}
- else if(d.tab)showTab(d.tab);
+ if(d.tab)showTab(d.tab);
  else if(d.auto){cur(d.o)[d.k]=null;calc()}
  else if(d.lrm!==undefined){G.lumps.splice(+d.lrm,1);calc()}
  else if(d.bt)blockTool(t);
@@ -1454,33 +755,22 @@ document.addEventListener('click',e=>{if(!e.target.closest('.search'))$('qr').hi
   case 'lad':addLump();break;
   case 'rst':G={...DG,lumps:[],cmpR:[]};M=mkM();S=[];RB=[];resize();applyTen();buildG();buildSems();calc();if(TAB==='rep')buildReport();break;
   case 'crst':G.cmpR=[];renderCmp();break;
-  case 'cpReset':CP=cpDefault();CPW=cpWhatIfDefault();renderCP();toast(tr('Comparison reset from the current Plan'));break;
-  case 'cpPdf':cpOpenExport();break;
-  case 'cpExportClose':cpCloseExport();break;
-  case 'cpExportQuick':exportCPPDF({summary:true,charts:true});break;
-  case 'cpExportSelected':exportCPPDF({summary:$('cpExpSummary').checked,charts:$('cpExpCharts').checked,semesters:$('cpExpSemesters').checked,detailA:$('cpExpDetailA').checked,detailB:$('cpExpDetailB').checked,monthly:$('cpExpEMI').checked});break;
-  case 'cpExportFull':cpCloseExport();exportPDF();break;
   case 'pdfq':case 'rPdf':exportPDF();break;
   case 'rPrint':printReport();break;
   case 'rEdit':setEdit(!EDIT);break;
   case 'rReb':buildReport();toast(tr('Report rebuilt from your current numbers'));break}});
 document.addEventListener('input',e=>{const el=e.target,d=el.dataset;
  if(el.id==='q'){jumpSearch(el.value);return}
- if(d.cpwPlan!==undefined&&d.cpwField){const i=+d.cpwPlan,w=CPW[i];if(!w)return;let v=el.value===''?null:+el.value;if(v!==null){if(d.cpwField==='rate')v=clamp(v,0,40);else if(d.cpwField==='years')v=clamp(Math.round(v),0,25);else if(d.cpwField==='months')v=clamp(Math.round(v),0,11)}w[d.cpwField]=v;renderCPResults();return}
- if(el.dataset.cpIndex!==undefined&&el.tagName==='INPUT'&&el.type!=='checkbox'){cpHandleField(el,'input');return}
  if(d.cr!==undefined){const v=parseFloat(el.value);G.cmpR[+d.cr]=isNaN(v)?null:clamp(v,0,40);renderCmp();return}
  if(el.id==='cmpCap'){const v=parseFloat(el.value);G.cap=isNaN(v)?null:Math.max(0,v);renderCmp();return}
  if(el.tagName!=='INPUT'||!d.k||el.type==='checkbox')return;const v=parseFloat(el.value);set(d.o,d.k,isNaN(v)?(NUL.includes(d.k)?null:SP[d.k][1]):v,1)});
 document.addEventListener('change',e=>{const el=e.target,d=el.dataset;
- if(d.cpwPlan!==undefined&&d.cpwToggle){const i=+d.cpwPlan,w=CPW[i];if(!w)return;w[d.cpwToggle==='rate'?'rateOn':'tenOn']=el.checked;renderCPWhatIfControls();renderCPResults();return}
- if(d.cpwPlan!==undefined&&d.cpwField){const i=+d.cpwPlan,w=CPW[i];if(!w)return;const v=+el.value;if(d.cpwField==='rate')w.rate=clamp(v,0,40);else if(d.cpwField==='years')w.years=clamp(Math.round(v),0,25);else if(d.cpwField==='months')w.months=clamp(Math.round(v),0,11);renderCPResults();return}
  if(el.id==='lang')return setLang(el.value);
  if(el.id==='vbase'){G.base=el.value;return calc()}
  if(el.id==='t6on'){G.t6on=el.checked;return calc()}
  if(el.id==='t6ten'){G.t6=el.value;return calc()}
  if(el.id==='t6mode'){G.t6m=el.value;return calc()}
  if(el.id==='cmpT'){G.cmpT=+el.value;return renderCmp()}
- if(d.cpIndex!==undefined){cpHandleField(el,'change');return}
  if(el.id==='rMo'){G.rmo=el.checked;const b=RB.find(x=>x.id==='amm');if(b){b.hidden=!el.checked;paginate()}return}
  if(!d.k)return;
  if(el.type==='checkbox')set(d.o,d.k,el.checked,1);
@@ -1490,12 +780,8 @@ document.addEventListener('toggle',e=>{const d=e.target.dataset;if(d&&d.i!==unde
 addEventListener('resize',()=>{if(TAB==='rep')requestAnimationFrame(fitScale)},{passive:true});
 $('q').addEventListener('focus',()=>jumpSearch($('q').value));
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const x=document.querySelector('#qr button');if(x)x.click()}else if(e.key==='Escape')$('qr').hidden=true});
-$('cp-modal').addEventListener('click',e=>{if(e.target===$('cp-modal'))cpClose()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cp-modal').hidden)cpClose()});
 
 const TRN=[["yr", "વર્ષ", "वर्ष"], ["mo", "મહિના", "माह"], ["Simple: interest on original principal. Compound: unpaid interest also earns interest.", "સાદું: મૂળ મુદ્દલ પર વ્યાજ. ચક્રવૃદ્ધિ: બાકી વ્યાજ પર પણ વ્યાજ લાગે છે.", "साधारण: मूलधन पर ब्याज। चक्रवृद्धि: बकाया ब्याज पर भी ब्याज लगता है।"], ["↺ auto", "↺ ઓટો", "↺ ऑटो"], ["Moratorium period", "મોરેટોરિયમ સમયગાળો", "मोरेटोरियम अवधि"], ["{0} months after the course", "કોર્સ પછીના {0} મહિના", "कोर्स के बाद {0} महीने"], ["Stipend and savings here pay interest first; unpaid interest is added to the loan when EMIs start. Enter 0 if you get no stipend after the course. Length and handling are set in Basics.", "અહીં સ્ટાઇપેન્ડ અને બચત પહેલા વ્યાજ ચૂકવે છે; ન ચૂકવાયેલું વ્યાજ EMI શરૂ થાય ત્યારે લોનમાં ઉમેરાય છે. કોર્સ પછી સ્ટાઇપેન્ડ ન મળે તો 0 લખો. સમયગાળો અને રીત \"મૂળભૂત વિગતો\" માં નક્કી થાય છે.", "यहाँ स्टाइपेंड और बचत पहले ब्याज चुकाते हैं; न चुकाया ब्याज EMI शुरू होने पर लोन में जुड़ जाता है। कोर्स के बाद स्टाइपेंड न मिले तो 0 लिखें। अवधि और तरीका \"बुनियादी जानकारी\" में तय होते हैं।"], ["Use last semester's stipend, expenses and income", "છેલ્લા સેમેસ્ટરનું સ્ટાઇપેન્ડ, ખર્ચ અને આવક વાપરો", "पिछले सेमेस्टर का स्टाइपेंड, खर्च और आय इस्तेमाल करें"], ["Semester", "સેમેસ્ટર", "सेमेस्टर"], ["Limit", "મર્યાદા", "सीमा"], ["Owed {0} minus savings {1}", "બાકી {0} − બચત {1}", "बकाया {0} − बचत {1}"], ["Savings cover {0}; interest saved {1}", "બચતથી {0} ભરાયા; વ્યાજ બચ્યું {1}", "बचत से {0} चुके; ब्याज बचा {1}"], ["Course {0} + moratorium {1}", "કોર્સ {0} + મોરેટોરિયમ {1}", "कोर्स {0} + मोरेटोरियम {1}"], ["You pay {0} of moratorium interest yourself", "મોરેટોરિયમનું {0} વ્યાજ તમે જાતે ભરો છો", "मोरेटोरियम का {0} ब्याज आप खुद भरते हैं"], ["{0} moratorium interest paid from stipend/savings; {1} added", "મોરેટોરિયમ વ્યાજ {0} સ્ટાઇપેન્ડ/બચતમાંથી ભરાયું; {1} ઉમેરાયું", "मोरेटोरियम ब्याज {0} स्टाइपेंड/बचत से चुका; {1} जुड़ा"], ["Interest after EMIs start: {0}", "EMI શરૂ થયા પછીનું વ્યાજ: {0}", "EMI शुरू होने के बाद का ब्याज: {0}"], ["Fees total {0}. Savings and other funds cover {1}, so you borrow {2}.", "કુલ ફી {0}. બચત અને અન્ય રકમથી {1} ભરાય છે, એટલે તમે {2} લોન લો છો.", "कुल फीस {0}। बचत और अन्य राशि से {1} चुकता है, इसलिए आप {2} लोन लेते हैं।"], ["Interest of {0} accrues during the course ({1} paid from your stipend).", "કોર્સ દરમિયાન {0} વ્યાજ ચડે છે ({1} તમારા સ્ટાઇપેન્ડમાંથી ભરાયું).", "कोर्स के दौरान {0} ब्याज बनता है ({1} आपके स्टाइपेंड से चुका)।"], ["At graduation you owe {0} and hold {1} in savings (net debt {2}).", "કોર્સ પૂરો થતાં તમારે {0} ભરવાના છે અને બચતમાં {1} છે (ચોખ્ખું દેવું {2}).", "कोर्स पूरा होने पर आप पर {0} बकाया है और बचत में {1} है (शुद्ध कर्ज {2})।"], ["After the {0}-month moratorium EMIs are charged on {1}; over 10 years that is about {2} a month.", "{0} મહિનાના મોરેટોરિયમ પછી EMI {1} પર લાગે છે; 10 વર્ષમાં તે મહિને લગભગ {2} થાય.", "{0} महीने के मोरेटोरियम के बाद EMI {1} पर लगती है; 10 साल में यह लगभग {2} प्रति माह होती है।"], ["No EMI is needed.", "EMI ની જરૂર નથી.", "EMI की जरूरत नहीं है।"], ["Spending is higher than income in some semesters; the shortfall is added to your loan.", "કેટલાક સેમેસ્ટરમાં ખર્ચ આવક કરતાં વધારે છે; ઘટ તમારી લોનમાં ઉમેરાય છે.", "कुछ सेमेस्टर में खर्च आय से ज्यादा है; कमी आपके लोन में जुड़ जाती है।"], ["{0} of interest was not paid from your stipend and is included in what you owe.", "{0} વ્યાજ સ્ટાઇપેન્ડમાંથી ભરાયું નથી અને તમારા બાકીમાં ગણાયું છે.", "{0} ब्याज स्टाइपेंड से नहीं चुका और आपके बकाया में शामिल है।"], ["Most banks allow at most 15 years of repayment after the moratorium.", "મોટાભાગની બેંકો મોરેટોરિયમ પછી વધુમાં વધુ 15 વર્ષ ચુકવણી માટે આપે છે.", "ज्यादातर बैंक मोरेटोरियम के बाद अधिकतम 15 साल चुकाने का समय देते हैं।"], ["Sem {0} (M{1}–M{2})", "સેમ {0} (M{1}–M{2})", "सेम {0} (M{1}–M{2})"], ["paid by you", "તમે ભર્યું", "आपने चुकाया"], ["Sem {0}", "સેમ {0}", "सेम {0}"], ["shortfall", "ઘટ", "कमी"], ["Your plan", "તમારો પ્લાન", "आपका प्लान"], ["m", " મહિના", " महीने"], ["/mo", "/મહિને", "/माह"], ["Repayment interest", "ચુકવણી દરમિયાન વ્યાજ", "चुकौती के दौरान ब्याज"], ["Total", "કુલ", "कुल"], ["pt", "પોઇન્ટ", "अंक"], ["Simple interest is calculated on the original principal. Compound interest is calculated on the principal plus unpaid interest.", "સાદું વ્યાજ મૂળ મુદ્દલ પર ગણાય છે. ચક્રવૃદ્ધિ વ્યાજ મુદ્દલ અને બાકી રહેલા વ્યાજ પર ગણાય છે.", "साधारण ब्याज मूलधन पर लगता है। चक्रवृद्धि ब्याज मूलधन और बकाया ब्याज दोनों पर लगता है।"], ["No interest is left unpaid with these inputs, so both methods give the same result.", "આ આંકડાઓ મુજબ કોઈ વ્યાજ બાકી રહેતું નથી, તેથી બંને પદ્ધતિઓનું પરિણામ સરખું આવે છે.", "इन आंकड़ों में ब्याज बकाया नहीं रहता, इसलिए दोनों तरीकों का नतीजा समान है।"], ["Unpaid interest: {0}. Compound interest also accrues on this amount.", "બાકી વ્યાજ: {0}. ચક્રવૃદ્ધિમાં આ રકમ પર પણ વ્યાજ લાગે છે.", "बकाया ब्याज: {0}। चक्रवृद्धि में इस राशि पर भी ब्याज लगता है।"], ["EMI start", "EMI શરૂ", "EMI शुरू"], ["With your savings", "તમારી બચત સાથે", "आपकी बचत के साथ"], ["Borrow everything", "બધું લોનથી", "सब कुछ लोन से"], ["Savings", "બચત", "बचत"], ["Savings / other funds", "બચત / અન્ય રકમ", "बचत / अन्य राशि"], ["Borrowed", "લીધેલી લોન", "ली गई लोन"], ["Prepaid to loans", "લોનમાં અગાઉથી ભર્યું", "लोन में अग्रिम चुकाया"], ["Plan", "પ્લાન", "प्लान"], ["y", " વર્ષ", " वर्ष"], ["Monthly EMI", "માસિક EMI", "मासिक EMI"], ["total cost", "કુલ ખર્ચ", "कुल लागत"], ["Loan borrowed", "લીધેલી લોન", "ली गई लोन"], ["Interest in the course", "કોર્સ દરમિયાન વ્યાજ", "कोर्स के दौरान ब्याज"], ["Moratorium interest", "મોરેટોરિયમ વ્યાજ", "मोरेटोरियम ब्याज"], ["Interest after EMIs start", "EMI શરૂ થયા પછીનું વ્યાજ", "EMI शुरू होने के बाद का ब्याज"], ["Without lump sums", "એકસાથે રકમ વગર", "एकमुश्त राशि के बिना"], ["months", "મહિના", "महीने"], ["years", "વર્ષ", "वर्ष"], ["Total interest", "કુલ વ્યાજ", "कुल ब्याज"], ["With lump sums", "એકસાથે રકમ સાથે", "एकमुश्त राशि के साथ"], ["You save", "તમારી બચત", "आपकी बचत"], ["{0} months shorter", "{0} મહિના ઓછા", "{0} महीने कम"], ["EMI change", "EMI માં ફેરફાર", "EMI में बदलाव"], ["Interest", "વ્યાજ", "ब्याज"], ["Principal", "મુદ્દલ", "मूलधन"], ["Lump sums", "એકસાથે રકમ", "एकमुश्त राशि"], ["Month 1 is the first EMI, after the {0}-month moratorium. Each EMI is split into interest (X) and principal (Y). Lump sums go to the highest-rate loan first. Applied: {1} of {2} entered.", "મહિનો 1 એટલે {0} મહિનાના મોરેટોરિયમ પછીનો પહેલો EMI. દરેક EMI વ્યાજ (X) અને મુદ્દલ (Y) માં વહેંચાય છે. એકસાથે રકમ પહેલા સૌથી વધુ દરવાળી લોનમાં જાય છે. લાગુ થયું: {2} માંથી {1}.", "महीना 1 यानी {0} महीने के मोरेटोरियम के बाद की पहली EMI। हर EMI ब्याज (X) और मूलधन (Y) में बंटती है। एकमुश्त राशि पहले सबसे ऊँची दर वाले लोन में जाती है। लागू हुई: {2} में से {1}।"], ["Month", "મહિનો", "महीना"], ["No lump sums added yet.", "હજી કોઈ એકસાથે રકમ ઉમેરી નથી.", "अभी कोई एकमुश्त राशि नहीं जोड़ी।"], ["Borrow {0} @ {1}% {2}", "લોન {0} @ {1}% {2}", "लोन {0} @ {1}% {2}"], ["Auto", "ઓટો", "ऑटो"], ["(fee − savings − other funds)", "(ફી − બચત − અન્ય રકમ)", "(फीस − बचत − अन्य राशि)"], ["You are overriding it.", "તમે તેને બદલી રહ્યા છો.", "आप इसे बदल रहे हैं।"], ["(opening savings)", "(શરૂઆતની બચત)", "(शुरुआती बचत)"], ["from the previous semester", "ગયા સેમેસ્ટરમાંથી", "पिछले सेमेस्टर से"], ["You edited this.", "તમે આ બદલ્યું છે.", "आपने इसे बदला है।"], ["left after the last semester", "છેલ્લા સેમેસ્ટર પછી બચેલી", "आखिरी सेमेस्टर के बाद बची"], ["not carried: it cuts the loan at graduation instead", "આગળ ન લઈ જવાઈ: તેના બદલે કોર્સ પૂરો થતાં લોન ઘટાડે છે", "आगे नहीं ले जाई गई: इसके बजाय कोर्स पूरा होने पर लोन घटाती है"], ["You pay {0}", "તમે ભરો {0}", "आप चुकाएँ {0}"], ["{0} paid · {1} added", "{0} ભર્યું · {1} ઉમેરાયું", "{0} चुकाया · {1} जुड़ा"], ["EMI is charged on {0} ({1}, plus interest added during the {2}-month moratorium). Average rate {3}%.", "EMI {0} પર લાગે છે ({1}, ઉપરાંત {2} મહિનાના મોરેટોરિયમમાં ઉમેરાયેલું વ્યાજ). સરેરાશ દર {3}%.", "EMI {0} पर लगती है ({1}, साथ में {2} महीने के मोरेटोरियम में जुड़ा ब्याज)। औसत दर {3}%।"], ["All loans over {0} years ({1}m)", "બધી લોન {0} વર્ષમાં ({1} મહિના)", "सभी लोन {0} साल में ({1} महीने)"], ["All loans over {0} ({1}m)", "બધી લોન {0} માં ({1} મહિના)", "सभी लोन {0} में ({1} महीने)"], ["Your plan: each loan on its own tenure (set in step 2)", "તમારો પ્લાન: દરેક લોન પોતાની મુદત પ્રમાણે (પગલું 2 માં નક્કી)", "आपका प्लान: हर लोन अपनी अवधि के अनुसार (चरण 2 में तय)"], ["Enter an installment number (1 or more) and an amount", "હપ્તા નંબર (1 કે વધુ) અને રકમ લખો", "किस्त संख्या (1 या ज्यादा) और राशि लिखें"], ["Rate", "દર", "दर"], ["Each +1 point of interest adds about {0} to the EMI and {1} to total interest", "વ્યાજમાં દર +1 પોઇન્ટે EMI લગભગ {0} અને કુલ વ્યાજ {1} વધે છે", "ब्याज में हर +1 अंक पर EMI लगभग {0} और कुल ब्याज {1} बढ़ता है"], ["Lowest EMI {0} at {1}%", "સૌથી ઓછી EMI {0} ({1}% એ)", "सबसे कम EMI {0} ({1}% पर)"], ["= your current rate", "= તમારો હાલનો દર", "= आपकी मौजूदा दर"], ["★ Best fit: {0} years, EMI {1}, total interest {2}", "★ શ્રેષ્ઠ મેળ: {0} વર્ષ, EMI {1}, કુલ વ્યાજ {2}", "★ सबसे उपयुक्त: {0} साल, EMI {1}, कुल ब्याज {2}"], ["No period up to 15 years keeps the EMI within {0}", "15 વર્ષ સુધીની કોઈ મુદતમાં EMI {0} ની અંદર રહેતી નથી", "15 साल तक की किसी अवधि में EMI {0} के भीतर नहीं रहती"], ["Choosing {0} instead of {1} years saves {2} of interest but raises the EMI by {3}", "{1} ને બદલે {0} વર્ષ પસંદ કરવાથી {2} વ્યાજ બચે છે પણ EMI {3} વધે છે", "{1} की जगह {0} साल चुनने से {2} ब्याज बचता है पर EMI {3} बढ़ती है"], ["Red hatch = above your limit", "લાલ જાળી = તમારી મર્યાદા કરતાં વધુ", "लाल जाली = आपकी सीमा से ऊपर"], ["Covered by savings", "બચતથી ભરાયેલું", "बचत से चुकाया"], ["Each extra ₹1L of fee per semester adds about {0} to the EMI and {1} to total interest", "દર સેમેસ્ટર ફીમાં વધારાના ₹1L થી EMI લગભગ {0} અને કુલ વ્યાજ {1} વધે છે", "हर सेमेस्टर फीस में अतिरिक्त ₹1L से EMI लगभग {0} और कुल ब्याज {1} बढ़ता है"], ["Green hatch bar = your current fee", "લીલી જાળીવાળો સ્તંભ = તમારી હાલની ફી", "हरी जाली वाला स्तंभ = आपकी मौजूदा फीस"], ["Interest accrued", "ચડેલું વ્યાજ", "बना हुआ ब्याज"], ["Paid from stipend/savings", "સ્ટાઇપેન્ડ/બચતમાંથી ભર્યું", "स्टाइपेंड/बचत से चुकाया"], ["Residency Loan Report Card", "રેસિડેન્સી લોન રિપોર્ટ કાર્ડ", "रेज़िडेंसी लोन रिपोर्ट कार्ड"], ["{0} semesters", "{0} સેમેસ્ટર", "{0} सेमेस्टर"], ["Summary", "સારાંશ", "सारांश"], ["Loan and interest overview", "કોર્સ અને મોરેટોરિયમ દરમિયાન લોનની બાકી રકમ", "कोर्स और मोरेटोरियम के दौरान लोन का बकाया"], ["How each fee is funded", "દરેક ફી કેવી રીતે ભરાય છે", "हर फीस कैसे चुकाई जाती है"], ["Monthly EMI by repayment period", "ચુકવણી મુદત મુજબ માસિક EMI", "चुकौती अवधि के अनुसार मासिक EMI"], ["Where the money goes", "પૈસા ક્યાં જાય છે", "पैसा कहाँ जाता है"], ["Interest each semester", "દરેક સેમેસ્ટરનું વ્યાજ", "हर सेमेस्टर का ब्याज"], ["Semester by semester", "સેમેસ્ટર પ્રમાણે", "सेमेस्टर के अनुसार"], ["edited by hand", "હાથે બદલેલું", "हाथ से बदला"], ["savings not carried forward", "બચત આગળ લઈ ગયા નથી", "बचत आगे नहीं ले गए"], ["Your loans", "તમારી લોન", "आपके लोन"], ["Repayment options", "ચુકવણીના વિકલ્પો", "चुकौती के विकल्प"], ["EMIs are charged on the amount outstanding when EMIs start ({0}).", "EMI શરૂ થાય ત્યારે બાકી રકમ પર EMI લાગે છે ({0}).", "EMI शुरू होने पर बकाया राशि पर EMI लगती है ({0})।"], ["Rate and interest-type checks", "દર અને વ્યાજ પ્રકારની ચકાસણી", "दर और ब्याज प्रकार की जाँच"], ["What if interest rates change?", "વ્યાજ દર બદલાય તો?", "ब्याज दर बदले तो?"], ["Simple vs compound interest", "સાદું વિ. ચક્રવૃદ્ધિ વ્યાજ", "साधारण बनाम चक्रवृद्धि ब्याज"], ["EMI schedule by year", "વર્ષ પ્રમાણે EMI સમયપત્રક", "वर्ष के अनुसार EMI अनुसूची"], ["Month 1 is the first EMI, after the {0}-month moratorium.", "મહિનો 1 એટલે {0} મહિનાના મોરેટોરિયમ પછીનો પહેલો EMI.", "महीना 1 यानी {0} महीने के मोरेटोरियम के बाद की पहली EMI।"], ["Balance left each year", "દર વર્ષે બાકી રકમ", "हर साल बचा बकाया"], ["Interest vs principal each year", "દર વર્ષે વ્યાજ અને મુદ્દલ", "हर साल ब्याज और मूलधन"], ["Month-by-month schedule", "મહિના પ્રમાણે સમયપત્રક", "महीने के अनुसार अनुसूची"], ["Notes and assumptions", "નોંધ અને ધારણાઓ", "नोट और मान्यताएँ"], ["One semester = 6 months. Interest is charged from the start of each semester on the amount disbursed.", "એક સેમેસ્ટર = 6 મહિના. દરેક સેમેસ્ટરની શરૂઆતથી ચૂકવાયેલી રકમ પર વ્યાજ લાગે છે.", "एक सेमेस्टर = 6 महीने। हर सेमेस्टर की शुरुआत से वितरित राशि पर ब्याज लगता है।"], ["Simple interest is charged on the loan only; compound interest also charges interest on unpaid interest.", "સાદું વ્યાજ ફક્ત લોન પર લાગે છે; ચક્રવૃદ્ધિ વ્યાજમાં ન ચૂકવેલા વ્યાજ પર પણ વ્યાજ લાગે છે.", "साधारण ब्याज सिर्फ़ लोन पर लगता है; चक्रवृद्धि ब्याज में न चुकाए ब्याज पर भी ब्याज लगता है।"], ["During the moratorium your stipend and savings pay interest first; unpaid interest is added to the loan and EMIs are charged on the total (IBA model scheme practice).", "મોરેટોરિયમ દરમિયાન સ્ટાઇપેન્ડ અને બચત પહેલા વ્યાજ ચૂકવે છે; ન ચૂકવાયેલું વ્યાજ લોનમાં ઉમેરાય છે અને કુલ રકમ પર EMI લાગે છે (IBA મોડેલ યોજનાની પ્રથા).", "मोरेटोरियम के दौरान स्टाइपेंड और बचत पहले ब्याज चुकाते हैं; न चुकाया ब्याज लोन में जुड़ता है और कुल राशि पर EMI लगती है (IBA मॉडल योजना की प्रथा)।"], ["EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1) on a monthly reducing balance, per loan at its own rate.", "EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1) — માસિક ઘટતા બાકી પર, દરેક લોન પોતાના દર મુજબ.", "EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1) — मासिक घटते शेष पर, हर लोन अपनी दर के अनुसार।"], ["Not modelled: processing fees, interest concessions or subsidies, floating-rate changes, insurance and the Section 80E tax benefit. Estimates only, not financial advice; confirm with your lender.", "ગણતરીમાં સામેલ નથી: પ્રોસેસિંગ ફી, વ્યાજ રાહત/સબસિડી, ફ્લોટિંગ દરમાં ફેરફાર, વીમો અને કલમ 80E નો કર લાભ. ફક્ત અંદાજ છે, નાણાકીય સલાહ નથી; તમારી બેંક સાથે ખાતરી કરો.", "गणना में शामिल नहीं: प्रोसेसिंग शुल्क, ब्याज रियायत/सब्सिडी, फ्लोटिंग दर में बदलाव, बीमा और धारा 80E का कर लाभ। सिर्फ़ अनुमान है, वित्तीय सलाह नहीं; अपने बैंक से पुष्टि करें।"], ["Estimates only, not financial advice", "ફક્ત અંદાજ, નાણાકીય સલાહ નથી", "सिर्फ़ अनुमान, वित्तीय सलाह नहीं"], ["Preparing PDF…", "PDF તૈયાર થાય છે…", "PDF तैयार हो रही है…"], ["PDF downloaded", "PDF ડાઉનલોડ થઈ", "PDF डाउनलोड हो गई"], ["Direct download is not available in this browser. Opening the print dialog: choose Save as PDF.", "આ બ્રાઉઝરમાં સીધું ડાઉનલોડ શક્ય નથી. પ્રિન્ટ ખુલે છે: \"Save as PDF\" પસંદ કરો.", "इस ब्राउज़र में सीधा डाउनलोड संभव नहीं। प्रिंट खुल रहा है: \"Save as PDF\" चुनें।"], ["Report rebuilt from your current numbers", "રિપોર્ટ તમારા હાલના આંકડા મુજબ ફરી બન્યો", "रिपोर्ट आपके मौजूदा आंकड़ों से दोबारा बनी"], ["Course length (semesters)", "કોર્સની લંબાઈ (સેમેસ્ટર)", "कोर्स की अवधि (सेमेस्टर)"], ["Fee per semester (₹)", "સેમેસ્ટર દીઠ ફી (₹)", "प्रति सेमेस्टर फीस (₹)"], ["Stipend per month (₹)", "માસિક સ્ટાઇપેન્ડ (₹)", "मासिक स्टाइपेंड (₹)"], ["Living expenses per month (₹)", "માસિક રહેવા-ખાવાનો ખર્ચ (₹)", "मासिक रहने-खाने का खर्च (₹)"], ["Other income per month (₹)", "માસિક અન્ય આવક (₹)", "मासिक अन्य आय (₹)"], ["Loan interest (% per year)", "લોન વ્યાજ (વાર્ષિક %)", "लोन ब्याज (वार्षिक %)"], ["Interest type", "વ્યાજનો પ્રકાર", "ब्याज का प्रकार"], ["Repayment tenure", "ચુકવણીની મુદત", "चुकौती अवधि"], ["Lump-sum repayment (₹)", "એકસાથે ચુકવણી (₹)", "एकमुश्त चुकौती (₹)"], ["Savings you already have (₹)", "તમારી પાસે પહેલેથી બચત (₹)", "आपके पास पहले से बचत (₹)"], ["Yield on your savings (% per year)", "તમારી બચત પર વળતર (વાર્ષિક %)", "आपकी बचत पर रिटर्न (वार्षिक %)"], ["Interest during the course", "કોર્સ દરમિયાન વ્યાજ", "कोर्स के दौरान ब्याज"], ["Moratorium after the course (months)", "કોર્સ પછી મોરેટોરિયમ (મહિના)", "कोर्स के बाद मोरेटोरियम (महीने)"], ["Interest during the moratorium", "મોરેટોરિયમ દરમિયાન વ્યાજ", "मोरेटोरियम के दौरान ब्याज"], ["Custom tenure", "પોતાની મુદત", "अपनी अवधि"], ["Tenure for later semesters", "પછીના સેમેસ્ટર માટે મુદત", "बाद के सेमेस्टर के लिए अवधि"], ["Savings carried in (₹)", "આગળ લાવેલી બચત (₹)", "आगे लाई गई बचत (₹)"], ["Other funds for the fee (₹)", "ફી માટે અન્ય રકમ (₹)", "फीस के लिए अन्य राशि (₹)"], ["Required loan amount (₹)", "જરૂરી લોન રકમ (₹)", "आवश्यक लोन राशि (₹)"], ["Usually 6 for MD/MS (3 years).", "MD/MS માટે સામાન્ય રીતે 6 (3 વર્ષ).", "MD/MS के लिए आमतौर पर 6 (3 साल)।"], ["Charged every 6 months.", "દર 6 મહિને ભરવાની ફી.", "हर 6 महीने पर लगने वाली फीस।"], ["Take-home amount; varies by state and year.", "હાથમાં આવતી રકમ; રાજ્ય અને વર્ષ પ્રમાણે બદલાય.", "हाथ में आने वाली राशि; राज्य और साल के अनुसार बदलती है।"], ["Rent, food, travel and other costs.", "ભાડું, ભોજન, મુસાફરી અને અન્ય ખર્ચ.", "किराया, खाना, यात्रा और अन्य खर्च।"], ["Moonlighting, family support (optional).", "વધારાનું કામ, પરિવારની મદદ (વૈકલ્પિક).", "अतिरिक्त काम, परिवार की मदद (वैकल्पिक)।"], ["Rate on this semester's loan: bank or outside lender.", "આ સેમેસ્ટરની લોનનો દર: બેંક કે બહારનો ધીરનાર.", "इस सेमेस्टर के लोन की दर: बैंक या बाहरी ऋणदाता।"], ["Applies to every semester when changed here. It matters only when interest is left unpaid.", "અહીં બદલવાથી દરેક સેમેસ્ટરને લાગુ પડે છે. વ્યાજ બાકી રહે ત્યારે જ તેની અસર થાય છે.", "यहाँ बदलने से हर सेमेस्टर पर लागू होता है। असर तभी होता है जब ब्याज बाकी रहे।"], ["Time to repay after the moratorium.", "મોરેટોરિયમ પછી ચૂકવવાનો સમય.", "मोरेटोरियम के बाद चुकाने का समय।"], ["Extra money from outside your stipend. Cuts the highest-rate loan first.", "સ્ટાઇપેન્ડ સિવાયની વધારાની રકમ. સૌથી વધુ દરવાળી લોન પહેલા ઘટાડે છે.", "स्टाइपेंड के अलावा अतिरिक्त राशि। सबसे ऊँची दर वाला लोन पहले घटाती है।"], ["Money you can use for fees at the start.", "શરૂઆતમાં ફી માટે વાપરી શકાય તેવી રકમ.", "शुरुआत में फीस के लिए इस्तेमाल हो सकने वाली राशि।"], ["Interest on money you keep saved. 0 = ignore.", "બચત રાખેલી રકમ પર મળતું વ્યાજ. 0 = ગણવું નહીં.", "जमा बचत पर मिलने वाला ब्याज। 0 = न गिनें।"], ["Paying monthly keeps the loan from growing.", "દર મહિને ભરવાથી લોન વધતી નથી.", "हर महीने चुकाने से लोन बढ़ता नहीं।"], ["Repayment holiday after the course. Banks give 6–12 months; the IBA model gives 1 year.", "કોર્સ પછી ચુકવણીમાંથી રાહત. બેંકો 6–12 મહિના આપે છે; IBA મોડેલમાં 1 વર્ષ.", "कोर्स के बाद चुकौती से राहत। बैंक 6–12 महीने देते हैं; IBA मॉडल में 1 साल।"], ["Moratorium stipend and savings pay interest first; the rest is added to the loan.", "મોરેટોરિયમમાં સ્ટાઇપેન્ડ અને બચત પહેલા વ્યાજ ચૂકવે છે; બાકીનું લોનમાં ઉમેરાય છે.", "मोरेटोरियम में स्टाइपेंड और बचत पहले ब्याज चुकाते हैं; बाकी लोन में जुड़ता है।"], ["Any period from 1 month to 25 years.", "1 મહિનાથી 25 વર્ષ સુધીની કોઈપણ મુદત.", "1 महीने से 25 साल तक कोई भी अवधि।"], ["Banks run ONE repayment schedule for all loans, so keep \"Same\". Use the reducing option only if your lender fixes the end date from the first disbursement.", "બેંકો બધી લોન માટે એક જ ચુકવણી સમયપત્રક રાખે છે, એટલે \"સમાન\" રાખો. ધીરનાર પહેલા વિતરણથી અંતિમ તારીખ નક્કી કરે તો જ ઘટતો વિકલ્પ વાપરો.", "बैंक सभी लोन के लिए एक ही चुकौती अनुसूची रखते हैं, इसलिए \"समान\" रखें। घटता विकल्प तभी इस्तेमाल करें जब ऋणदाता पहले वितरण से अंतिम तारीख तय करे।"], ["Previous semester leftover savings. Edit to add earnings or subtract expenses.", "ગયા સેમેસ્ટરની બચેલી બચત. કમાણી ઉમેરવા કે ખર્ચ બાદ કરવા માટે બદલો.", "पिछले सेमेस्टर की बची बचत। कमाई जोड़ने या खर्च घटाने के लिए बदलें।"], ["One-time money for this semester's fee (family, scholarship).", "આ સેમેસ્ટરની ફી માટે એકવારની રકમ (પરિવાર, સ્કોલરશિપ).", "इस सेमेस्टर की फीस के लिए एकबारगी राशि (परिवार, स्कॉलरशिप)।"], ["Fee − savings − other funds. Borrow more and the extra stays in savings.", "ફી − બચત − અન્ય રકમ. વધારે લો તો વધારાની રકમ બચતમાં રહે છે.", "फीस − बचत − अन्य राशि। ज्यादा लें तो अतिरिक्त राशि बचत में रहती है।"], ["Title", "શીર્ષક", "शीर्षक"], ["Key figures", "મુખ્ય આંકડા", "मुख्य आंकड़े"], ["Loan balance", "લોનની બાકી રકમ", "लोन का बकाया"], ["Funding and EMI charts", "ફંડિંગ અને EMI ચાર્ટ", "फंडिंग और EMI चार्ट"], ["Cost of borrowing", "લોનનો ખર્ચ", "लोन की लागत"], ["Semester table", "સેમેસ્ટર કોષ્ટક", "सेमेस्टर तालिका"], ["Notes", "નોંધ", "नोट"], ["Fee", "ફી", "फीस"], ["Prev sem savings", "ગયા સેમની બચત", "पिछले सेम की बचत"], ["Carried in", "આગળ લાવેલી", "आगे लाई गई"], ["Lump sum", "એકસાથે રકમ", "एकमुश्त राशि"], ["Other funds", "અન્ય રકમ", "अन्य राशि"], ["Paid from savings / funds", "બચત/રકમમાંથી ભર્યું", "बचत/राशि से चुकाया"], ["Required loan", "જરૂરી લોન", "आवश्यक लोन"], ["Surplus prepaid", "વધારાનું અગાઉથી ભર્યું", "अतिरिक्त अग्रिम चुकाया"], ["Interest paid", "ભરેલું વ્યાજ", "चुकाया ब्याज"], ["Loan owed at end", "અંતે બાકી લોન", "अंत में बकाया लोन"], ["Savings at end", "અંતે બચત", "अंत में बचत"], ["Net income / mo", "ચોખ્ખી આવક / માસ", "शुद्ध आय / माह"], ["Rate & type", "દર અને પ્રકાર", "दर और प्रकार"], ["Period", "સમયગાળો", "अवधि"], ["Savings carried in", "આગળ લાવેલી બચત", "आगे लाई गई बचत"], ["Paid from stipend / savings", "સ્ટાઇપેન્ડ/બચતમાંથી ભર્યું", "स्टाइपेंड/बचत से चुकाया"], ["Added to the loan", "લોનમાં ઉમેરાયું", "लोन में जुड़ा"], ["Leftover savings applied to loan", "બચેલી બચત લોનમાં વપરાઈ", "बची बचत लोन में लगाई"], ["Loan", "લોન", "लोन"], ["Owed at course end", "કોર્સના અંતે બાકી", "कोर्स के अंत में बकाया"], ["EMI base (after moratorium)", "EMI ની રકમ (મોરેટોરિયમ પછી)", "EMI का आधार (मोरेटोरियम के बाद)"], ["Tenure", "મુદત", "अवधि"], ["Repay all loans over", "બધી લોન ચૂકવવાની મુદત", "सभी लोन चुकाने की अवधि"], ["EMI charged on", "EMI જેના પર લાગે", "EMI जिस पर लगे"], ["Interest during repayment", "ચુકવણી દરમિયાન વ્યાજ", "चुकौती के दौरान ब्याज"], ["Total paid in EMIs", "EMI માં કુલ ચૂકવણી", "EMI में कुल भुगतान"], ["Total interest, whole loan", "કુલ વ્યાજ, આખી લોન", "कुल ब्याज, पूरा लोन"], ["Rate change", "દરમાં ફેરફાર", "दर में बदलाव"], ["Loan owed", "બાકી લોન", "बकाया लोन"], ["Net debt", "ચોખ્ખું દેવું", "शुद्ध कर्ज"], ["Interest before EMIs", "EMI પહેલાનું વ્યાજ", "EMI से पहले का ब्याज"], ["EMI (10 yrs)", "EMI (10 વર્ષ)", "EMI (10 वर्ष)"], ["Loan owed at course end", "કોર્સના અંતે બાકી લોન", "कोर्स के अंत में बकाया लोन"], ["Loan when EMIs start", "EMI શરૂ થાય ત્યારે લોન", "EMI शुरू होने पर लोन"], ["Year", "વર્ષ", "वर्ष"], ["EMIs paid", "ભરેલી EMI", "चुकाई EMI"], ["Closing balance", "અંતિમ બાકી", "अंतिम शेष"], ["Opening balance", "શરૂઆતની બાકી", "शुरुआती शेष"], ["EMI paid", "ભરેલી EMI", "चुकाई EMI"], ["Interest (X)", "વ્યાજ (X)", "ब्याज (X)"], ["Principal (Y)", "મુદ્દલ (Y)", "मूलधन (Y)"], ["Cum. interest", "કુલ વ્યાજ (ક્રમિક)", "संचयी ब्याज"], ["Cum. principal", "કુલ મુદ્દલ (ક્રમિક)", "संचयी मूलधन"], ["Simple (bank standard)", "સાદું (બેંકનું ધોરણ)", "साधारण (बैंक मानक)"], ["Compound (monthly)", "ચક્રવૃદ્ધિ (માસિક)", "चक्रवृद्धि (मासिक)"], ["Pay interest monthly from savings", "દર મહિને બચતમાંથી વ્યાજ ભરો", "हर महीने बचत से ब्याज चुकाएँ"], ["Pay nothing, interest builds up", "કંઈ ન ચૂકવો, વ્યાજ વધે છે", "कुछ न चुकाएँ, ब्याज बढ़ता है"], ["Deduct from stipend/savings; add any unpaid interest to the loan", "સ્ટાઇપેન્ડ/બચતમાંથી કાપો; ન ભરાયેલું વ્યાજ લોનમાં ઉમેરો", "स्टाइपेंड/बचत से काटें; न चुकाया ब्याज लोन में जोड़ें"], ["I pay all the interest myself every month", "બધું વ્યાજ દર મહિને જાતે ભરો", "सारा ब्याज हर महीने खुद भरें"], ["Same for every semester (usual for banks)", "દરેક સેમેસ્ટર માટે સમાન (બેંકોમાં સામાન્ય)", "हर सेमेस्टर के लिए समान (बैंकों में आम)"], ["Reduce by 6 months each semester", "દર સેમેસ્ટરે 6 મહિના ઘટાડો", "हर सेमेस्टर 6 महीने घटाएँ"], ["Residency Loan Planner", "રેસિડેન્સી લોન પ્લાનર", "रेज़िडेंसी लोन प्लानर"], ["↺ Reset", "↺ રીસેટ", "↺ रीसेट"], ["⬇ PDF", "⬇ PDF", "⬇ PDF"], ["Planner", "પ્લાનર", "प्लानर"], ["Compare", "સરખામણી", "तुलना"], ["Report", "રિપોર્ટ", "रिपोर्ट"], ["Basics", "મૂળભૂત વિગતો", "बुनियादी जानकारी"], ["Applies to every semester. Semesters you have not edited follow these values.", "દરેક સેમેસ્ટરને લાગુ. તમે જે સેમેસ્ટર બદલ્યા નથી તે આ મૂલ્યો અનુસરે છે.", "हर सेमेस्टर पर लागू। जिन सेमेस्टर को आपने नहीं बदला वे इन मानों का पालन करते हैं।"], ["Auto-sync Basics to semesters", "મૂળભૂત વિગતો સેમેસ્ટરમાં આપોઆપ લાગુ કરો", "बुनियादी जानकारी को सेमेस्टर में अपने आप लागू करें"], ["Overwrite my manual edits", "મારા હાથે કરેલા ફેરફારો પર લખો", "मेरे हाथ से किए बदलाव ओवरराइट करें"], ["⟳ Sync Basics → Semester plan", "⟳ મૂળભૂત વિગતો → સેમેસ્ટર પ્લાન સિંક કરો", "⟳ बुनियादी जानकारी → सेमेस्टर प्लान सिंक करें"], ["Apply to all semesters (clear my individual changes)", "બધા સેમેસ્ટરમાં લાગુ કરો (મારા અલગ ફેરફારો કાઢી નાખો)", "सभी सेमेस्टर पर लागू करें (मेरे अलग बदलाव हटाएँ)"], ["Semester-by-semester plan", "સેમેસ્ટર પ્રમાણે પ્લાન", "सेमेस्टर के अनुसार प्लान"], ["Tap a semester to edit it. Required loan = fee − savings − other funds; type another amount to override it (↺ auto restores). ✎ = edited by hand. The last row is the moratorium period.", "સેમેસ્ટર ખોલીને બદલો. જરૂરી લોન = ફી − બચત − અન્ય રકમ; બીજી રકમ લખીને બદલી શકાય (↺ ઓટો પાછું લાવે). ✎ = હાથે બદલેલું. છેલ્લી હરોળ મોરેટોરિયમ સમયગાળાની છે.", "सेमेस्टर खोलकर बदलें। आवश्यक लोन = फीस − बचत − अन्य राशि; दूसरी राशि लिखकर बदल सकते हैं (↺ ऑटो वापस लाता है)। ✎ = हाथ से बदला। आखिरी पंक्ति मोरेटोरियम अवधि की है।"], ["What happens during the course", "કોર્સ દરમિયાન શું થાય છે", "कोर्स के दौरान क्या होता है"], ["Semester schedule", "સેમેસ્ટર સમયપત્રક", "सेमेस्टर अनुसूची"], ["Repaying after residency", "રેસિડેન્સી પછી ચુકવણી", "रेज़िडेंसी के बाद चुकौती"], ["After using my savings", "મારી બચત વાપર્યા પછી", "मेरी बचत इस्तेमाल करने के बाद"], ["Full loan outstanding", "આખી બાકી લોન", "पूरा बकाया लोन"], ["EMI amortisation schedule", "EMI ચુકવણી સમયપત્રક", "EMI चुकौती अनुसूची"], ["Show month-by-month schedule (with lump-sum prepayments)", "મહિના પ્રમાણે સમયપત્રક બતાવો (એકસાથે અગાઉની ચુકવણી સાથે)", "महीने के अनुसार अनुसूची दिखाएँ (एकमुश्त अग्रिम भुगतान सहित)"], ["Your plan (each loan on its own tenure)", "તમારો પ્લાન (દરેક લોન પોતાની મુદત મુજબ)", "आपका प्लान (हर लोन अपनी अवधि के अनुसार)"], ["14 years", "14 વર્ષ", "14 वर्ष"], ["10 years", "10 વર્ષ", "10 वर्ष"], ["7 years", "7 વર્ષ", "7 वर्ष"], ["5 years", "5 વર્ષ", "5 वर्ष"], ["3 years", "3 વર્ષ", "3 वर्ष"], ["Custom tenure (step 4)", "પોતાની મુદત (પગલું 4)", "अपनी अवधि (चरण 4)"], ["When I make a lump-sum payment", "જ્યારે હું એકસાથે ચુકવણી કરું", "जब मैं एकमुश्त भुगतान करूँ"], ["Keep the EMI, finish sooner", "EMI એ જ રાખો, વહેલી પૂરી કરો", "EMI वही रखें, जल्दी खत्म करें"], ["Keep the tenure, lower the EMI", "મુદત એ જ રાખો, EMI ઘટાડો", "अवधि वही रखें, EMI घटाएँ"], ["Lump sum paid with installment no.", "એકસાથે રકમ આ હપ્તા નંબર સાથે ભરાય", "एकमुश्त राशि इस किस्त संख्या के साथ"], ["Lump-sum amount (₹)", "એકસાથે રકમ (₹)", "एकमुश्त राशि (₹)"], ["+ Add lump sum", "+ એકસાથે રકમ ઉમેરો", "+ एकमुश्त राशि जोड़ें"], ["How these numbers are calculated", "આ આંકડા કેવી રીતે ગણાય છે", "ये आंकड़े कैसे गिने जाते हैं"], ["One semester = 6 months; monthly rate = yearly rate ÷ 12. Each semester's loan keeps its own rate, interest type and tenure.", "એક સેમેસ્ટર = 6 મહિના; માસિક દર = વાર્ષિક દર ÷ 12. દરેક સેમેસ્ટરની લોન પોતાનો દર, વ્યાજ પ્રકાર અને મુદત રાખે છે.", "एक सेमेस्टर = 6 महीने; मासिक दर = वार्षिक दर ÷ 12। हर सेमेस्टर का लोन अपनी दर, ब्याज प्रकार और अवधि रखता है।"], ["Each month: stipend − expenses + other income is added to savings; interest on every loan is paid from savings first.", "દર મહિને: સ્ટાઇપેન્ડ − ખર્ચ + અન્ય આવક બચતમાં ઉમેરાય છે; દરેક લોનનું વ્યાજ પહેલા બચતમાંથી ભરાય છે.", "हर महीने: स्टाइपेंड − खर्च + अन्य आय बचत में जुड़ती है; हर लोन का ब्याज पहले बचत से चुकता है।"], ["Simple: interest on the loan only. Compound: unpaid interest is added to the balance and also earns interest.", "સાદું: વ્યાજ ફક્ત લોન પર. ચક્રવૃદ્ધિ: ન ભરેલું વ્યાજ બાકીમાં ઉમેરાય છે અને તેના પર પણ વ્યાજ લાગે છે.", "साधारण: ब्याज सिर्फ़ लोन पर। चक्रवृद्धि: न चुकाया ब्याज बकाया में जुड़ता है और उस पर भी ब्याज लगता है।"], ["Each semester: a lump sum goes to the highest-rate loan; savings pay the fee, so you borrow only the rest; extra savings repay the highest-rate loan.", "દરેક સેમેસ્ટર: એકસાથે રકમ સૌથી વધુ દરવાળી લોનમાં જાય; બચત ફી ભરે છે એટલે બાકીની જ લોન લો; વધારાની બચત સૌથી વધુ દરવાળી લોન ઘટાડે.", "हर सेमेस्टर: एकमुश्त राशि सबसे ऊँची दर वाले लोन में जाती है; बचत फीस भरती है, इसलिए सिर्फ़ बाकी का लोन लें; अतिरिक्त बचत सबसे ऊँची दर वाला लोन घटाती है।"], ["The moratorium follows the course. Stipend and savings pay interest first; unpaid interest is added to the loan and EMIs are charged on the total. This is how Indian banks (IBA model scheme) work.", "કોર્સ પછી મોરેટોરિયમ આવે છે. સ્ટાઇપેન્ડ અને બચત પહેલા વ્યાજ ભરે; ન ભરેલું વ્યાજ લોનમાં ઉમેરાય અને કુલ રકમ પર EMI લાગે. ભારતીય બેંકો (IBA મોડેલ યોજના) આ રીતે કામ કરે છે.", "कोर्स के बाद मोरेटोरियम आता है। स्टाइपेंड और बचत पहले ब्याज चुकाते हैं; न चुकाया ब्याज लोन में जुड़ता है और कुल राशि पर EMI लगती है। भारतीय बैंक (IBA मॉडल योजना) इसी तरह काम करते हैं।"], ["EMI = P × r × (1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1) for each loan at its own rate; the total EMI is the sum.", "EMI = P × r × (1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1) — દરેક લોન પોતાના દરે; કુલ EMI તેનો સરવાળો.", "EMI = P × r × (1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1) — हर लोन अपनी दर पर; कुल EMI उनका जोड़।"], ["Banks normally run one repayment schedule for all loans, so keep tenure \"Same for every semester\".", "બેંકો સામાન્ય રીતે બધી લોન માટે એક જ ચુકવણી સમયપત્રક રાખે છે, એટલે મુદત \"દરેક સેમેસ્ટર માટે સમાન\" રાખો.", "बैंक आमतौर पर सभी लोन के लिए एक ही चुकौती अनुसूची रखते हैं, इसलिए अवधि \"हर सेमेस्टर के लिए समान\" रखें।"], ["Compare scenarios side by side", "વિકલ્પોની બાજુ-બાજુ સરખામણી", "विकल्पों की आमने-सामने तुलना"], ["Everything here re-runs your full plan (savings, moratorium, EMI) for each scenario. Patterns: blue solid = loan, red hatch = interest, green hatch = savings, amber dots = prepayment.", "અહીં દરેક વિકલ્પ માટે તમારો આખો પ્લાન (બચત, મોરેટોરિયમ, EMI) ફરી ગણાય છે. પેટર્ન: વાદળી ઘન = લોન, લાલ જાળી = વ્યાજ, લીલી રેખાઓ = બચત, પીળા ટપકાં = અગાઉની ચુકવણી.", "यहाँ हर विकल्प के लिए आपका पूरा प्लान (बचत, मोरेटोरियम, EMI) दोबारा गिना जाता है। पैटर्न: नीला ठोस = लोन, लाल जाली = ब्याज, हरी रेखाएँ = बचत, पीले बिंदु = अग्रिम भुगतान।"], ["EMI period used for rate and fee comparisons", "દર અને ફીની સરખામણી માટે EMI મુદત", "दर और फीस की तुलना के लिए EMI अवधि"], ["15 years", "15 વર્ષ", "15 वर्ष"], ["Interest rate", "વ્યાજ દર", "ब्याज दर"], ["↺ Use automatic rates", "↺ આપોઆપ દર વાપરો", "↺ स्वचालित दर इस्तेमाल करें"], ["Total cost: loan + interest", "કુલ ખર્ચ: લોન + વ્યાજ", "कुल लागत: लोन + ब्याज"], ["Repayment period", "ચુકવણીની મુદત", "चुकौती अवधि"], ["Most I can pay as EMI (₹ per month)", "EMI તરીકે ભરી શકાય તેવી વધુમાં વધુ રકમ (₹ દર મહિને)", "अधिकतम EMI जो चुकाई जा सके (₹ प्रति माह)"], ["Monthly EMI vs your limit", "માસિક EMI વિ. તમારી મર્યાદા", "मासिक EMI बनाम आपकी सीमा"], ["Total interest over the whole loan", "આખી લોન પર કુલ વ્યાજ", "पूरे लोन पर कुल ब्याज"], ["Loan amount (fee per semester)", "લોનની રકમ (સેમેસ્ટર દીઠ ફી)", "लोन राशि (प्रति सेमेस्टर फीस)"], ["Borrowed vs covered by savings", "લીધેલી લોન વિ. બચતથી ભરાયેલું", "ली गई लोन बनाम बचत से चुकाया"], ["Extra loan when EMIs start, compared with the cheapest option", "EMI શરૂ થાય ત્યારે સૌથી સસ્તા વિકલ્પ કરતાં વધારાની લોન", "EMI शुरू होने पर सबसे सस्ते विकल्प से अतिरिक्त लोन"], ["✎ Edit", "✎ ફેરફાર", "✎ बदलें"], ["⬇ Download PDF (A4)", "⬇ PDF ડાઉનલોડ (A4)", "⬇ PDF डाउनलोड (A4)"], ["🖨 Print", "🖨 પ્રિન્ટ", "🖨 प्रिंट"], ["↺ Rebuild", "↺ ફરી બનાવો", "↺ दोबारा बनाएँ"], ["Include month-by-month schedule", "મહિના પ્રમાણે સમયપત્રક ઉમેરો", "महीने के अनुसार अनुसूची जोड़ें"], ["Edit mode: click any text to change it. Use ▲ ▼ to move a section and ✕ to hide it. Hidden sections can be restored below.", "ફેરફાર મોડ: કોઈપણ લખાણ પર ક્લિક કરીને બદલો. વિભાગ ખસેડવા ▲ ▼ અને છુપાવવા ✕ વાપરો. છુપાવેલા વિભાગ નીચેથી પાછા લાવી શકાય.", "बदलाव मोड: किसी भी लिखावट पर क्लिक करके बदलें। सेक्शन खिसकाने के लिए ▲ ▼ और छिपाने के लिए ✕ इस्तेमाल करें। छिपाए सेक्शन नीचे से वापस ला सकते हैं।"], ["Estimates only, not financial advice. Processing fees, interest concessions or subsidies, floating-rate changes, insurance and tax benefits (Section 80E) are not modelled; confirm with your lender. Works fully offline and nothing you type leaves your device. MIT licence.", "ફક્ત અંદાજ, નાણાકીય સલાહ નથી. પ્રોસેસિંગ ફી, વ્યાજ રાહત કે સબસિડી, ફ્લોટિંગ દરમાં ફેરફાર, વીમો અને કર લાભ (કલમ 80E) ગણતરીમાં નથી; તમારી બેંક સાથે ખાતરી કરો. આ પેજ સંપૂર્ણ ઑફલાઇન ચાલે છે અને તમે લખેલું કંઈ તમારા ડિવાઇસ બહાર જતું નથી. MIT લાઇસન્સ.", "सिर्फ़ अनुमान, वित्तीय सलाह नहीं। प्रोसेसिंग शुल्क, ब्याज रियायत या सब्सिडी, फ्लोटिंग दर में बदलाव, बीमा और कर लाभ (धारा 80E) गणना में शामिल नहीं हैं; अपने बैंक से पुष्टि करें। यह पेज पूरी तरह ऑफ़लाइन चलता है और आपका लिखा कुछ भी आपके डिवाइस से बाहर नहीं जाता। MIT लाइसेंस।"], ["EMI = P × r × (1+r)<sup>n", "EMI = P × r × (1+r)<sup>n", "EMI = P × r × (1+r)<sup>n"], ["after using your savings", "બચત વાપર્યા પછી", "बचत इस्तेमाल करने के बाद"], ["full loan outstanding", "આખી બાકી લોન", "पूरा बकाया लोन"], ["Opening savings you have (₹)", "શરૂઆતની બચત (₹)", "शुरुआती बचत (₹)"], ["Carry forward the previous semester's savings into this semester", "ગયા સેમેસ્ટરની બચત આ સેમેસ્ટરમાં આગળ લાવો", "पिछले सेमेस्टर की बचत इस सेमेस्टर में आगे लाएँ"], ["Carry forward the last semester's savings into the moratorium", "છેલ્લા સેમેસ્ટરની બચત મોરેટોરિયમમાં આગળ લાવો", "आखिरी सेमेस्टर की बचत मोरेटोरियम में आगे लाएँ"], ["Savings carried into the moratorium (₹)", "મોરેટોરિયમમાં આગળ લાવેલી બચત (₹)", "मोरेटोरियम में आगे लाई गई बचत (₹)"], ["Net debt at graduation", "કોર્સ પૂરો થતાં ચોખ્ખું દેવું", "कोर्स पूरा होने पर शुद्ध कर्ज"], ["Total loan borrowed", "કુલ લીધેલી લોન", "कुल ली गई लोन"], ["Monthly EMI (your plan)", "માસિક EMI (તમારો પ્લાન)", "मासिक EMI (आपका प्लान)"], ["simple", "સાદું", "साधारण"], ["Synced: your manual edits were kept", "સિંક થયું: તમારા હાથે કરેલા ફેરફારો જળવાયા", "सिंक हुआ: आपके हाथ से किए बदलाव सुरक्षित रहे"], ["Synced: manual edits overwritten", "સિંક થયું: હાથે કરેલા ફેરફારો બદલાયા", "सिंक हुआ: हाथ से किए बदलाव बदल दिए गए"], ["All simple", "બધું સાદું", "सब साधारण"], ["All compound (monthly)", "બધું ચક્રવૃદ્ધિ (માસિક)", "सब चक्रवृद्धि (मासिक)"], ["Your current setting", "તમારી હાલની પસંદગી", "आपकी मौजूदा पसंद"], ["Spending is higher than income during the moratorium; the {0} shortfall is added to your loan.", "મોરેટોરિયમ દરમિયાન ખર્ચ આવક કરતાં વધારે છે; {0} ની ઘટ તમારી લોનમાં ઉમેરાય છે.", "मोरेटोरियम के दौरान खर्च आय से ज्यादा है; {0} की कमी आपके लोन में जुड़ती है।"], ["compound", "ચક્રવૃદ્ધિ", "चक्रवृद्धि"], ["comp.", "ચક્ર.", "चक्र."], ["MD/MS residency · India", "MD/MS રેસિડેન્સી · ભારત", "MD/MS रेज़िडेंसी · भारत"], ["Dashboard", "ડેશબોર્ડ", "डैशबोर्ड"], ["Repayment", "ચુકવણી", "चुकौती"], ["Estimates only. Works offline; nothing leaves your device.", "ફક્ત અંદાજ. ઑફલાઇન ચાલે છે; કંઈ તમારા ડિવાઇસ બહાર જતું નથી.", "सिर्फ़ अनुमान। ऑफ़लाइन चलता है; कुछ भी आपके डिवाइस से बाहर नहीं जाता।"], ["Live estimate", "લાઇવ અંદાજ", "लाइव अनुमान"], ["Edit plan", "પ્લાન બદલો", "प्लान बदलें"], ["Generate report", "રિપોર્ટ બનાવો", "रिपोर्ट बनाएँ"], ["EMI period", "EMI મુદત", "EMI अवधि"], ["View", "દૃશ્ય", "दृश्य"], ["Course and moratorium, with and without using your savings", "કોર્સ અને મોરેટોરિયમ, તમારી બચત વાપરીને અને વાપર્યા વગર", "कोर्स और मोरेटोरियम, आपकी बचत इस्तेमाल करके और किए बिना"], ["Fees, savings, loan and interest", "ફી, બચત, લોન અને વ્યાજ", "फीस, बचत, लोन और ब्याज"], ["Set your fees, income and interest. Everything updates instantly.", "તમારી ફી, આવક અને વ્યાજ નક્કી કરો. બધું તરત અપડેટ થાય છે.", "अपनी फीस, आय और ब्याज तय करें। सब कुछ तुरंत अपडेट होता है।"], ["See your EMI after residency and test lump-sum prepayments.", "રેસિડેન્સી પછીનો તમારો EMI જુઓ અને એકસાથે અગાઉની ચુકવણી અજમાવો.", "रेज़िडेंसी के बाद अपनी EMI देखें और एकमुश्त अग्रिम भुगतान आज़माएँ।"], ["Custom tenure (see Repayment)", "પોતાની મુદત (ચુકવણી પેજ જુઓ)", "अपनी अवधि (चुकौती पेज देखें)"], ["Compare interest rate, repayment period, fee and more at a glance.", "વ્યાજ દર, ચુકવણી મુદત, ફી અને વધુની એક નજરે સરખામણી કરો.", "ब्याज दर, चुकौती अवधि, फीस और बहुत कुछ एक नज़र में तुलना करें।"], ["A4 report you can edit, print or download as PDF.", "A4 રિપોર્ટ જેને તમે બદલી, પ્રિન્ટ કે PDF તરીકે ડાઉનલોડ કરી શકો.", "A4 रिपोर्ट जिसे आप बदल, प्रिंट या PDF के रूप में डाउनलोड कर सकते हैं।"], ["Here is your loan plan and what needs your attention today.", "આ તમારો લોન પ્લાન છે અને આજે શું ધ્યાન માંગે છે.", "यह आपका लोन प्लान है और आज किस पर ध्यान देना है।"], ["Total fees", "કુલ ફી", "कुल फीस"], ["Average rate", "સરેરાશ દર", "औसत दर"], ["Course + moratorium", "કોર્સ + મોરેટોરિયમ", "कोर्स + मोरेटोरियम"], ["EMI ÷ stipend", "EMI ÷ સ્ટાઇપેન્ડ", "EMI ÷ स्टाइपेंड"], ["Custom", "પોતાનું", "अपनी"], ["Course {0} months · moratorium {1} months · EMI period {2}", "કોર્સ {0} મહિના · મોરેટોરિયમ {1} મહિના · EMI મુદત {2}", "कोर्स {0} महीने · मोरेटोरियम {1} महीने · EMI अवधि {2}"], ["Live", "લાઇવ", "लाइव"], ["Interest saved", "બચેલું વ્યાજ", "बचा हुआ ब्याज"], ["All clear: no warnings", "બધું બરાબર: કોઈ ચેતવણી નથી", "सब ठीक: कोई चेतावनी नहीं"], ["Your plan: each loan on its own tenure (set in Plan)", "તમારો પ્લાન: દરેક લોન પોતાની મુદત પ્રમાણે (પ્લાનમાં નક્કી)", "आपका प्लान: हर लोन अपनी अवधि के अनुसार (प्लान में तय)"], ["Needs attention", "ધ્યાન આપવા જેવું", "ध्यान देने योग्य"], ["Jump to a section or setting…", "કોઈ વિભાગ કે સેટિંગ પર જાઓ…", "किसी सेक्शन या सेटिंग पर जाएँ…"]];
 TRN.forEach(r=>{D.gu[r[0]]=r[1];D.hi[r[0]]=r[2]});
-applyTheme();applyLang();resize();applyTen();buildG();buildSems();CP=cpDefault();CPW=cpWhatIfDefault();calc();renderCP();
-
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('cp-export-modal').hidden)cpCloseExport();else if(!$('cp-modal').hidden)cpClose()}});
+applyTheme();applyLang();resize();applyTen();buildG();buildSems();calc();
 </script></body></html>
