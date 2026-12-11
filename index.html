@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free offline residency education-loan planner for Indian medical students: scenarios, charts, EMI schedule and A4 PDF report in English, Gujarati and Hindi.">
+<title>Residency Loan Planner</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E₹%3C/text%3E%3C/svg%3E">
+<style id="appcss">
+
+:root{--bg:#f3f5f9;--card:#fff;--ink:#0f1c33;--mut:#5d6b82;--line:#e2e7f0;--acc:#1d4ed8;--acc2:#e8eefc;--pos:#0f8a5f;--neg:#d92d20;--nav:#0b1f3a;--on:#fff;--sh:0 1px 2px rgba(15,28,51,.06),0 4px 14px rgba(15,28,51,.05)}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1322;--card:#111d33;--ink:#e8eef9;--mut:#93a3bd;--line:#1f2e4a;--acc:#6e9bff;--acc2:#172746;--pos:#34d399;--neg:#ff7a6e;--nav:#060d1a;--on:#08111f;--sh:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1040px;margin:0 auto;padding:6px 12px 30px}
+.nav{position:sticky;top:0;z-index:5;background:var(--nav);color:#fff;display:flex;align-items:center;gap:8px;padding:10px 14px}
+.nav b{flex:1;font-size:14px;line-height:1.2}
+button{font:inherit;color:var(--ink);cursor:pointer}
+.nb{background:transparent;color:#fff;border:1px solid #ffffff55;border-radius:9px;padding:6px 8px;font-size:12px;min-height:36px}.nb.pri{background:#fff;color:#0b1f3a;border-color:#fff;font-weight:600}
+h2{font-size:17px;margin:0 0 6px;display:flex;align-items:center;gap:9px}
+h2 i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--on);font-size:13px;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;box-shadow:var(--sh)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--sh)}
+.stat .l{text-transform:uppercase;letter-spacing:.04em;font-weight:600;font-size:11px;color:var(--mut)}
+.stat b{display:block;font-size:22px;margin:3px 0}.stat small{display:block;color:var(--mut);font-size:12px;line-height:1.35}
+.neg b{color:var(--neg)}.pos b{color:var(--pos)}
+.story{margin:0 2px 8px;color:var(--mut)}
+.warn{display:none;background:#fff4e5;color:#7a4300;border:1px solid #f3c77f;border-radius:12px;padding:8px 12px;margin:8px 0;font-size:14px}
+.note,small.h{font-size:12.5px;color:var(--mut)}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:4px 14px}
+.f{margin:8px 0}.f label{display:block;font-weight:600;font-size:13.5px;margin-bottom:4px}.f small{display:block;margin-top:3px;font-size:12px;color:var(--mut);line-height:1.3}
+.r{display:flex;gap:4px}
+.st{flex:none;width:38px;min-height:42px;border:1px solid var(--line);background:var(--acc2);color:var(--acc);border-radius:10px;font-weight:700;font-size:18px;padding:0}
+.r input,select{flex:1;min-width:0;width:100%;text-align:center;font:600 16px inherit;font-family:inherit;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:9px 4px;min-height:42px}
+select{text-align:left;padding:9px 8px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.lnk{background:none;border:0;color:var(--acc);font-weight:600;padding:8px 0;font-size:14px}
+.sem{border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.sem summary{padding:12px;cursor:pointer;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.sem summary em{color:var(--mut);font-size:12px;font-style:normal}.sem summary span{margin-left:auto;font-size:13px;color:var(--acc);font-weight:600}
+.sem .fg{padding:0 12px 10px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;min-height:40px;font-size:14px}.btn.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--acc2);border-color:transparent}
+.tile b{display:block;font-size:19px;margin:2px 0}.tile small{display:block;color:var(--mut);font-size:12.5px;line-height:1.35}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:10px}
+.g{stroke:var(--line)}.ln{fill:none;stroke-width:2.5}.ln.a{stroke:var(--acc)}.ln.b{stroke:var(--neg);stroke-dasharray:5 4}
+.dt.a{fill:var(--acc)}.dt.b{fill:var(--neg)}.bar{fill:var(--acc)}
+.lg{font-size:12.5px;color:var(--mut)}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px}.lg i.a{background:var(--acc)}.lg i.b{background:var(--neg)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+th{background:var(--acc2);font-weight:600}
+details.how summary{cursor:pointer;font-weight:600}details.how ul{margin:8px 0 0;padding-left:20px}details.how li{margin:4px 0}
+footer{color:var(--mut);font-size:12.5px;margin:8px 4px}
+/* [CHANGE 1-3] styles for carry-forward block, editable overrides, sync row, Table 6, toast */
+.sem .fund{background:var(--acc2);border-radius:12px;padding:6px 12px 2px;margin:0 12px 10px}.fund .ck{grid-column:1/-1}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px}.lh label{margin:0!important}
+.au{padding:0;font-size:12px;min-height:0}.r input.ov{border-color:var(--acc);background:var(--acc2)}
+.ck{display:flex;gap:8px;align-items:center;font-size:14px;margin:8px 0}.ck input{width:20px;height:20px;flex:none}
+.sw{display:flex;gap:8px;align-items:center;font-weight:600}.sw input{width:20px;height:20px}
+.in{width:100%;text-align:center;font:600 16px inherit;font-family:inherit;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:9px 4px;min-height:42px}
+.lc{display:inline-flex;gap:6px;align-items:center;background:var(--acc2);border-radius:999px;padding:4px 10px;margin:3px;font-size:13px}.lc button{background:none;border:0;color:var(--neg);font-size:16px;padding:0 2px}
+.scr{max-height:420px;overflow:auto}
+/* [UPDATE 1] years + months tenure inputs; [UPDATE 3] sub-headings */
+.tn{display:flex;gap:8px;flex-wrap:wrap}.tc{flex:1 1 118px}.tc small{display:block;text-align:center;margin-top:2px}.tn .st{width:30px;font-size:16px}
+h3{font-size:14px;margin:14px 0 4px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90%;text-align:center}#toast.show{opacity:1}
+
+
+/* ===== [V7] language switch, tabs, charts, compare tab ===== */
+:root{--c1:#1d4ed8;--c2:#0f8a5f;--c3:#d97706;--c4:#d92d20;--c5:#7c3aed}
+@media(prefers-color-scheme:dark){:root{--c1:#6e9bff;--c2:#34d399;--c3:#fbbf24;--c4:#ff7a6e;--c5:#a78bfa}}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Gujarati","Noto Sans Devanagari","Nirmala UI",sans-serif}
+.lang{background:transparent;color:#fff;border:1px solid #ffffff55;border-radius:9px;padding:5px 4px;font-size:12px;min-height:36px;width:auto}.lang option{color:#000}
+.tabs{display:flex;gap:6px;max-width:1040px;margin:8px auto 0;padding:0 12px}
+.tab{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 4px;font-weight:600;font-size:14px;color:var(--mut)}
+.tab.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.panel[hidden]{display:none}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0}.cc h3{margin:2px 0 4px;font-size:13px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--acc2);color:var(--acc);margin:3px 4px 3px 0}
+.badge.g{background:#e3f6ee;color:#0a6b49}.badge.r{background:#fdeceb;color:#b42318}
+@media(prefers-color-scheme:dark){.badge.g{background:#0f2f25;color:#34d399}.badge.r{background:#3a1714;color:#ff9a8f}}
+.ci{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;margin:6px 0}.ci .f{flex:1 1 70px;margin:4px 0}.ci input,.ci select{width:100%;text-align:center;font:600 15px inherit;font-family:inherit;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px 4px;min-height:40px}
+.cmp h2{margin-top:0}
+svg{max-width:100%}
+/* ===== [V7] report preview, edit mode and print ===== */
+.rtool{position:sticky;top:48px;z-index:4;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rtool .btn.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+#rscale{overflow:hidden}#rwrap{width:210mm;transform-origin:top left}
+@page{size:A4;margin:0}
+@media print{html,body{background:#fff!important}.nav,.tabs,.panel:not(#p-rep),.rtool,#rhid,#toast,.rhint,main>footer{display:none!important}.wrap{padding:0!important;max-width:none!important}#rscale{height:auto!important;overflow:visible!important}#rwrap{transform:none!important;width:auto!important}#rpages .pg{margin:0!important;box-shadow:none!important;break-after:page}#rpages .pg:last-child{break-after:auto}#rpages .tools{display:none!important}#rpages .blk{outline:none!important}}
+/* ===== [V8] dashboard design system ===== */
+:root{--bg:#f4f7fc;--bg2:#f1f4fa;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e5eaf3;--acc:#2563eb;--acc2:#e8f0ff;--pos:#0f8a5f;--neg:#d92d20;--on:#fff;--c1:#2563eb;--c2:#0f8a5f;--c3:#d97706;--c4:#d92d20;--c5:#7c3aed;--sh:0 1px 2px rgba(15,23,42,.04),0 12px 28px -14px rgba(15,23,42,.16);--glass:rgba(255,255,255,.86);--grid:#c9d3e6}
+:root[data-theme=light]{--bg:#f4f7fc;--bg2:#f1f4fa;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e5eaf3;--acc:#2563eb;--acc2:#e8f0ff;--pos:#0f8a5f;--neg:#d92d20;--on:#fff;--c1:#2563eb;--c2:#0f8a5f;--c3:#d97706;--c4:#d92d20;--c5:#7c3aed;--sh:0 1px 2px rgba(15,23,42,.04),0 12px 28px -14px rgba(15,23,42,.16);--glass:rgba(255,255,255,.86);--grid:#c9d3e6}
+:root[data-theme=dark]{--bg:#0a0f1d;--bg2:#101829;--card:#111a2e;--ink:#e8edf8;--mut:#93a1bd;--line:#1e2a45;--acc:#4f82ff;--acc2:#16254a;--pos:#34d399;--neg:#ff7a6e;--on:#fff;--c1:#6e9bff;--c2:#34d399;--c3:#fbbf24;--c4:#ff7a6e;--c5:#a78bfa;--sh:0 1px 2px #0006,0 12px 28px -14px #000c;--glass:rgba(17,26,46,.86);--grid:#22304f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a0f1d;--bg2:#101829;--card:#111a2e;--ink:#e8edf8;--mut:#93a1bd;--line:#1e2a45;--acc:#4f82ff;--acc2:#16254a;--pos:#34d399;--neg:#ff7a6e;--on:#fff;--c1:#6e9bff;--c2:#34d399;--c3:#fbbf24;--c4:#ff7a6e;--c5:#a78bfa;--sh:0 1px 2px #0006,0 12px 28px -14px #000c;--glass:rgba(17,26,46,.86);--grid:#22304f}}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0;max-width:none;background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpath d='M15 12v6M12 15h6' stroke='%23b8c4dc' stroke-width='1' opacity='.45'/%3E%3C/svg%3E");color:var(--ink);font:15px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Gujarati","Noto Sans Devanagari","Nirmala UI",sans-serif;-webkit-font-smoothing:antialiased}
+:root[data-theme=dark] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpath d='M15 12v6M12 15h6' stroke='%2330415f' stroke-width='1' opacity='.5'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpath d='M15 12v6M12 15h6' stroke='%2330415f' stroke-width='1' opacity='.5'/%3E%3C/svg%3E")}}
+.app{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px 12px;z-index:30}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:16px;line-height:1.15;padding:2px 6px 12px;letter-spacing:-.01em}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none;box-shadow:0 6px 14px -4px rgba(37,99,235,.55)}
+.ws{font-size:12px;color:var(--mut);border-bottom:1px solid var(--line);padding:2px 8px 14px;margin-bottom:12px;font-weight:600}
+.nv{display:flex;gap:11px;align-items:center;width:100%;border:0;background:none;padding:11px 13px;border-radius:11px;color:var(--ink);font-size:14px;font-weight:600;text-align:left;margin:2px 0;transition:background .15s,color .15s}
+.nv:hover{background:var(--bg2)}
+.nv svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.85}
+.nv.on{background:var(--acc);color:#fff;box-shadow:0 8px 18px -8px var(--acc)}.nv.on svg{opacity:1}
+.sidefoot{margin-top:auto;font-size:11.5px;color:var(--mut);border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg2)}
+.main{min-width:0}
+.top{position:sticky;top:0;z-index:20;display:flex;gap:8px;align-items:center;padding:10px 22px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.search{position:relative;flex:1;max-width:560px}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--mut);fill:none;stroke-width:2;stroke-linecap:round}
+.search input{width:100%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:11px;padding:9px 12px 9px 34px;font:inherit;font-size:13.5px}
+.qr{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);padding:6px;z-index:40;max-height:300px;overflow:auto}
+.qr[hidden]{display:none}.qr button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:8px;font-size:13.5px;color:var(--ink)}.qr button:hover,.qr button.hl{background:var(--acc2)}
+.tsp{flex:1}
+.tb{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:8px 12px;font-size:13px;font-weight:600;min-height:38px;transition:background .15s,border-color .15s}
+.tb:hover{background:var(--bg2)}.tb svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tb.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 18px -10px var(--acc)}.tb.pri:hover{filter:brightness(1.07)}
+.lang{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:8px 8px;font-size:13px;font-weight:600;min-height:38px;width:auto}
+.content{padding:20px 22px 40px;max-width:1320px;margin:0 auto}
+.ph0{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.pt{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;gap:5px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:11px;font-weight:600;color:var(--mut)}
+.pill.b{background:var(--acc2);color:var(--acc);border-color:transparent;letter-spacing:.04em;text-transform:uppercase;font-size:10px}
+.dot{width:7px;height:7px;border-radius:50%;background:#10b981;display:inline-block;box-shadow:0 0 0 3px rgba(16,185,129,.18)}
+.ps{margin:4px 0 0;color:var(--mut);font-size:13.5px;max-width:70ch}
+.pact{display:flex;gap:8px;flex-wrap:wrap}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px 8px;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+.sc{flex:1 0 auto;display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);border-radius:999px;padding:8px 16px;background:var(--card);font-size:12px;color:var(--mut);box-shadow:var(--sh);white-space:nowrap}.sc b{color:var(--ink);font-size:13.5px}
+.ctl{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 12px;font-size:12.5px;color:var(--mut)}
+.seg{display:inline-flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;color:var(--mut);transition:background .15s,color .15s}
+.seg button.on{background:var(--acc);color:#fff;box-shadow:0 6px 14px -8px var(--acc)}
+.vsel{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:5px 8px;font-size:12px;font-weight:600;width:auto;min-height:0}
+.kcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:0 0 14px}
+.kc{--g:linear-gradient(135deg,#34d399,#059669);--k1:#10b981;--k2:#2563eb;position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 12px;box-shadow:var(--sh);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.kc:hover{transform:translateY(-2px)}
+.kc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--g)}
+.kc .ic{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:12px;background:var(--g);display:grid;place-items:center;box-shadow:0 10px 18px -8px var(--k1)}
+.kc .ic svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kc .kl{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--mut);padding-right:50px;min-height:30px}
+.kc .kv{font-size:30px;font-weight:800;letter-spacing:-.025em;margin:4px 0 0;line-height:1.1}
+.kc .sp{height:46px;margin:6px 0 4px;position:relative}.kc .sp svg{width:100%;height:100%;display:block;overflow:visible}
+.kc .s1{stroke:var(--k1)}.kc .s2{stroke:var(--k2)}
+.kc .sl{display:flex;justify-content:space-between;font-size:10px;color:var(--mut);font-weight:600}.kc .sl i{font-style:normal;display:inline-flex;gap:4px;align-items:center}.kc .sl i::before{content:"";width:8px;height:3px;border-radius:2px;background:var(--k1)}.kc .sl i+i::before{background:var(--k2)}
+.kc .kf{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:11px;color:var(--mut)}
+.kc .kf .pill{font-weight:500;white-space:normal;line-height:1.3;border-radius:10px}
+.mrow{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:14px;margin:0 0 14px}
+.panel2{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh);min-width:0}
+.panel2 h2{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:0}.panel2 .sub{font-size:12.5px;color:var(--mut);margin:2px 0 10px}
+.mt{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin:0 0 12px}
+.mtile{border:1px solid var(--line);border-radius:12px;padding:8px 11px;background:var(--bg2)}.mtile small{display:block;font-size:11px;color:var(--mut)}.mtile b{font-size:15px}
+.pbr{margin:11px 0}.pbr .pr{display:flex;justify-content:space-between;gap:8px;font-size:13px}.pbr .pr b{font-variant-numeric:tabular-nums}
+.pbr .pbar{height:6px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:6px}.pbr .pbar i{display:block;height:100%;border-radius:99px;background:var(--cl);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.attn{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:11px 14px;margin:0 0 14px;font-size:13.5px;border:1px solid}
+.attn.warn{display:flex;background:#fff7ea;color:#7a4300;border-color:#f6d9a3}.attn.ok{background:#eafaf2;color:#0a6b49;border-color:#bfe9d4}
+:root[data-theme=dark] .attn.warn{background:#2c2111;color:#fbbf24;border-color:#5a4318}:root[data-theme=dark] .attn.ok{background:#0f2b22;color:#34d399;border-color:#1b4a39}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .attn.warn{background:#2c2111;color:#fbbf24;border-color:#5a4318}:root:not([data-theme=light]) .attn.ok{background:#0f2b22;color:#34d399;border-color:#1b4a39}}
+.attn b{display:block}.attn .ai{font-size:16px;line-height:1.3}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:0 0 14px}
+.card{border-radius:18px;box-shadow:var(--sh)}
+.card h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.btn{border-radius:11px}.btn.on,.tab.on{box-shadow:0 6px 14px -8px var(--acc)}
+.tabs{display:none}
+footer{margin:6px 2px 0}
+.rtool{top:62px}
+@media(max-width:1100px){.mrow{grid-template-columns:1fr}.app{grid-template-columns:76px minmax(0,1fr)}.brand span:not(.logo),.ws,.nv span,.sidefoot{display:none}.brand{justify-content:center;padding:2px 0 12px}.nv{justify-content:center;padding:12px}.side{padding:14px 8px}}
+@media(max-width:760px){
+ .app{display:block}
+ .side{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+ .brand,.ws{display:none}.nv span{display:block}
+ .nv{flex-direction:column;gap:3px;font-size:10.5px;padding:7px 2px;justify-content:center;text-align:center;flex:1;margin:0;border-radius:12px}
+ .nv svg{width:20px;height:20px}
+ .top{padding:8px 12px}.search{display:none}.tb .tl{display:none}
+ .content{padding:14px 12px 96px}.pt{font-size:23px}
+ .kc .kv{font-size:25px}.kcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kc{padding:13px 12px 10px}.kc .ic{width:32px;height:32px;right:10px;top:12px;border-radius:10px}.kc .ic svg{width:16px;height:16px}.kc .kl{padding-right:38px;font-size:10px}
+ .kc .kf .pill{font-size:10px}.panel2{padding:13px}.g3{grid-template-columns:1fr}.rtool{top:54px}
+}
+@media(max-width:380px){.kcards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.kc:hover{transform:none}}
+@media print{.side,.top,.ph0,.strip,.nv{display:none!important}.app{display:block!important}.content{padding:0!important;max-width:none!important}footer{display:none!important}body{background:#fff!important}}
+
+/* polish */
+.lang,.vsel{flex:none!important;width:auto!important}
+.tb svg{display:block}
+.mt{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg{max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}.seg button{white-space:nowrap}
+@media(min-width:761px){.strip{flex-wrap:wrap;overflow:visible}}
+@media(max-width:480px){.mt{grid-template-columns:repeat(2,minmax(0,1fr))}.seg button{padding:6px 9px}}
+
+.sc{flex:0 0 auto!important;padding:8px 14px;gap:10px}
+
+.tl2{display:none}@media(max-width:760px){.tl2{display:inline}}
+
+/* Stable scrolling and the independent comparison workspace */
+html{scroll-behavior:auto;scrollbar-gutter:stable}
+body{overflow-x:hidden;overflow-anchor:none}
+.app,.main{min-width:0;min-height:100vh}
+.side{align-self:start;height:100vh;height:100dvh}
+.top{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
+.content{overflow-anchor:none}
+.mrow{grid-template-columns:minmax(0,1fr)}
+.cp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cp-editor{min-width:0;border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--bg2)}
+.cp-editor h3{font-size:16px;margin:0 0 10px}
+.cp-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cp-field{min-width:0;margin:4px 0}
+.cp-field label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}
+.cp-field input,.cp-field select{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:8px 9px;min-height:39px;font:inherit;font-size:14px}
+.cp-fees{margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow-x:auto;background:var(--card)}
+.cp-fees table{font-size:12px;white-space:nowrap}
+.cp-compare-table{table-layout:fixed;white-space:normal}.cp-compare-table th,.cp-compare-table td{white-space:normal;overflow-wrap:anywhere}
+.cp-fees th,.cp-fees td{padding:6px 5px}
+.cp-fees input{width:112px;max-width:100%;min-width:72px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);padding:6px 5px;text-align:right;font:inherit;font-size:13px}
+.cp-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.cp-result{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:var(--sh);min-width:0}
+.cp-result h3{margin:0 0 8px;font-size:16px}
+.cp-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.cp-kpi{background:var(--bg2);border-radius:10px;padding:8px}
+.cp-kpi small{display:block;color:var(--mut);font-size:10.5px;line-height:1.3}
+.cp-kpi b{display:block;font-size:16px;overflow-wrap:anywhere}
+.cp-assumption{line-height:1.5;margin:8px 4px 18px}
+@media(max-width:760px){.side{height:auto;align-self:auto}.cp-grid,.cp-summary{grid-template-columns:1fr}.cp-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.nv{min-width:0}.nv span{font-size:9.5px}}
+@media(max-width:390px){.cp-fields{grid-template-columns:1fr}.cp-kpis{grid-template-columns:1fr 1fr}}
+
+@media(max-width:760px){.side{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--card)}}
+
+/* Full-engine comparison editor popup and print-safe charts */
+.cp-modal[hidden]{display:none!important}
+.cp-modal{position:fixed;inset:0;z-index:1000;background:rgba(6,13,26,.62);display:flex;align-items:center;justify-content:center;padding:14px}
+.cp-dialog{width:min(1280px,100%);max-height:min(94vh,980px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 80px #0005;padding:16px;overscroll-behavior:contain}
+.cp-modal-head{position:sticky;top:-16px;z-index:3;margin:-16px -16px 12px;padding:14px 16px;background:var(--card);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.cp-modal-head h2{margin:0 0 3px;font-size:19px}.cp-modal-head .note{margin:0}
+.cp-modal-tools{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.cp-modal-foot{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.cp-editor{min-width:0;border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--bg2)}
+.cp-editor h3{font-size:16px;margin:0 0 8px}.cp-editor h4{font-size:13px;margin:12px 0 5px;color:var(--ink)}
+.cp-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.cp-field{min-width:0;margin:4px 0}.cp-field label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}
+.cp-field input,.cp-field select{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:8px 9px;min-height:38px;font:inherit;font-size:13px}
+.cp-field small{display:block;color:var(--mut);font-size:10.5px;line-height:1.35;margin-top:3px}
+.cp-checks{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0}.cp-check{display:flex;gap:7px;align-items:center;font-size:12px;font-weight:600}.cp-check input{width:17px;height:17px;flex:none}
+.cp-editor .sem{background:var(--card);margin:7px 0}.cp-editor .sem summary{font-size:13px}.cp-editor .sem .cp-fields{padding:0 10px 10px}
+.cp-editor .cp-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.cp-auto{font-size:11px;padding:2px 5px;border:0;background:none;color:var(--acc);cursor:pointer}
+.cp-lumps{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px;margin-top:8px}.cp-lump-row{display:grid;grid-template-columns:1fr 1.5fr auto;gap:7px;align-items:end;margin:4px 0}
+.cp-result .cp-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.cp-kpi b{font-size:15px}
+.cp-help{margin:0 0 14px}.cp-help p{margin:4px 0 0}
+.cp-compare-table{table-layout:fixed;white-space:normal}.cp-compare-table th,.cp-compare-table td{white-space:normal;overflow-wrap:anywhere;vertical-align:top}
+.cp-compare-table th{font-size:11px}.cp-compare-table td{font-size:11px}
+#cp-main-chart svg,#cp-emi-chart svg,#cp-prepay-chart svg,#cp-tenure-interest-chart svg,#cp-fee-chart svg,#cp-int-chart svg,#cp-balance-chart svg,#cp-stage-chart svg{max-width:100%;height:auto}
+.cp-modal-open{overflow:hidden}
+@media(max-width:760px){.cp-grid,.cp-summary{grid-template-columns:1fr}.cp-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.cp-result .cp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cp-modal{padding:5px;align-items:flex-start}.cp-dialog{max-height:99vh;padding:11px;border-radius:13px}.cp-modal-head{top:-11px;margin:-11px -11px 10px;padding:11px}.cp-lump-row{grid-template-columns:1fr 1fr auto}}
+
+/* Compare-plan product polish: calm hierarchy, focused charts and clear export controls */
+.cp-hero{align-items:flex-end;gap:18px}.cp-eyebrow{font-size:10px;letter-spacing:.13em;font-weight:800;color:var(--acc);margin-bottom:5px}.cp-actions{display:flex;gap:8px;flex-wrap:wrap}.cp-help{display:flex;align-items:flex-start;gap:12px;padding:15px 17px;border-color:color-mix(in srgb,var(--acc) 18%,var(--line));background:linear-gradient(110deg,color-mix(in srgb,var(--acc) 5%,var(--card)),var(--card))}.cp-help-icon{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--acc);color:white;font-size:20px;font-weight:700}.cp-help b{font-size:14px}.cp-help p{max-width:850px}.cp-summary{gap:14px}.cp-result{box-shadow:none;border-radius:13px;padding:16px}.cp-result h3{font-size:15px;padding-bottom:9px;border-bottom:1px solid var(--line)}.cp-kpi{padding:10px;border:1px solid var(--line);background:var(--bg2)}.cp-kpi b{font-variant-numeric:tabular-nums}.cp-chart-section{padding:18px}.cp-section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px}.cp-section-head h2{margin:0}.cp-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cp-chart-grid .cc{min-width:0;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}.cp-chart-grid .cc h3{font-size:13px;margin:0 0 10px}.cp-chart-primary{grid-column:1/-1}.cp-chart-grid svg{width:100%;height:auto;display:block}.cp-compare-table{font-variant-numeric:tabular-nums}.cp-export-modal[hidden]{display:none!important}.cp-export-modal{position:fixed;inset:0;z-index:1100;background:#071426a8;display:grid;place-items:center;padding:16px}.cp-export-dialog{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 24px 80px #0005}.cp-export-dialog .cp-modal-head{position:static;margin:-18px -18px 14px;padding:16px 18px}.cp-export-options{display:grid;gap:8px}.cp-export-options label{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:11px;cursor:pointer}.cp-export-options label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 5%,var(--card))}.cp-export-options input{width:17px;height:17px;margin:2px 0 0;accent-color:var(--acc)}.cp-export-options b,.cp-export-options small{display:block}.cp-export-options b{font-size:13px}.cp-export-options small{font-size:11px;color:var(--mut);margin-top:2px}.cp-export-footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.cp-export-dialog>.note{margin:10px 0 0;font-size:11px}
+@media(max-width:760px){.cp-hero{align-items:flex-start;flex-direction:column}.cp-actions{width:100%}.cp-actions button{flex:1}.cp-chart-grid{grid-template-columns:1fr}.cp-chart-primary{grid-column:auto}.cp-export-footer>*{width:100%}}
+/* Simplified Compare Plan workspace */
+.cp-hero{align-items:flex-end;gap:22px;margin-bottom:16px}
+.cp-hero-copy{min-width:0;flex:1}
+.cp-hero .pt{letter-spacing:-.035em}
+.cp-hero .ps{max-width:650px}
+.cp-steps{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:13px;color:var(--mut);font-size:11px;font-weight:650}
+.cp-steps span{display:inline-flex;align-items:center;gap:6px}
+.cp-steps b{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--bg2);border:1px solid var(--line);font-size:10px;color:var(--ink)}
+.cp-steps i{width:24px;height:1px;background:var(--line)}
+.cp-help{margin-bottom:20px;background:var(--card);border-color:var(--line)}
+.cp-plan-overview{margin-bottom:14px}
+.cp-plan-overview>.cp-section-head{margin-bottom:10px}
+.cp-summary{gap:12px;margin:0}
+.cp-result{position:relative;padding:15px 16px;border:1px solid var(--line);background:var(--card);border-radius:13px;box-shadow:none}
+.cp-plan-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.cp-plan-title{display:flex;align-items:flex-start;gap:9px;min-width:0}
+.cp-plan-tag{display:grid;place-items:center;min-width:30px;height:30px;border-radius:8px;background:var(--bg2);color:var(--acc);font-size:10px;font-weight:850;letter-spacing:.02em}
+.cp-plan-title h3{font-size:14px;line-height:1.35;margin:0 0 3px;overflow-wrap:anywhere}
+.cp-plan-title small{display:block;color:var(--mut);font-size:10px}
+.cp-edit-small{padding:6px 9px!important;font-size:11px;white-space:nowrap}
+.cp-result .cp-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cp-kpi{background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:9px 10px;min-width:0}
+.cp-kpi small{font-size:10px;line-height:1.35}
+.cp-kpi b{font-size:16px;line-height:1.35;margin-top:3px;font-variant-numeric:tabular-nums}
+.cp-insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 16px}
+.cp-insight{border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:var(--bg2);min-width:0}
+.cp-insight small{display:block;color:var(--mut);font-size:10px;font-weight:700;margin-bottom:4px}
+.cp-insight b{display:block;font-size:15px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cp-insight span{display:block;color:var(--mut);font-size:10px;margin-top:3px}
+.cp-chart-section{padding:16px;margin-bottom:14px}
+.cp-section-head{margin-bottom:10px}
+.cp-section-head h2{font-size:17px;letter-spacing:-.02em}
+.cp-chart-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cp-chart-grid .cc{padding:12px;border-color:var(--line);box-shadow:none}
+.cp-chart-grid .cc h3{font-size:12px;min-height:32px;line-height:1.35}
+.cp-chart-grid svg{width:100%;height:auto;display:block}
+.cp-overview-table-section{padding:16px;margin-bottom:14px}
+.cp-overview-table-section .cp-section-head{margin-bottom:8px}
+.cp-overview-table-section .cp-compare-table{min-width:560px}
+.cp-compare-table{font-variant-numeric:tabular-nums}
+.cp-compare-table th{background:var(--bg2);color:var(--mut);font-size:10px;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+.cp-compare-table td{font-size:11px;padding:9px 10px;border-bottom:1px solid var(--line);color:var(--ink)}
+.cp-compare-table tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--bg2) 50%,var(--card))}
+.cp-details-section{padding:0;margin-bottom:10px;overflow:hidden}
+.cp-details-section>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;font-size:13px;font-weight:750}
+.cp-details-section>summary::-webkit-details-marker{display:none}
+.cp-details-section>summary:after{content:'＋';font-size:16px;color:var(--acc);margin-left:auto}
+.cp-details-section[open]>summary:after{content:'−'}
+.cp-details-section>summary small{font-size:10px;font-weight:450;color:var(--mut);margin-left:auto}
+.cp-details-section>.tw,.cp-details-section>.cp-assumption{padding:0 16px 14px;margin:0}
+.cp-details-section .cp-compare-table{min-width:760px}
+.cp-assumption{line-height:1.6}
+.cp-modal-toolbar{align-items:center}
+.cp-editor-tabs,.cp-modal-commands{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.cp-editor-tabs .btn{min-width:76px}
+.cp-editor-tabs .btn[aria-selected="true"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--card));color:var(--acc)}
+.cp-grid{grid-template-columns:minmax(0,1fr)}
+.cp-editor[hidden]{display:none!important}
+.cp-export-dialog{width:min(660px,100%);padding:20px}
+.cp-export-dialog .cp-modal-head{margin:-20px -20px 16px;padding:17px 20px}
+.cp-export-dialog .cp-modal-head h2{font-size:20px}
+.cp-export-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cp-export-choice{border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;flex-direction:column;min-width:0;background:var(--card)}
+.cp-export-choice-primary{border-color:color-mix(in srgb,var(--acc) 40%,var(--line));background:color-mix(in srgb,var(--acc) 4%,var(--card))}
+.cp-export-choice-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mut);font-size:9px;font-weight:850;letter-spacing:.11em}
+.cp-export-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bg2);font-size:17px;color:var(--acc)}
+.cp-export-choice h3{font-size:15px;margin:10px 0 5px}
+.cp-export-choice p{font-size:11px;color:var(--mut);line-height:1.5;margin:0 0 13px;min-height:50px}
+.cp-export-choice button{margin-top:auto;width:100%;justify-content:center}
+.cp-export-custom{border:1px solid var(--line);border-radius:11px;margin-top:12px;overflow:hidden}
+.cp-export-custom>summary{list-style:none;padding:12px 13px;cursor:pointer;font-size:12px;font-weight:750}
+.cp-export-custom>summary::-webkit-details-marker{display:none}
+.cp-export-custom>summary:after{content:'＋';float:right;color:var(--acc);font-size:15px}
+.cp-export-custom[open]>summary:after{content:'−'}
+.cp-export-custom>summary small{display:block;font-size:10px;font-weight:450;color:var(--mut);margin-top:2px}
+.cp-export-custom .cp-export-options{padding:0 12px 12px;gap:7px}
+.cp-export-custom .cp-export-options label{padding:9px 10px}
+.cp-export-footer{align-items:center}
+.cp-export-footnote{font-size:10px;color:var(--mut);margin:12px 0 0}
+.cp-export-dialog .cp-eyebrow{margin-bottom:4px}
+@media(max-width:760px){
+ .cp-hero{align-items:flex-start;flex-direction:column;gap:14px}
+ .cp-actions{width:100%}.cp-actions button{flex:1}
+ .cp-steps{gap:6px}.cp-steps i{width:13px}
+ .cp-summary{grid-template-columns:1fr}
+ .cp-insights{grid-template-columns:1fr}
+ .cp-chart-grid{grid-template-columns:1fr}
+ .cp-details-section>summary{align-items:flex-start;flex-wrap:wrap}
+ .cp-details-section>summary small{width:100%;margin:0 25px 0 0}
+ .cp-export-choices{grid-template-columns:1fr}
+ .cp-export-choice p{min-height:0}
+ .cp-modal-toolbar{align-items:stretch}
+ .cp-editor-tabs,.cp-modal-commands{width:100%}
+ .cp-editor-tabs>*{flex:1}
+ .cp-modal-commands>*{flex:1}
+}
+@media(max-width:390px){.cp-result .cp-kpis{grid-template-columns:1fr 1fr}.cp-steps{font-size:10px}.cp-export-dialog{padding:13px}.cp-export-dialog .cp-modal-head{margin:-13px -13px 12px;padding:13px}}
+
+
+
+/* Small-screen comparison table: turn each measure into a readable two-plan card. */
+@media(max-width:760px){
+ #p-cp-plan{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+ .cp-overview-table-section .tw{overflow:visible}
+ .cp-overview-table-section .cp-compare-table{min-width:0;width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0 7px}
+ .cp-overview-table-section .cp-compare-table thead{display:none}
+ .cp-overview-table-section .cp-compare-table tbody{display:grid;gap:2px}
+ .cp-overview-table-section .cp-compare-table tbody tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+ .cp-overview-table-section .cp-compare-table tbody td{display:block;min-width:0;border:0;padding:8px 9px;overflow-wrap:anywhere;word-break:break-word;font-size:11px}
+ .cp-overview-table-section .cp-compare-table tbody td:first-child{grid-column:1/-1;background:var(--bg2);font-weight:750;border-bottom:1px solid var(--line)}
+ .cp-overview-table-section .cp-compare-table tbody td:nth-child(2):before,.cp-overview-table-section .cp-compare-table tbody td:nth-child(3):before{content:attr(data-plan);display:block;color:var(--mut);font-size:9px;font-weight:700;margin-bottom:3px}
+}
+</style>
+<style id="rcss">
+/* A4 report pages: light, self-contained (also used when the page is rasterised for the PDF) */
+.pg{--ink:#101828;--mut:#5b6678;--line:#d6dce7;--acc:#1d4ed8;--acc2:#eef3ff;--card:#fff;--pos:#0f8a5f;--neg:#d92d20;--nav:#0b1f3a;--c1:#1d4ed8;--c2:#0f8a5f;--c3:#d97706;--c4:#d92d20;--c5:#7c3aed;width:210mm;height:297mm;box-sizing:border-box;background:#fff;color:var(--ink);font:11px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Gujarati","Noto Sans Devanagari","Nirmala UI",sans-serif;display:flex;flex-direction:column;padding:11mm 12mm 9mm;position:relative;overflow:hidden;margin:0 auto 14px;box-shadow:0 2px 14px #0003;font-variant-numeric:tabular-nums}
+.pg *{box-sizing:border-box}
+.pg .ph{display:flex;justify-content:space-between;font-size:9px;color:var(--mut);border-bottom:1.5px solid var(--acc);padding-bottom:3px;height:9mm;flex:none}
+.pg .pb{flex:1;overflow:hidden;padding-top:7px}
+.pg .pf{display:flex;justify-content:space-between;font-size:8.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:3px;height:8mm;flex:none}
+.pg .blk{position:relative;margin:0 0 9px}
+.pg .bc{outline:none}
+.pg .tools{display:none;position:absolute;right:0;top:-3px;gap:3px;z-index:3}
+.editing .tools{display:flex!important}.editing .blk{outline:1px dashed #1d4ed8;outline-offset:3px}.editing .bc{cursor:text}
+.pg .tools button{border:1px solid #1d4ed8;background:#fff;color:#1d4ed8;border-radius:5px;font-size:11px;padding:1px 6px;cursor:pointer}
+.pg .rt{background:#0b1f3a;color:#fff;border-radius:8px;padding:12px 14px}.pg .rt h1{margin:0 0 3px;font-size:19px}.pg .rt .meta{font-size:10px;opacity:.85}
+.pg h2{font-size:12px;margin:0 0 5px;color:#0b1f3a;border-left:3px solid var(--acc);padding-left:6px}
+.pg h3{font-size:10.5px;margin:7px 0 3px}
+.pg .rst{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pg .stat{border:1px solid var(--line);border-radius:6px;padding:6px 7px;background:#fff;box-shadow:none}
+.pg .stat .l{font-size:7.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:600}
+.pg .stat b{display:block;font-size:13px;margin:1px 0}.pg .stat small{display:block;font-size:8px;color:var(--mut);line-height:1.3}
+.pg .stat.neg b{color:var(--neg)}.pg .stat.pos b{color:var(--pos)}
+.pg table{width:100%;border-collapse:collapse;font-size:9px}
+.pg th{background:#0b1f3a;color:#fff;font-weight:600;padding:3px 4px;text-align:right}
+.pg td{padding:2.5px 4px;text-align:right;border-bottom:1px solid var(--line)}
+.pg th:first-child,.pg td:first-child{text-align:left}.pg tbody tr:nth-child(even) td{background:#f6f8fc}
+.pg .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pg svg{width:100%;height:auto;display:block}.pg svg text{fill:#5b6678;font-size:10px}.pg .g{stroke:#d6dce7}
+.pg p{margin:3px 0}.pg .n9{font-size:9px;color:var(--mut)}.pg .n9 li{margin:1px 0}.pg ul{margin:3px 0;padding-left:15px}
+.pg .cont h2{display:none}
+.pg .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0}.pg .tile{border:1px solid var(--line);border-radius:6px;padding:5px 7px;background:#f6f8fc}.pg .tile b{display:block;font-size:12px}.pg .tile small{display:block;font-size:8.5px;color:var(--mut)}
+
+/* PDF graph and table legibility */
+.pg .pb{overflow:hidden;min-height:0}
+.pg .blk{break-inside:avoid}
+.pg .g2{align-items:start}
+.pg .g2>div{min-width:0;overflow:hidden}
+.pg svg{width:100%;height:auto;max-height:260px;overflow:visible}
+.pg .cp-compare-table{table-layout:fixed;width:100%;white-space:normal}
+.pg .cp-compare-table th,.pg .cp-compare-table td{white-space:normal;overflow-wrap:anywhere;padding:4px 5px;font-size:8.5px}
+.pg .cp-pdf-chart{display:block;width:100%;margin:4px 0 12px;overflow:visible;break-inside:avoid;page-break-inside:avoid}
+.pg .cp-pdf-chart svg{display:block;width:100%;height:auto;max-height:none;overflow:visible;min-height:0}
+.pg .cp-pdf-chart svg text{font-size:11px}
+.pg .cp-pdf-note{font-size:9px;color:var(--mut);margin:5px 0 8px;line-height:1.4}
+.pg .cp-pdf-note{font-size:9px;color:var(--mut);margin:4px 0}
+.pg .cp-detail th,.pg .cp-detail td{font-size:8px;padding:3px 4px}
+
+/* Dedicated comparison PDF system: clean editorial hierarchy, compact tables, and intentional whitespace */
+.pg.cp-pdf-page{--ink:#152238;--mut:#637188;--line:#dbe3ee;--acc:#2458a6;--nav:#102846;padding:12mm 13mm 10mm;font:10px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Gujarati","Noto Sans Devanagari",sans-serif;color:#152238}
+.pg.cp-pdf-page .ph{height:8mm;border-bottom:1px solid #dbe3ee;padding-bottom:3mm;font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:#53647c}
+.pg.cp-pdf-page .pb{padding-top:6mm}
+.pg.cp-pdf-page .pf{height:8mm;padding-top:3mm;font-size:7.5px;border-top:1px solid #dbe3ee;color:#66758b}
+.pg.cp-pdf-page h1,.pg.cp-pdf-page h2,.pg.cp-pdf-page h3,.pg.cp-pdf-page p{margin-top:0}
+.pg.cp-pdf-page h2{font-size:13px;letter-spacing:-.01em;color:#142a47;border:0;padding:0;margin:0 0 3px}
+.pg.cp-pdf-page h3{font-size:10px;color:#1b3455;margin:0 0 5px}
+.pg.cp-pdf-page .cp-pdf-lead{font-size:9px;color:#637188;line-height:1.5;margin:0 0 13px}
+.pg.cp-pdf-page .cp-pdf-cover{background:#102846;color:#fff;border-radius:12px;padding:18px 20px;margin:0 0 15px}
+.pg.cp-pdf-page .cp-pdf-kicker{font-size:7.5px;font-weight:800;letter-spacing:.17em;color:#b9c9df;margin-bottom:7px}
+.pg.cp-pdf-page .cp-pdf-cover h1{font-size:23px;line-height:1.15;letter-spacing:-.03em;color:#fff;margin:0 0 7px}
+.pg.cp-pdf-page .cp-pdf-cover p{font-size:9px;color:#d8e3f2;margin:0;line-height:1.5}
+.pg.cp-pdf-page .cp-pdf-plan-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
+.pg.cp-pdf-page .cp-pdf-plan{border:1px solid #ffffff40;background:#ffffff0d;border-radius:8px;padding:8px 10px;min-width:0}
+.pg.cp-pdf-page .cp-pdf-plan small{display:block;color:#b9c9df;font-size:7px;font-weight:800;letter-spacing:.1em;margin-bottom:3px}
+.pg.cp-pdf-page .cp-pdf-plan b{display:block;color:#fff;font-size:11px;overflow-wrap:anywhere}
+.pg.cp-pdf-page .cp-pdf-section{margin:0 0 12px}
+.pg.cp-pdf-page .cp-pdf-section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:7px}
+.pg.cp-pdf-page .cp-pdf-section-head p{font-size:8px;color:#748198;margin:0}
+.pg.cp-pdf-page .cp-pdf-measures{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pg.cp-pdf-page .cp-pdf-measure{border:1px solid #dbe3ee;border-radius:8px;background:#fff;padding:9px 10px;min-width:0}
+.pg.cp-pdf-page .cp-pdf-measure>small{display:block;font-size:7px;letter-spacing:.07em;text-transform:uppercase;font-weight:800;color:#6b7890;margin-bottom:6px}
+.pg.cp-pdf-page .cp-pdf-values{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pg.cp-pdf-page .cp-pdf-values span{display:block;font-size:7px;color:#748198;margin-bottom:2px}
+.pg.cp-pdf-page .cp-pdf-values b{font-size:12px;color:#142a47;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.pg.cp-pdf-page .cp-pdf-callout{border-left:3px solid #2458a6;background:#f2f6fc;padding:8px 10px;margin-top:10px;border-radius:0 7px 7px 0;color:#44546c;font-size:8.5px;line-height:1.45}
+.pg.cp-pdf-page .cp-pdf-table{width:100%;border-collapse:collapse;font-size:8.5px}
+.pg.cp-pdf-page .cp-pdf-table th{background:#edf2f8;color:#44546c;text-transform:uppercase;letter-spacing:.045em;font-size:7px;padding:6px 7px;text-align:left;border-bottom:1px solid #dbe3ee}
+.pg.cp-pdf-page .cp-pdf-table td{padding:6px 7px;border-bottom:1px solid #e7edf4;text-align:right;color:#243751;font-size:8px;vertical-align:middle}
+.pg.cp-pdf-page .cp-pdf-table td:first-child{text-align:left;color:#53647c;font-weight:600}
+.pg.cp-pdf-page .cp-pdf-table tbody tr:nth-child(even) td{background:#f8fafd}
+.pg.cp-pdf-page .cp-pdf-chart-grid{display:grid;grid-template-columns:1fr;gap:13px;align-items:start}
+.pg.cp-pdf-page .cp-pdf-chart-card{border:1px solid #dbe3ee;border-radius:9px;padding:10px;min-width:0;overflow:hidden}
+.pg.cp-pdf-page .cp-pdf-chart-card h3{font-size:10px;margin-bottom:3px}
+.pg.cp-pdf-page .cp-pdf-chart-card p{font-size:7.5px;color:#77849a;margin-bottom:6px}
+.pg.cp-pdf-page .cp-pdf-chart-card svg{width:100%;height:auto;max-height:none}
+.pg.cp-pdf-page .cp-pdf-sem-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pg.cp-pdf-page .cp-pdf-sem-card{border:1px solid #dbe3ee;border-radius:8px;padding:8px;min-width:0;background:#fff}
+.pg.cp-pdf-page .cp-pdf-sem-head{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #e7edf4;padding-bottom:5px;margin-bottom:6px}
+.pg.cp-pdf-page .cp-pdf-sem-head b{font-size:9px;color:#142a47}
+.pg.cp-pdf-page .cp-pdf-sem-head span{font-size:7px;color:#748198}
+.pg.cp-pdf-page .cp-pdf-sem-metrics{display:grid;grid-template-columns:1fr 1fr;gap:5px 9px}
+.pg.cp-pdf-page .cp-pdf-sem-metrics small{display:block;font-size:6.6px;color:#748198;margin-bottom:1px}
+.pg.cp-pdf-page .cp-pdf-sem-metrics b{display:block;font-size:8px;color:#243751;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.pg.cp-pdf-page .cp-pdf-moratorium{margin-top:10px;border:1px solid #dbe3ee;border-radius:8px;padding:9px;background:#f8fafd}
+.pg.cp-pdf-page .cp-pdf-moratorium h3{margin-bottom:7px}
+.pg.cp-pdf-page .cp-pdf-moratorium-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.pg.cp-pdf-page .cp-pdf-moratorium-grid small{display:block;font-size:6.8px;color:#748198}
+.pg.cp-pdf-page .cp-pdf-moratorium-grid b{display:block;font-size:8.5px;color:#243751;overflow-wrap:anywhere}
+.pg.cp-pdf-page .cp-pdf-note{font-size:7.5px;color:#748198;line-height:1.45;margin-top:8px}
+
+
+/* Interaction stability: prevent accidental animation/layout flicker in live comparison outputs. */
+#cp-summary,#cp-insights,#cp-main-chart,#cp-emi-chart,#cp-table,#cp-sem-table,#cp-emi-schedule{contain:layout paint}
+#cp-summary .cp-result,#cp-insights>*{animation:none!important;transition:none!important}
+#cp-main-chart svg,#cp-emi-chart svg{display:block;max-width:100%}
+/* Optional what-if controls: independent, reversible scenario overrides */
+.cp-whatif-section{padding:0;margin:0 0 16px;overflow:hidden;border:1px solid var(--line)}
+.cp-whatif-section>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;cursor:pointer}
+.cp-whatif-section>summary::-webkit-details-marker{display:none}
+.cp-whatif-section>summary>span{display:grid;gap:3px}
+.cp-whatif-section>summary b{font-size:13px;color:var(--ink)}
+.cp-whatif-section>summary small,.cp-whatif-section>summary em{font-size:10px;color:var(--mut);font-style:normal;font-weight:450}
+.cp-whatif-section>summary:after{content:'＋';font-size:17px;color:var(--acc);margin-left:auto}
+.cp-whatif-section[open]>summary:after{content:'−'}
+.cp-whatif-note{padding:0 16px 10px;color:var(--mut);font-size:11px;line-height:1.5}
+.cp-whatif-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 16px 16px}
+.cp-whatif-card{border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:13px;min-width:0}
+.cp-whatif-card h3{font-size:13px;margin:0 0 10px}
+.cp-whatif-control{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,.62fr);align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.cp-whatif-control:first-of-type{border-top:0}
+.cp-whatif-toggle{display:flex;align-items:flex-start;gap:8px;min-width:0;cursor:pointer}
+.cp-whatif-toggle input{margin:2px 0 0;accent-color:var(--acc)}
+.cp-whatif-toggle b{display:block;font-size:11px;color:var(--ink)}
+.cp-whatif-toggle small{display:block;margin-top:2px;font-size:9px;color:var(--mut);line-height:1.4}
+.cp-whatif-input label{display:block;font-size:9px;color:var(--mut);margin-bottom:4px}
+.cp-whatif-input input{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px 9px;background:var(--card);color:var(--ink);font:inherit;font-size:12px}
+.cp-whatif-input[hidden]{display:none!important}
+.cp-adjustments{display:flex;flex-wrap:wrap;gap:5px;margin:-2px 0 10px}
+.cp-adjustments span{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--bg2);padding:3px 7px;color:var(--mut);font-size:9px;font-weight:650}
+.cp-adjustments .cp-adjustment-active{background:color-mix(in srgb,var(--acc) 8%,var(--card));border-color:color-mix(in srgb,var(--acc) 30%,var(--line));color:var(--acc)}
+#cp-emi-schedule .cp-compare-table{min-width:1040px}
+#cp-emi-schedule .cp-compare-table th,#cp-emi-schedule .cp-compare-table td{font-size:9px;padding:6px 7px;white-space:nowrap}
+@media(max-width:760px){.cp-whatif-grid{grid-template-columns:1fr}.cp-whatif-section>summary{align-items:flex-start;flex-wrap:wrap}.cp-whatif-section>summary em{width:100%;padding-left:1px}.cp-whatif-control{grid-template-columns:minmax(0,1fr) minmax(112px,.6fr)}}
+/* Compact, balanced comparison PDF composition: overview + data + two charts share a page */
+.pg.cp-pdf-page{padding:9mm 11mm 8mm;font-size:9px;line-height:1.35}
+.pg.cp-pdf-page .ph{height:7mm;padding-bottom:2mm;font-size:7px}
+.pg.cp-pdf-page .pb{padding-top:4mm}
+.pg.cp-pdf-page .pf{height:7mm;padding-top:2mm;font-size:7px}
+.pg.cp-pdf-page .cp-pdf-cover{padding:12px 15px;margin:0 0 9px;border-radius:9px}
+.pg.cp-pdf-page .cp-pdf-cover h1{font-size:19px;margin-bottom:4px}
+.pg.cp-pdf-page .cp-pdf-cover p{font-size:8px;line-height:1.35}
+.pg.cp-pdf-page .cp-pdf-kicker{font-size:6.5px;margin-bottom:4px}
+.pg.cp-pdf-page .cp-pdf-plan-pair{margin-top:8px;gap:6px}
+.pg.cp-pdf-page .cp-pdf-plan{padding:6px 8px}
+.pg.cp-pdf-page .cp-pdf-plan b{font-size:9px}
+.pg.cp-pdf-page .cp-pdf-section{margin:0 0 8px}
+.pg.cp-pdf-page .cp-pdf-section-head{margin-bottom:5px}
+.pg.cp-pdf-page .cp-pdf-section-head h2{font-size:11px}
+.pg.cp-pdf-page .cp-pdf-section-head p{font-size:7px}
+.pg.cp-pdf-page .cp-pdf-measures{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.pg.cp-pdf-page .cp-pdf-measure{padding:6px 7px;border-radius:6px}
+.pg.cp-pdf-page .cp-pdf-measure>small{font-size:6px;margin-bottom:3px}
+.pg.cp-pdf-page .cp-pdf-values{gap:5px}
+.pg.cp-pdf-page .cp-pdf-values span{font-size:5.8px;margin-bottom:1px}
+.pg.cp-pdf-page .cp-pdf-values b{font-size:9px}
+.pg.cp-pdf-page .cp-pdf-callout{padding:5px 7px;margin-top:6px;font-size:7px}
+.pg.cp-pdf-page .cp-pdf-table{font-size:7px}
+.pg.cp-pdf-page .cp-pdf-table th{font-size:6px;padding:3px 5px}
+.pg.cp-pdf-page .cp-pdf-table td{font-size:6.8px;padding:3px 5px}
+.pg.cp-pdf-page .cp-pdf-chart-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:start}
+.pg.cp-pdf-page .cp-pdf-chart-card{padding:7px;border-radius:7px}
+.pg.cp-pdf-page .cp-pdf-chart-card h3{font-size:8px;margin-bottom:2px}
+.pg.cp-pdf-page .cp-pdf-chart-card p{font-size:6px;margin-bottom:3px}
+.pg.cp-pdf-page .cp-pdf-chart-card svg{width:100%;height:auto}
+.pg.cp-pdf-page .cp-pdf-sem-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.pg.cp-pdf-page .cp-pdf-sem-card{padding:6px;border-radius:6px}
+.pg.cp-pdf-page .cp-pdf-sem-head{padding-bottom:3px;margin-bottom:4px}
+.pg.cp-pdf-page .cp-pdf-sem-head b{font-size:7px}
+.pg.cp-pdf-page .cp-pdf-sem-head span{font-size:6px}
+.pg.cp-pdf-page .cp-pdf-sem-metrics{gap:3px 6px}
+.pg.cp-pdf-page .cp-pdf-sem-metrics small{font-size:5.5px}
+.pg.cp-pdf-page .cp-pdf-sem-metrics b{font-size:6.6px}
+.pg.cp-pdf-page .cp-pdf-moratorium{margin-top:6px;padding:6px}
+.pg.cp-pdf-page .cp-pdf-moratorium h3{font-size:8px;margin-bottom:4px}
+.pg.cp-pdf-page .cp-pdf-moratorium-grid{gap:4px}
+.pg.cp-pdf-page .cp-pdf-moratorium-grid small{font-size:5.5px}
+.pg.cp-pdf-page .cp-pdf-moratorium-grid b{font-size:6.8px}
+.pg.cp-pdf-page .cp-pdf-note{font-size:6.5px;margin-top:5px}
+.pg.cp-pdf-page .cp-pdf-table.cp-pdf-monthly th,.pg.cp-pdf-page .cp-pdf-table.cp-pdf-monthly td{font-size:5.8px;padding:2px 3px}
+.pg.cp-pdf-page .cp-pdf-page-title{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid #dbe3ee}
+.pg.cp-pdf-page .cp-pdf-page-title h2{margin:0;font-size:12px}
+.pg.cp-pdf-page .cp-pdf-page-title p{margin:0;font-size:7px;color:#748198}
+
+</style></head><body>
+<div class="app">
+<aside class="side" id="side">
+<div class="brand"><span class="logo">₹</span><span data-t>Residency Loan Planner</span></div>
+<div class="ws" data-t>MD/MS residency · India</div>
+<button class="nv on" data-tab="dash"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg><span data-t>Dashboard</span></button>
+<button class="nv" data-tab="plan"><svg viewBox="0 0 24 24"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span data-t>Plan</span></button>
+<button class="nv" data-tab="pay"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-t>Repayment</span></button>
+<button class="nv" data-tab="cmp"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span data-t>Compare</span></button>
+<button class="nv" data-tab="cp-plan"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><path d="M6 8h2M6 12h2M16 8h2M16 12h2"/></svg><span data-t>Compare plan</span></button>
+<button class="nv" data-tab="rep"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span data-t>Report</span></button>
+<div class="sidefoot" data-t>Estimates only. Works offline; nothing leaves your device.</div>
+</aside>
+<div class="main">
+<header class="top">
+<div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off" data-tp placeholder="Jump to a section or setting…"><div class="qr" id="qr" hidden></div></div>
+<span class="tsp"></span>
+<select id="lang" class="lang" aria-label="Language"><option value="en">English</option><option value="gu">ગુજરાતી</option><option value="hi">हिन्दी</option></select>
+<button class="tb" id="theme" aria-label="Theme">◐</button>
+<button class="tb" id="rst"><span class="tl" data-t>↺ Reset</span><span class="tl2">↺</span></button>
+<button class="tb pri" id="pdfq"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="tl">PDF</span></button>
+</header>
+<div class="content">
+
+<!-- ================= PAGE 1: DASHBOARD ================= -->
+<div class="panel" id="p-dash">
+<div class="ph0"><div><h1 class="pt"><span data-t>Dashboard</span><span class="pill b" data-t>Live estimate</span></h1><p class="ps" id="dsub"></p></div>
+<div class="pact"><button class="tb" id="goplan" data-t>Edit plan</button><button class="tb pri" id="gorep" data-t>Generate report</button></div></div>
+<div class="strip" id="strip"></div>
+<div class="ctl"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span data-t>EMI period</span><div class="seg" id="hy"></div></div><span id="hinfo"></span><label><span data-t>View</span>: <select id="vbase" class="vsel"><option value="net" data-t>After using my savings</option><option value="gross" data-t>Full loan outstanding</option></select></label></div>
+<div class="kcards" id="kcards"></div>
+<div class="mrow">
+<div class="panel2"><h2 data-t>Where the money goes</h2><p class="sub" data-t>Fees, savings, loan and interest</p><div id="pipe"></div></div>
+</div>
+<div id="attn"></div>
+<div class="panel2" style="margin-bottom:14px"><h2 data-t>Summary</h2><p class="story" id="story" style="margin:6px 0 0;color:var(--ink)"></p></div>
+<div class="g3"><div class="panel2"><h2 data-t>How each fee is funded</h2><div id="ch-fund"></div></div><div class="panel2"><h2 data-t>Interest each semester</h2><div id="ch-int"></div></div><div class="panel2"><h2 data-t>Cost of borrowing</h2><div id="ch-cost"></div></div></div>
+<section class="card"><h2 data-t>Semester schedule</h2><div class="tw" id="sched"></div></section>
+<details class="card how"><summary data-t>How these numbers are calculated</summary><ul>
+<li data-t>One semester = 6 months; monthly rate = yearly rate ÷ 12. Each semester's loan keeps its own rate, interest type and tenure.</li>
+<li data-t>Each month: stipend − expenses + other income is added to savings; interest on every loan is paid from savings first.</li>
+<li data-t>Simple interest is calculated on the original principal. Compound interest is calculated on the principal plus unpaid interest.</li>
+<li data-t>Each semester: a lump sum goes to the highest-rate loan; savings pay the fee, so you borrow only the rest; extra savings repay the highest-rate loan.</li>
+<li data-t>The moratorium follows the course. Stipend and savings pay interest first; unpaid interest is added to the loan and EMIs are charged on the total. This is how Indian banks (IBA model scheme) work.</li>
+<li data-t>EMI = P × r × (1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1) for each loan at its own rate; the total EMI is the sum.</li>
+<li data-t>Banks normally run one repayment schedule for all loans, so keep tenure "Same for every semester".</li></ul></details>
+</div>
+
+<!-- ================= PAGE 2: PLAN ================= -->
+<div class="panel" id="p-plan" hidden>
+<div class="ph0"><div><h1 class="pt" data-t>Plan</h1><p class="ps" data-t>Set your fees, income and interest. Everything updates instantly.</p></div></div>
+<section class="card" id="sec-basics"><h2 data-t>Basics</h2><p class="note" data-t>Applies to every semester. Semesters you have not edited follow these values.</p><div class="fg" id="gf"></div>
+<div class="chips"><label class="ck"><input type="checkbox" id="auto" data-o="g" data-k="auto"><span data-t>Auto-sync Basics to semesters</span></label><label class="ck"><input type="checkbox" id="ovw" data-o="g" data-k="ovw"><span data-t>Overwrite my manual edits</span></label><button class="btn" id="sync" data-t>⟳ Sync Basics → Semester plan</button></div>
+<button class="lnk" id="app" data-t>Apply to all semesters (clear my individual changes)</button></section>
+<section class="card" id="sec-sems"><h2 data-t>Semester-by-semester plan</h2><p class="note" data-t>Tap a semester to edit it. Required loan = fee − savings − other funds; type another amount to override it (↺ auto restores). ✎ = edited by hand. The last row is the moratorium period.</p><div id="sems"></div></section>
+</div>
+
+<!-- ================= PAGE 3: REPAYMENT ================= -->
+<div class="panel" id="p-pay" hidden>
+<div class="ph0"><div><h1 class="pt" data-t>Repayment</h1><p class="ps" data-t>See your EMI after residency and test lump-sum prepayments.</p></div></div>
+<section class="card" id="sec-repay"><h2 data-t>Repaying after residency</h2><div class="chips"><button class="btn" data-base="net" data-t>After using my savings</button><button class="btn" data-base="gross" data-t>Full loan outstanding</button></div><p class="note" id="ebase"></p>
+<div class="tiles" id="tiles"></div><div class="grid2"><div id="cf"></div><div class="tile" id="cres"></div></div><div class="tile" id="mix" style="margin:10px 0"></div>
+<div class="cc"><h3 data-t>Monthly EMI by repayment period</h3><div id="ch-emi"></div></div><h3 data-t>Your loans</h3><div class="tw" id="loans"></div></section>
+<section class="card" id="sec-t6"><h2 data-t>EMI amortisation schedule</h2><label class="sw"><input type="checkbox" id="t6on"><span data-t>Show month-by-month schedule (with lump-sum prepayments)</span></label>
+<div id="t6b" style="display:none"><p class="note" id="t6n"></p>
+<div class="fg"><div class="f"><label data-t>Repay all loans over</label><select id="t6ten"><option value="plan" data-t>Your plan (each loan on its own tenure)</option><option value="14" data-t>14 years</option><option value="10" data-t>10 years</option><option value="7" data-t>7 years</option><option value="5" data-t>5 years</option><option value="3" data-t>3 years</option><option value="cust" data-t>Custom tenure (see Repayment)</option></select></div>
+<div class="f"><label data-t>When I make a lump-sum payment</label><select id="t6mode"><option value="tenure" data-t>Keep the EMI, finish sooner</option><option value="emi" data-t>Keep the tenure, lower the EMI</option></select></div></div>
+<div class="fg"><div class="f"><label data-t>Lump sum paid with installment no.</label><input class="in" type="number" id="lm" inputmode="numeric" min="1" step="1" placeholder="24"></div><div class="f"><label data-t>Lump-sum amount (₹)</label><input class="in" type="number" id="la" inputmode="decimal" min="0" step="1000" placeholder="500000"></div></div>
+<button class="btn" id="lad" data-t>+ Add lump sum</button><div id="ll"></div><div id="t6s"></div>
+<div class="grid2"><div class="cc"><h3 data-t>Balance left each year</h3><div id="t6c1"></div></div><div class="cc"><h3 data-t>Interest vs principal each year</h3><div id="t6c2"></div></div></div>
+<div class="tw scr" id="t6t"></div></div></section>
+</div>
+
+<!-- ================= PAGE 4: COMPARE ================= -->
+<div class="panel cmp" id="p-cmp" hidden>
+<div class="ph0"><div><h1 class="pt" data-t>Compare</h1><p class="ps" data-t>Compare interest rate, repayment period, fee and more at a glance.</p></div></div>
+<section class="card"><h2 data-t>Compare scenarios side by side</h2><p class="note" data-t>Everything here re-runs your full plan (savings, moratorium, EMI) for each scenario. Patterns: blue solid = loan, red hatch = interest, green hatch = savings, amber dots = prepayment.</p>
+<div class="ci"><div class="f"><label data-t>EMI period used for rate and fee comparisons</label><select id="cmpT"><option value="3" data-t>3 years</option><option value="5" data-t>5 years</option><option value="7" data-t>7 years</option><option value="10" data-t>10 years</option><option value="14" data-t>14 years</option><option value="15" data-t>15 years</option></select></div></div></section>
+<section class="card" id="sec-rate"><h2 data-t>Interest rate</h2><div class="ci" id="cr-in"></div><button class="lnk" id="crst" data-t>↺ Use automatic rates</button><div class="grid2"><div class="cc"><h3 data-t>Total cost: loan + interest</h3><div id="cr1"></div></div><div class="cc"><h3 data-t>Monthly EMI</h3><div id="cr2"></div></div></div><div id="cr-b"></div></section>
+<section class="card" id="sec-period"><h2 data-t>Repayment period</h2><div class="ci"><div class="f"><label data-t>Most I can pay as EMI (₹ per month)</label><input type="number" id="cmpCap" inputmode="numeric" min="0" step="1000"></div></div><div class="grid2"><div class="cc"><h3 data-t>Monthly EMI vs your limit</h3><div id="ct1"></div></div><div class="cc"><h3 data-t>Total interest over the whole loan</h3><div id="ct2"></div></div></div><div id="ct-b"></div></section>
+<section class="card" id="sec-amt"><h2 data-t>Loan amount (fee per semester)</h2><div class="grid2"><div class="cc"><h3 data-t>Borrowed vs covered by savings</h3><div id="cp1"></div></div><div class="cc"><h3 data-t>Monthly EMI</h3><div id="cp2"></div></div></div><div id="cp-b"></div></section>
+<section class="card"><h2 data-t>Semester by semester</h2><div class="grid2"><div class="cc"><h3 data-t>How each fee is funded</h3><div id="cs1"></div></div><div class="cc"><h3 data-t>Interest each semester</h3><div id="cs2"></div></div></div></section>
+<section class="card" id="sec-type"><h2 data-t>Simple vs compound interest</h2><p class="note" id="tyn"></p><div class="cc"><h3 data-t>Extra loan when EMIs start, compared with the cheapest option</h3><div id="cy1"></div></div></section>
+</div>
+
+
+<!-- ================= FULL-ENGINE COMPARE PLAN ================= -->
+<div class="panel cmp" id="p-cp-plan" hidden>
+<div class="ph0 cp-hero"><div class="cp-hero-copy"><div class="cp-eyebrow">EDUCATION FINANCING · DECISION VIEW</div><h1 class="pt" data-t>Compare your options</h1><p class="ps" data-t>Put two colleges or loan structures side by side. Start with the key numbers, then open the details only when you need them.</p><div class="cp-steps" aria-label="Comparison workflow"><span><b>1</b> Set up plans</span><i></i><span><b>2</b> Review differences</span><i></i><span><b>3</b> Export report</span></div></div><div class="pact cp-actions"><button class="tb" id="cpReset" data-t>Reset</button><button class="tb" id="cpOpenEditor" data-t>✎ Edit plans</button><button class="tb pri" id="cpPdf" data-t>↓ Download PDF</button></div></div>
+<div class="cp-help card"><div class="cp-help-icon">↔</div><div><b data-t>Separate inputs. Same calculation method.</b><p class="note" data-t>Plan A and Plan B have independent fees, savings, income, loan terms, interest settings, moratorium and prepayments. Your main Plan is not changed.</p></div></div>
+<details class="card cp-whatif-section" id="cp-whatif-section"><summary><span><b data-t>Optional rate & tenure what-if controls</b><small data-t>Test a different annual rate or repayment tenure for either plan.</small></span><em>Temporary scenario · saved plan inputs stay unchanged</em></summary><div class="cp-whatif-note">Turn on only the adjustments you need. You can apply a rate change, a tenure change, or both — separately for Plan A and Plan B.</div><div class="cp-whatif-grid" id="cp-whatif-controls"></div></details>
+<section class="cp-plan-overview"><div class="cp-section-head"><div><div class="cp-eyebrow">01 · YOUR SCENARIOS</div><h2 data-t>Plan snapshot</h2><p class="note" data-t>Edit either plan to update the figures and comparisons below.</p></div></div><div class="cp-summary" id="cp-summary"></div></section>
+<div class="cp-insights" id="cp-insights" aria-live="polite"></div>
+<section class="card cp-chart-section"><div class="cp-section-head"><div><div class="cp-eyebrow">02 · VISUAL COMPARISON</div><h2 data-t>Two useful views</h2><p class="note" data-t>See how much you need to borrow and what repayment could look like.</p></div></div><div class="cp-chart-grid"><div class="cc"><h3 data-t>Borrowing at key stages</h3><div id="cp-main-chart"></div></div><div class="cc"><h3 data-t>Monthly EMI by repayment period</h3><div id="cp-emi-chart"></div></div></div><div hidden id="cp-prepay-chart"></div><div hidden id="cp-tenure-interest-chart"></div><div hidden id="cp-fee-chart"></div><div hidden id="cp-int-chart"></div><div hidden id="cp-balance-chart"></div><div hidden id="cp-stage-chart"></div></section>
+<section class="card cp-overview-table-section"><div class="cp-section-head"><div><div class="cp-eyebrow">03 · THE NUMBERS</div><h2 data-t>Financial comparison</h2><p class="note" data-t>Key measures in one table, with Plan A and Plan B shown together.</p></div></div><div class="tw" id="cp-table"></div></section>
+<details class="card cp-details-section"><summary><span data-t>Semester-by-semester breakdown</span><small data-t>Open to compare fees, funding, loan drawn and interest for each semester.</small></summary><div class="tw" id="cp-sem-table"></div></details>
+<details class="card cp-details-section"><summary><span data-t>Monthly EMI schedule · first instalment to final payment</span><small data-t>See the total EMI due each month, interest, principal and remaining balance for both plans.</small></summary><div class="tw" id="cp-emi-schedule"></div></details>
+<details class="card cp-details-section"><summary><span data-t>Calculation scope and assumptions</span><small data-t>Open for details about what is included and what is not modelled.</small></summary><p class="note cp-assumption" data-t>Calculation method: this comparison uses the same calculation engine as the main Plan tab. It includes semester-level fees, stipend, expenses, other income, carried savings, other funds, optional loan and savings overrides, course-period interest payments, simple or monthly compound interest, moratorium income and savings, interest capitalisation, each loan's rate and tenure, net or full outstanding EMI base, and optional monthly lump-sum prepayments. Estimates exclude lender fees, subsidies, floating-rate changes and tax benefits.</p></details>
+</div>
+<div class="cp-modal" id="cp-modal" hidden>
+ <div class="cp-dialog" role="dialog" aria-modal="true" aria-labelledby="cp-modal-title">
+  <div class="cp-modal-head"><div><h2 id="cp-modal-title" data-t>Edit comparison inputs</h2><p class="note" data-t>All calculation controls from the regular planner are available independently for Plan A and Plan B.</p></div><button class="tb" id="cpClose" aria-label="Close">✕</button></div>
+  <div class="cp-modal-tools cp-modal-toolbar"><div class="cp-editor-tabs" role="tablist" aria-label="Choose a plan to edit"><button type="button" class="btn on" data-cp-edit-tab="0" role="tab" aria-selected="true">Plan A</button><button type="button" class="btn" data-cp-edit-tab="1" role="tab" aria-selected="false">Plan B</button></div><div class="cp-modal-commands"><button class="btn" id="cpCopyAtoB" data-t>Copy Plan A to Plan B</button><button class="btn on" id="cpDone" data-t>Done editing</button></div></div>
+  <div id="cp-editors" class="cp-grid"></div>
+  <div class="cp-modal-foot"><span class="note" data-t>Changes recalculate the graphs and tables immediately. They do not alter your main Plan.</span><button class="tb pri" id="cpDone2" data-t>Close editor</button></div>
+ </div>
+</div>
+<div class="cp-export-modal" id="cp-export-modal" hidden>
+ <div class="cp-export-dialog" role="dialog" aria-modal="true" aria-labelledby="cp-export-title">
+  <div class="cp-modal-head"><div><div class="cp-eyebrow">PDF EXPORT</div><h2 id="cp-export-title">Choose your report</h2><p class="note">Your comparison download stays separate from the full planner report.</p></div><button class="tb" id="cpExportClose" aria-label="Close">✕</button></div>
+  <div class="cp-export-choices">
+   <section class="cp-export-choice cp-export-choice-primary"><div class="cp-export-choice-top"><span>COMPARISON ONLY</span><span class="cp-export-icon">↔</span></div><h3>Compare Plan PDF</h3><p>Download just this comparison: the key figures and two focused charts. No other planner tabs are included.</p><button class="tb pri" id="cpExportQuick">↓ Download comparison PDF</button></section>
+   <section class="cp-export-choice"><div class="cp-export-choice-top"><span>ALL PLANNER SECTIONS</span><span class="cp-export-icon">▤</span></div><h3>Full planner PDF</h3><p>Open the complete planner report with the main plan, scenario comparisons and report sections.</p><button class="tb" id="cpExportFull">Download full planner PDF</button></section>
+  </div>
+  <details class="cp-export-custom"><summary><span>Customize comparison PDF</span><small>Choose exactly which sections to include.</small></summary>
+   <div class="cp-export-options">
+    <label><input type="checkbox" id="cpExpSummary" checked><span><b>Comparison overview</b><small>Plan names and the key financial measures</small></span></label>
+    <label><input type="checkbox" id="cpExpCharts" checked><span><b>Key charts</b><small>Borrowing stages and monthly EMI by tenure</small></span></label>
+    <label><input type="checkbox" id="cpExpSemesters"><span><b>Semester comparison</b><small>Fees, funding, loan drawn and interest for each semester</small></span></label>
+    <label><input type="checkbox" id="cpExpDetailA"><span><b>Plan A detailed calculation</b><small>Semester-level calculations and moratorium summary</small></span></label>
+    <label><input type="checkbox" id="cpExpDetailB"><span><b>Plan B detailed calculation</b><small>Semester-level calculations and moratorium summary</small></span></label>
+    <label><input type="checkbox" id="cpExpEMI"><span><b>Monthly EMI schedule</b><small>Month-by-month EMI, interest, principal and closing balance; adds pages for long tenures</small></span></label>
+   </div>
+   <div class="cp-export-footer"><span class="note">Only Compare Plan content will be exported.</span><button class="tb pri" id="cpExportSelected">Download customised PDF</button></div>
+  </details>
+  <p class="cp-export-footnote">All figures are estimates based on the inputs currently saved in Compare Plan.</p>
+ </div>
+</div>
+
+<!-- ================= PAGE 5: REPORT ================= -->
+<div class="panel" id="p-rep" hidden>
+<div class="ph0"><div><h1 class="pt" data-t>Report</h1><p class="ps" data-t>A4 report you can edit, print or download as PDF.</p></div></div>
+<div class="rtool"><button class="btn" id="rEdit" data-t>✎ Edit</button><button class="btn" id="rPdf" data-t>⬇ Download PDF (A4)</button><button class="btn" id="rPrint" data-t>🖨 Print</button><button class="btn" id="rReb" data-t>↺ Rebuild</button>
+<label class="ck" style="margin:0"><input type="checkbox" id="rMo"><span data-t>Include month-by-month schedule</span></label></div>
+<p class="note rhint" id="rhint" style="display:none" data-t>Edit mode: click any text to change it. Use ▲ ▼ to move a section and ✕ to hide it. Hidden sections can be restored below.</p>
+<div id="rhid" class="chips"></div>
+<div id="rscale"><div id="rwrap"><div id="rpages"></div></div></div>
+</div>
+<footer data-t>Estimates only, not financial advice. Processing fees, interest concessions or subsidies, floating-rate changes, insurance and tax benefits (Section 80E) are not modelled; confirm with your lender. Works fully offline and nothing you type leaves your device. MIT licence.</footer>
+</div></div></div>
+<div id="toast"></div>
+<script>
+const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),rnd=(v,d)=>+v.toFixed(d);
+const LOC={en:'en-IN',gu:'gu-IN',hi:'hi-IN'};let LG='en';try{LG=localStorage.getItem('rlp-lang')||'en'}catch(e){}if(!LOC[LG])LG='en';
+const D={gu:{},hi:{}},MISS=[];
+const tr=s=>{if(LG==='en'||!s)return s;const v=D[LG][s];if(v===undefined){if(!MISS.includes(s))MISS.push(s);return s}return v};
+const tf=(s,...a)=>tr(s).replace(/\{(\d)\}/g,(_,i)=>a[+i]);
+const inr=v=>{const a=Math.round(Math.abs(v));let s=String(a);if(s.length>3)s=s.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+s.slice(-3);return(v<0&&a>0?'-':'')+'₹'+s};
+/* [UPDATE 1] tenure helpers: tenure is kept in (fractional) years, shown as years + months */
+const DG={n:6,fee:1100000,stipend:100000,exp:0,extra:0,rate:9.5,type:'s',ten:10,tm:0,open:0,fd:0,svc:1,mor:12,msvc:0,base:'net',cust:12,cm:0,tmode:'same',auto:1,ovw:0,t6on:0,t6:'plan',t6m:'tenure',cmpT:10,cap:null,rmo:0,hy:'plan'};
+let G={...DG,lumps:[],cmpR:[]},S=[],R,B;
+/* [UPDATE 3] moratorium row: same carry-forward / stipend fields as a semester (o = 'm') */
+const mkM=()=>({ed:{},o:0,carry:true,sav:null,stipend:0,exp:0,extra:0});let M=mkM();
+const SK=['fee','stipend','exp','extra','rate','type','ten','lump'],SKG=[...SK.slice(0,7),'tm'];
+// key:[step,min,max,decimals]
+const SP={n:[1,1,12,0],fee:[25e3,0,1e7,0],stipend:[5e3,0,1e6,0],exp:[2e3,0,1e6,0],extra:[5e3,0,1e6,0],rate:[.1,0,40,2],ten:[1,0,25,0],tm:[1,0,11,0],cm:[1,0,11,0],lump:[25e3,0,1e8,0],open:[25e3,0,1e8,0],fd:[.5,0,20,2],cust:[1,0,25,0],mor:[1,0,36,0],sav:[25e3,-1e8,1e8,0],oth:[25e3,0,1e8,0],loan:[25e3,0,1e8,0]};
+const mk=()=>{const s={ed:{},o:0,carry:true,sav:null,loan:null,oth:0};SK.forEach(k=>s[k]=k==='lump'?0:G[k]);s.tm=G.tm;return s};
+const resize=()=>{while(S.length<G.n)S.push(mk())},A=()=>S.slice(0,G.n);
+const cur=o=>o==='g'?G:o==='m'?M:S[+o];
+/* [CHANGE 1/2] 'sav' (carried-in savings) and 'loan' (required loan) are editable overrides: null = automatic */
+const NUL=['sav','loan'],NV={loan:i=>R.rows[i].fresh,sav:i=>i==='m'?R.mo.inn:R.rows[i].inn},TEN={ten:['ten','tm'],tm:['ten','tm'],cust:['cust','cm'],cm:['cust','cm']};
+/* [UPDATE 3] moratorium row shown below the last semester */
+function set(o,k,v,typing){
+ const t=cur(o),sp=SP[k];
+ if(v===null||typeof v==='boolean'){}else if(sp)v=rnd(clamp(v,sp[1],sp[2]),sp[3]);else if(k==='svc'||k==='msvc')v=+v;
+ t[k]=v;
+ /* [UPDATE 1] keep tenure valid: 1 month to 25 years */
+ if(TEN[k]){const[ky,km]=TEN[k];if(t[ky]*12+(t[km]||0)<1)t[km]=1;if(t[ky]>=25)t[km]=0}
+ if(o==='g'){
+  if(k==='n')resize();
+  /* [UPDATE 2] the interest type in Basics always applies to every semester (clears per-semester type edits) */
+  if(SKG.includes(k)&&(G.auto||k==='type'))S.forEach(s=>{if(!s.ed[k]||k==='type'){s[k]=v;delete s.ed[k]}});
+  if(G.auto&&['ten','tm','tmode','n'].includes(k))applyTen();
+  if(k==='n'||k==='tmode'||(SKG.includes(k)&&(G.auto||k==='type')))buildSems()
+ }else if(SKG.includes(k))t.ed[k]=1;
+ if(!typing){const el=document.querySelector(`input[data-o="${o}"][data-k="${k}"]`);if(el)el.value=v==null?'':v}
+ calc()}
+
+/* ===== [V7] labels and hints (translated at display time through tr) ===== */
+const L={n:'Course length (semesters)',fee:'Fee per semester (₹)',stipend:'Stipend per month (₹)',exp:'Living expenses per month (₹)',extra:'Other income per month (₹)',rate:'Loan interest (% per year)',type:'Interest type',ten:'Repayment tenure',lump:'Lump-sum repayment (₹)',open:'Savings you already have (₹)',fd:'Yield on your savings (% per year)',svc:'Interest during the course',mor:'Moratorium after the course (months)',msvc:'Interest during the moratorium',cust:'Custom tenure',tmode:'Tenure for later semesters',sav:'Savings carried in (₹)',oth:'Other funds for the fee (₹)',loan:'Required loan amount (₹)'};
+const H={n:'Usually 6 for MD/MS (3 years).',fee:'Charged every 6 months.',stipend:'Take-home amount; varies by state and year.',exp:'Rent, food, travel and other costs.',extra:'Moonlighting, family support (optional).',rate:"Rate on this semester's loan: bank or outside lender.",type:'Simple: interest is calculated on the original principal. Compound: unpaid interest is added to the balance and also earns interest.',ten:'Time to repay after the moratorium.',lump:'Extra money from outside your stipend. Cuts the highest-rate loan first.',open:'Money you can use for fees at the start.',fd:'Interest on money you keep saved. 0 = ignore.',svc:'Paying monthly keeps the loan from growing.',mor:'Repayment holiday after the course. Banks give 6–12 months; the IBA model gives 1 year.',msvc:'Moratorium stipend and savings pay interest first; the rest is added to the loan.',cust:'Any period from 1 month to 25 years.',tmode:'Banks run ONE repayment schedule for all loans, so keep "Same". Use the reducing option only if your lender fixes the end date from the first disbursement.',sav:'Previous semester leftover savings. Edit to add earnings or subtract expenses.',oth:"One-time money for this semester's fee (family, scholarship).",loan:'Fee − savings − other funds. Borrow more and the extra stays in savings.'};
+const fmtT=y=>{const m=Math.round(y*12),a=Math.floor(m/12),b=m%12;return(a?a+' '+tr('yr'):'')+(a&&b?' ':'')+(b?b+' '+tr('mo'):'')||'0'},custY=()=>G.cust+(G.cm||0)/12;
+
+/* ===== [V7] field builders (same behaviour as before, now translated) ===== */
+function fld(o,k,v){
+ const sel=(opts)=>`<div class="f"><label>${tr(L[k])}</label><select data-o="${o}" data-k="${k}">${opts.map(x=>`<option value="${x[0]}"${String(x[0])===String(v)?' selected':''}>${tr(x[1])}</option>`).join('')}</select><small>${tr(H[k])}</small></div>`;
+ if(k==='type')return sel([['s','Simple (original principal)'],['c','Compound (unpaid interest also accrues)']]);
+ if(k==='svc')return sel([[1,'Pay interest monthly from savings'],[0,'Pay nothing, interest builds up']]);
+ if(k==='msvc')return sel([[0,'Deduct from stipend/savings; add any unpaid interest to the loan'],[1,'I pay all the interest myself every month']]);
+ if(k==='tmode')return sel([['same','Same for every semester (usual for banks)'],['dec','Reduce by 6 months each semester']]);
+ if(k==='carry')return`<label class="ck"><input type="checkbox" data-o="${o}" data-k="carry"${v!==false?' checked':''}>${tr(o==='m'?"Carry forward the last semester's savings into the moratorium":"Carry forward the previous semester's savings into this semester")}</label>`;
+ if(k==='ten'||k==='cust'){const t=cur(o),km=TEN[k][1];const one=(kk,lab,val)=>`<div class="tc"><div class="r"><button class="st" data-o="${o}" data-k="${kk}" data-d="-1" aria-label="−">−</button><input type="number" inputmode="numeric" step="1" data-o="${o}" data-k="${kk}" value="${val}" aria-label="${tr(lab)}"><button class="st" data-o="${o}" data-k="${kk}" data-d="1" aria-label="+">+</button></div><small>${tr(lab)}</small></div>`;
+  return`<div class="f"><label>${tr(L[k])}</label><div class="tn">${one(k,'years',t[k])}${one(km,'months',t[km]||0)}</div><small>${tr(H[k])}</small></div>`}
+ const st=SP[k][0],nu=NUL.includes(k),lb=tr(k==='sav'&&o===0?'Opening savings you have (₹)':k==='sav'&&o==='m'?'Savings carried into the moratorium (₹)':L[k]);
+ return`<div class="f"><div class="lh"><label>${lb}</label>${nu?`<button class="lnk au" data-o="${o}" data-k="${k}" data-auto="1">${tr('↺ auto')}</button>`:''}</div><div class="r"><button class="st" data-o="${o}" data-k="${k}" data-d="-${st}" aria-label="−">−</button><input type="number" inputmode="decimal" step="any" data-o="${o}" data-k="${k}" value="${v==null?'':v}"><button class="st" data-o="${o}" data-k="${k}" data-d="${st}" aria-label="+">+</button></div><small${nu?` id="a_${o}_${k}"`:''}>${tr(H[k]||'')}</small></div>`}
+function buildG(){$('gf').innerHTML=['n','fee','stipend','exp','extra','rate','type','ten','tmode','open','fd','svc','mor','msvc'].map(k=>fld('g',k,G[k])).join('');$('cf').innerHTML=fld('g','cust',G.cust)}
+const moHTML=()=>`<details class="sem" data-i="m"${M.o?' open':''}><summary><b>${tr('Moratorium period')}</b><em>${tf('{0} months after the course',G.mor)}</em><span id="ssm"></span></summary><div class="fg fund">${fld('m','carry',M.carry)+fld('m','sav',M.sav)}</div><div class="fg">${fld('m','stipend',M.stipend)+fld('m','exp',M.exp)+fld('m','extra',M.extra)}</div><p class="note" style="padding:0 12px 10px">${tr('Stipend and savings here pay interest first; unpaid interest is added to the loan when EMIs start. Enter 0 if you get no stipend after the course. Length and handling are set in Basics.')} <button class="lnk" id="mcopy">${tr("Use last semester's stipend, expenses and income")}</button></p></details>`;
+function buildSems(){$('sems').innerHTML=A().map((s,i)=>`<details class="sem" data-i="${i}"${s.o?' open':''}><summary><b>${tr('Semester')} ${i+1}</b><em>M${i*6+1}–M${i*6+6}</em><span id="ss${i+1}"></span></summary><div class="fg fund">${(i>0?fld(i,'carry',s.carry):'')+fld(i,'sav',s.sav)+fld(i,'oth',s.oth)+fld(i,'loan',s.loan)}</div><div class="fg">${SK.map(k=>fld(i,k,s[k])).join('')}</div></details>`).join('')+moHTML()}
+
+/* ===== [V7-3] chart library: every series has its own pattern (solid / hatch / dots / cross-hatch / stripes) and line style ===== */
+let UID=0;
+const cf=v=>{const a=Math.abs(v);return(v<0?'-':'')+(a>=1e7?(a/1e7).toFixed(a>=1e8?0:2)+'Cr':a>=1e5?(a/1e5).toFixed(a>=1e6?0:1)+'L':a>=1e3?(a/1e3).toFixed(0)+'k':Math.round(a))};
+const nice=m=>{if(!(m>0))return 1;const p=Math.pow(10,Math.floor(Math.log10(m))),f=m/p;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p};
+const stc=i=>`var(--c${i+1})`;
+const PT=u=>`<defs><pattern id="a${u}1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--card)"/><rect width="2.6" height="6" fill="var(--c2)"/></pattern><pattern id="a${u}2" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="var(--card)"/><circle cx="3" cy="3" r="1.7" fill="var(--c3)"/></pattern><pattern id="a${u}3" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--card)"/><rect width="2" height="6" fill="var(--c4)"/><rect width="6" height="2" fill="var(--c4)"/></pattern><pattern id="a${u}4" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="var(--card)"/><rect width="2" height="5" fill="var(--c5)"/></pattern></defs>`;
+const fl=(u,i)=>i===0?'var(--c1)':`url(#a${u}${i})`;
+function lgd(u,items,W){let x=4,y=0,s='';items.forEach(it=>{const w=22+it.n.length*6.1;if(x+w>W-4&&x>4){x=4;y+=13}
+ s+=it.ln!==undefined?`<line x1="${x}" x2="${x+12}" y1="${y+6}" y2="${y+6}" stroke="${stc(it.i)}" stroke-width="2.2"${it.ln?` stroke-dasharray="${it.ln}"`:''}/>`:`<rect x="${x}" y="${y+1}" width="10" height="9" rx="1.5" fill="${fl(u,it.i)}" stroke="${stc(it.i)}"/>`;
+ s+=`<text x="${x+15}" y="${y+9.5}">${it.n}</text>`;x+=w});return{svg:s,h:y+14}}
+function grid(W,H,l,r,t,b,mx){let s='';for(let j=0;j<=4;j++){const y=t+(H-t-b)*(1-j/4);s+=`<line class="g" x1="${l}" x2="${W-r}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/><text x="${l-4}" y="${(y+3).toFixed(1)}" text-anchor="end">${cf(mx*j/4)}</text>`}return s}
+const MK=(k,x,y,c)=>k%3===0?`<circle cx="${x}" cy="${y}" r="3.3" fill="${c}"/>`:k%3===1?`<rect x="${x-3}" y="${y-3}" width="6" height="6" fill="${c}"/>`:`<path d="M${x} ${y-4}L${x+4} ${y}L${x} ${y+4}L${x-4} ${y}Z" fill="${c}"/>`;
+function lineC({labels,series,W=340,H=190}){
+ const u=++UID,l=38,r=10,b=22,lg=lgd(u,series.map((s,k)=>({n:s.n,i:s.i??k,ln:s.dash||''})),W),t=lg.h+6,n=labels.length;
+ const mx=nice(Math.max(1,...series.flatMap(s=>s.v.filter(v=>v!=null)))),x=i=>l+(n===1?(W-l-r)/2:i*(W-l-r)/(n-1)),y=v=>t+(H-t-b)*(1-v/mx);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img">${PT(u)}${lg.svg}${grid(W,H,l,r,t,b,mx)}`;
+ series.forEach((sr,k)=>{const ci=sr.i??k,pts=sr.v.map((v,i)=>v==null?null:[x(i),y(Math.max(0,v))]).filter(Boolean),P=pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  if(sr.area&&pts.length>1)s+=`<polygon points="${P} ${pts[pts.length-1][0].toFixed(1)},${y(0)} ${pts[0][0].toFixed(1)},${y(0)}" fill="${stc(ci)}" fill-opacity=".13"/>`;
+  s+=`<polyline fill="none" stroke="${stc(ci)}" stroke-width="2.2"${sr.dash?` stroke-dasharray="${sr.dash}"`:''} points="${P}"/>`;
+  if(n<=14)pts.forEach(p=>s+=MK(k,p[0].toFixed(1),p[1].toFixed(1),stc(ci)))});
+ const stp=Math.ceil(n/8);labels.forEach((q,i)=>{if((i%stp===0&&!(i===n-2&&n>2&&String(labels[n-1]).length>3))||i===n-1)s+=`<text x="${x(i).toFixed(1)}" y="${H-7}" text-anchor="${i===n-1&&n>2?'end':'middle'}">${q}</text>`});
+ return s+'</svg>'}
+function barC({cats,series,W=340,H=190,pat,cap,hi}){
+ const u=++UID,l=40,r=8,b=26,lg=series.length>1?lgd(u,series.map((s,k)=>({n:s.n,i:s.i??k})),W):{svg:'',h:4},t=lg.h+12,gb=series.length;
+ const mx=nice(Math.max(1,cap||0,...series.flatMap(s=>s.v))),slot=(W-l-r)/cats.length,bw=Math.min(30,(slot-6)/gb),y=v=>t+(H-t-b)*(1-v/mx);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img">${PT(u)}${lg.svg}${grid(W,H,l,r,t,b,mx)}`;
+ cats.forEach((c,ci)=>{series.forEach((sr,k)=>{const v=Math.max(0,sr.v[ci]||0),x=l+slot*ci+(slot-bw*gb)/2+bw*k,pi=pat&&gb===1?pat[ci]:(sr.i??k),h=(H-t-b)*v/mx;
+  s+=`<rect x="${x.toFixed(1)}" y="${y(v).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h,.5).toFixed(1)}" rx="2" fill="${fl(u,pi)}" stroke="${stc(pi)}"/><text x="${(x+bw/2).toFixed(1)}" y="${(y(v)-3).toFixed(1)}" text-anchor="middle" style="font-size:${slot<40?8:9}px">${cf(v)}</text>`});
+  s+=`<text x="${(l+slot*ci+slot/2).toFixed(1)}" y="${H-b+12}" text-anchor="middle">${c}</text>`;
+  if(hi===ci)s+=`<text x="${(l+slot*ci+slot/2).toFixed(1)}" y="${H-2}" text-anchor="middle" style="fill:var(--c3);font-size:12px">★</text>`});
+ if(cap)s+=`<line x1="${l}" x2="${W-r}" y1="${y(cap).toFixed(1)}" y2="${y(cap).toFixed(1)}" stroke="var(--c4)" stroke-dasharray="4 3" stroke-width="1.6"/><text x="${W-r}" y="${(y(cap)-3).toFixed(1)}" text-anchor="end" style="fill:var(--c4);font-weight:700">${tr('Limit')} ${cf(cap)}</text>`;
+ return s+'</svg>'}
+function stackC({cats,series,W=340,H=190}){
+ const u=++UID,l=40,r=8,b=22,lg=lgd(u,series.map((s,k)=>({n:s.n,i:s.i??k})),W),t=lg.h+12,tot=cats.map((_,i)=>series.reduce((a,s)=>a+Math.max(0,s.v[i]||0),0));
+ const mx=nice(Math.max(1,...tot)),slot=(W-l-r)/cats.length,bw=Math.min(34,slot-6),y=v=>t+(H-t-b)*(1-v/mx);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img">${PT(u)}${lg.svg}${grid(W,H,l,r,t,b,mx)}`;
+ cats.forEach((c,ci)=>{let acc=0;const x=l+slot*ci+(slot-bw)/2;series.forEach((sr,k)=>{const v=Math.max(0,sr.v[ci]||0);if(v<=0)return;const pi=sr.i??k;s+=`<rect x="${x.toFixed(1)}" y="${y(acc+v).toFixed(1)}" width="${bw.toFixed(1)}" height="${((H-t-b)*v/mx).toFixed(1)}" fill="${fl(u,pi)}" stroke="${stc(pi)}"/>`;acc+=v});
+  s+=`<text x="${(x+bw/2).toFixed(1)}" y="${(y(acc)-3).toFixed(1)}" text-anchor="middle" style="font-size:${slot<40?8:9}px">${cf(acc)}</text><text x="${(x+bw/2).toFixed(1)}" y="${H-7}" text-anchor="middle">${c}</text>`});
+ return s+'</svg>'}
+function donutC({parts,W=340,H=170,center}){
+ const u=++UID,cx=82,cy=H/2,R0=64,r0=38,tot=parts.reduce((a,p)=>a+Math.max(0,p.v),0)||1,P=(a,q)=>[cx+q*Math.cos(a),cy+q*Math.sin(a)].map(n=>n.toFixed(1)).join(' ');let a0=-Math.PI/2,s=`<svg viewBox="0 0 ${W} ${H}" role="img">${PT(u)}`;
+ parts.forEach(p=>{const fr=Math.max(0,p.v)/tot;if(fr<=0)return;const a1=a0+fr*2*Math.PI-(fr>.999?.001:0),g=fr>.5?1:0;s+=`<path d="M${P(a0,R0)} A${R0} ${R0} 0 ${g} 1 ${P(a1,R0)} L${P(a1,r0)} A${r0} ${r0} 0 ${g} 0 ${P(a0,r0)}Z" fill="${fl(u,p.i)}" stroke="${stc(p.i)}"/>`;a0=a1});
+ s+=`<text x="${cx}" y="${cy-1}" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--ink)">${center[0]}</text><text x="${cx}" y="${cy+11}" text-anchor="middle" style="font-size:8.5px">${center[1]}</text>`;
+ parts.forEach((p,k)=>{const y=24+k*31;s+=`<rect x="172" y="${y-9}" width="11" height="10" rx="1.5" fill="${fl(u,p.i)}" stroke="${stc(p.i)}"/><text x="189" y="${y}" style="fill:var(--ink)">${p.n}</text><text x="189" y="${y+11}">${inr(p.v)} · ${(Math.max(0,p.v)/tot*100).toFixed(0)}%</text>`});
+ return s+'</svg>'}
+function hbarC({items,W=340}){const u=++UID,mx=Math.max(1,...items.map(i=>i.v)),H=14+items.length*34;let s=`<svg viewBox="0 0 ${W} ${H}" role="img">${PT(u)}`;
+ items.forEach((it,k)=>{const y=8+k*34,w=Math.max(2,(W-110)*it.v/mx);s+=`<text x="2" y="${y+12}" style="fill:var(--ink)">${it.n}</text><rect x="104" y="${y}" width="${w.toFixed(1)}" height="18" rx="3" fill="${fl(u,it.i)}" stroke="${stc(it.i)}"/><text x="${(108+w).toFixed(1)}" y="${y+13}" style="fill:var(--ink)">${it.lab}</text>`});return s+'</svg>'}
+
+/* ===== [V7-1] shared views (one source of numbers for Planner, Compare and Report) ===== */
+const TB=(h,rows)=>`<table><thead><tr>${h.map(x=>`<th>${tr(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const costOf=(x,p)=>x.ti+x.macc+p.i,savedInt=()=>(B.ti+B.macc)-(R.ti+R.macc);
+const YS=[14,10,7,5,3];
+function heroItems(){const bT=bset(R),top=sum(bT,own),p=plan(bT,0);return[
+ ['Net debt at graduation',R.net,tf('Owed {0} minus savings {1}',inr(R.owed),inr(R.res)),'neg'],
+ ['Total loan borrowed',R.tl,tf('Savings cover {0}; interest saved {1}',inr(R.full-R.tl),inr(savedInt())),''],
+ ['Interest before EMIs',R.ti+R.macc,tf('Course {0} + moratorium {1}',inr(R.ti),inr(R.macc)),''],
+ ['Loan when EMIs start',top,G.msvc?tf('You pay {0} of moratorium interest yourself',inr(R.mp)):tf('{0} moratorium interest paid from stipend/savings; {1} added',inr(R.msp),inr(mint(R))),''],
+ ['Monthly EMI (your plan)',p.e,tf('Interest after EMIs start: {0}',inr(p.i)),'pos']]}
+const heroHtml=()=>heroItems().map(k=>`<div class="stat ${k[3]}"><span class="l">${tr(k[0])}</span><b>${inr(k[1])}</b><small>${k[2]}</small></div>`).join('');
+function story(){const bT=bset(R),p=plan(bT,10),top=sum(bT,own);return[
+ tf('Fees total {0}. Savings and other funds cover {1}, so you borrow {2}.',inr(R.full),inr(R.full-R.tl),inr(R.tl)),
+ tf('Interest of {0} accrues during the course ({1} paid from your stipend).',inr(R.ti),inr(R.tp)),
+ tf('At graduation you owe {0} and hold {1} in savings (net debt {2}).',inr(R.owed),inr(R.res),inr(R.net)),
+ top>0?tf('After the {0}-month moratorium EMIs are charged on {1}; over 10 years that is about {2} a month.',G.mor,inr(top),inr(p.e)):tr('No EMI is needed.')].join(' ')}
+function warnList(){const w=[];if(R.rows.some(r=>r.net<0))w.push(tr('Spending is higher than income in some semesters; the shortfall is added to your loan.'));
+ if(R.ti-R.tp>1)w.push(tf('{0} of interest was not paid from your stipend and is included in what you owe.',inr(R.ti-R.tp)));
+ if(R.msh>1)w.push(tf('Spending is higher than income during the moratorium; the {0} shortfall is added to your loan.',inr(R.msh)));
+ if(A().some(s=>s.ten+(s.tm||0)/12>15)||custY()>15)w.push(tr('Most banks allow at most 15 years of repayment after the moratorium.'));return w}
+const rt=(rate,c)=>`${rate}% ${tr(c?'compound':'simple')}`;
+const sched=()=>TB(['Semester','Fee','Prev sem savings','Carried in','Lump sum','Other funds','Paid from savings / funds','Required loan','Surplus prepaid','Interest accrued','Interest paid','Loan owed at end','Savings at end'],R.rows.map(r=>[tf('Sem {0} (M{1}–M{2})',r.k,r.k*6-5,r.k*6),inr(r.s.fee),inr(r.prev),(r.k>1&&r.s.carry===false?'✗ ':'')+inr(r.inn)+(r.s.sav!=null?' ✎':''),inr(r.lump),inr(r.oth),inr(r.used),inr(r.fresh)+(r.s.loan!=null?' ✎':''),inr(r.pre),inr(r.si),inr(r.sp),inr(r.owed),inr(r.res)]));
+const semR=()=>TB(['Semester','Fee','Net income / mo','Rate & type','Carried in','Other funds','Lump sum','Required loan','Interest accrued','Loan owed at end','Savings at end'],R.rows.map(r=>[r.k,inr(r.s.fee),inr(r.net),rt(r.rate,r.s.type==='c'),(r.k>1&&r.s.carry===false?'✗ ':'')+inr(r.inn),inr(r.oth),inr(r.lump),inr(r.fresh)+(r.s.loan!=null?' ✎':''),inr(r.si),inr(r.owed),inr(r.res)]));
+const morT=()=>TB(['Period','Savings carried in','Net income / mo','Interest accrued','Paid from stipend / savings','Added to the loan','Leftover savings applied to loan'],[[tf('{0} months after the course',G.mor),inr(R.mo.inn),inr(M.stipend-M.exp+M.extra),inr(R.macc),G.msvc?inr(R.mp)+' ('+tr('paid by you')+')':inr(R.msp),G.msvc?'₹0':inr(mint(R)),inr(R.mleft)]]);
+const loans=()=>{const bT=bset(R);return TB(['Loan','Borrowed','Rate & type','Owed at course end','EMI base (after moratorium)','Tenure','Monthly EMI'],R.T.map((t,i)=>[tf('Sem {0}',t.k)+(t.sf?' ('+tr('shortfall')+')':''),inr(t.b),rt(t.r,t.c),inr(own(t)),inr(own(bT[i])),fmtT(t.y),inr(emi(own(bT[i]),t.r,Math.round(12*t.y)).e)]))};
+const optRows=()=>{const bT=bset(R);return[...YS,custY(),0].map(y=>{const p=plan(bT,y);return[y===0?tr('Your plan'):fmtT(y)+' ('+Math.round(y*12)+tr('m')+')',inr(p.P),inr(p.e),inr(p.i),inr(p.t),inr(costOf(R,p))]})};
+const opts=()=>TB(['Repay all loans over','EMI charged on','Monthly EMI','Interest during repayment','Total paid in EMIs','Total interest, whole loan'],optRows());
+const tile=(h,p)=>`<div class="tile"><small>${h}</small><b>${inr(p.e)}${tr('/mo')}</b><small>${tr('Repayment interest')}: ${inr(p.i)}</small><small>${tr('Total')}: ${inr(p.t)}</small></div>`;
+const rowsSens=()=>[-1,0,1,2].map(d=>{const x=sim({dr:d}),p=plan(bset(x),10);return[(d>0?'+':'')+d+' '+tr('pt'),inr(x.owed),inr(x.net),inr(x.ti+x.macc),inr(p.e),inr(costOf(x,p))]});
+const sensT=()=>TB(['Rate change','Loan owed','Net debt','Interest before EMIs','EMI (10 yrs)','Total interest, whole loan'],rowsSens());
+const typeSims=()=>[['All simple',sim({type:'s'})],['All compound (monthly)',sim({type:'c'})],['Your current setting',R]];
+const tyT=()=>TB(['Interest type','Loan owed at course end','Interest before EMIs','Loan when EMIs start','EMI (10 yrs)'],typeSims().map(([n,x])=>[tr(n),inr(x.owed),inr(x.ti+x.macc),inr(sum(bset(x),own)),inr(plan(bset(x),10).e)]));
+const tyNote=()=>{const un=(R.ti-R.tp)+mint(R);return tr('Simple interest is calculated on the original principal. Compound interest is calculated on the principal plus unpaid interest.')+' '+(un<1?tr('No interest is left unpaid with these inputs, so both methods give the same result.'):tf('Unpaid interest: {0}. Compound interest also accrues on this amount.',inr(un)))};
+
+/* charts shared by Planner and Report */
+function chFund(rows=R.rows,W=340){return stackC({W,cats:rows.map(r=>'S'+r.k),series:[{n:tr('Savings / other funds'),v:rows.map(r=>r.used),i:1},{n:tr('Borrowed'),v:rows.map(r=>r.fresh),i:0},{n:tr('Prepaid to loans'),v:rows.map(r=>r.lump+r.pre),i:2}]})}
+function chEmi(W=340){const bT=bset(R),all=[...YS,custY()],es=all.map(y=>plan(bT,y).e);return barC({W,cats:all.map((y,i)=>i===all.length-1?fmtT(y):y+tr('y')),series:[{n:tr('Monthly EMI'),v:es}],pat:all.map((y,i)=>i===all.length-1?2:0)})}
+function chCost(){const bT=bset(R),p=plan(bT,0);return donutC({center:[inr(R.tl+R.ti+R.macc+p.i),tr('total cost')],parts:[{n:tr('Loan borrowed'),v:R.tl,i:0},{n:tr('Interest in the course'),v:R.ti,i:3},{n:tr('Moratorium interest'),v:R.macc,i:2},{n:tr('Interest after EMIs start'),v:p.i,i:4}]})}
+
+/* ===== [V7-1] Table 5 (EMI schedule) views ===== */
+const yearData=rows=>{const Y={};rows.forEach(r=>{const y=Math.ceil(r.m/12),o=Y[y]||(Y[y]={y,i:0,p:0,l:0,e:0,c:0});o.i+=r.i;o.p+=r.p;o.l+=r.lump;o.e+=r.e;o.c=r.close});return Object.values(Y)};
+const yearT=rows=>TB(['Year','EMIs paid','Interest','Principal','Lump sums','Closing balance'],yearData(rows).map(o=>[o.y,inr(o.e),inr(o.i),inr(o.p),inr(o.l),inr(o.c)]));
+const moTable=W=>TB(['Month','Opening balance','EMI paid','Interest (X)','Principal (Y)','Lump sum','Closing balance','Cum. interest','Cum. principal'],W.rows.map(r=>[r.m,inr(r.open),inr(r.e),inr(r.i),inr(r.p),r.lump?inr(r.lump):'–',inr(r.close),inr(r.ci),inr(r.cp)]));
+const st6=(h,b,s1,s2)=>`<div class="tile"><small>${h}</small><b>${b}</b><small>${s1}</small><small>${s2}</small></div>`;
+const t6sum=(W,Z)=>`<div class="tiles">${st6(tr('Without lump sums'),inr(Z.e0)+tr('/mo'),`${Z.n} ${tr('months')} (${(Z.n/12).toFixed(1)} ${tr('years')})`,tr('Total interest')+': '+inr(Z.ti))}${st6(tr('With lump sums'),inr(W.eNow)+tr('/mo'),`${W.n} ${tr('months')} (${(W.n/12).toFixed(1)} ${tr('years')})`,tr('Total interest')+': '+inr(W.ti))}${st6(tr('You save'),inr(Z.ti-W.ti),tf('{0} months shorter',Z.n-W.n),tr('EMI change')+': '+inr(W.eNow-Z.e0)+tr('/mo'))}</div>`;
+function chAm(W,Z){const yw=yearData(W.rows),yz=yearData(Z.rows),N=Math.max(yw.length,yz.length),pad=(a,o)=>Array.from({length:N+1},(_,i)=>i===0?o:(a[i-1]?a[i-1].c:0));
+ const ser=[{n:tr('With lump sums'),v:pad(yw,W.rows[0]?W.rows[0].open:0),area:1,i:0}];if(G.lumps.length)ser.push({n:tr('Without lump sums'),v:pad(yz,Z.rows[0]?Z.rows[0].open:0),dash:'5 4',i:3});
+ return lineC({labels:Array.from({length:N+1},(_,i)=>String(i)),series:ser})}
+const chPI=W=>{const y=yearData(W.rows);return stackC({cats:y.map(o=>String(o.y)),series:[{n:tr('Interest'),v:y.map(o=>o.i),i:3},{n:tr('Principal'),v:y.map(o=>o.p),i:0},{n:tr('Lump sums'),v:y.map(o=>o.l),i:2}]})};
+function t6render(){const bT=bset(R),y=t6y(),W=amort(bT,y,G.lumps,G.t6m),Z=amort(bT,y,[],G.t6m);
+ $('t6n').textContent=tf('Month 1 is the first EMI, after the {0}-month moratorium. Each EMI is split into interest (X) and principal (Y). Lump sums go to the highest-rate loan first. Applied: {1} of {2} entered.',G.mor,inr(W.applied),inr(W.asked));
+ $('ll').innerHTML=G.lumps.map((x,i)=>`<span class="lc">${tr('Month')} ${x.m}: ${inr(x.a)} <button data-lrm="${i}" aria-label="x">×</button></span>`).join('')||`<p class="note">${tr('No lump sums added yet.')}</p>`;
+ $('t6s').innerHTML=t6sum(W,Z);$('t6c1').innerHTML=chAm(W,Z);$('t6c2').innerHTML=chPI(W);$('t6t').innerHTML=moTable(W);return{W,Z}}
+
+/* ===== [V7] main render for the Planner tab ===== */
+let DV=0,TAB='dash';
+function calc(){
+ R=sim();B=sim({base:1});DV++;
+ renderDash();
+ R.rows.forEach(r=>{const e=$('ss'+r.k);if(e)e.textContent=tf('Borrow {0} @ {1}% {2}',inr(r.fresh),r.rate,tr(r.s.type==='c'?'comp.':'simple'))+(r.s.loan!=null||r.s.sav!=null||Object.keys(r.s.ed).length?' ✎':'')});
+ R.rows.forEach((r,i)=>NUL.forEach(k=>{const el=document.querySelector(`input[data-o="${i}"][data-k="${k}"]`);if(!el)return;const v=Math.round(k==='loan'?r.fresh:r.inn);if(document.activeElement!==el||el.value==='')el.value=v;el.classList.toggle('ov',r.s[k]!=null);
+  const a=$('a_'+i+'_'+k);if(a)a.textContent=k==='loan'?tr('Auto')+': '+inr(r.auto)+' '+tr('(fee − savings − other funds)')+(r.s.loan!=null?'. '+tr('You are overriding it.'):''):tr('Auto')+': '+inr(r.autoSav)+' '+(i===0?tr('(opening savings)'):tr('from the previous semester'))+(r.s.sav!=null?'. '+tr('You edited this.'):'')}));
+ {const el=document.querySelector('input[data-o="m"][data-k="sav"]');if(el){if(document.activeElement!==el||el.value==='')el.value=Math.round(R.mo.inn);el.classList.toggle('ov',M.sav!=null);const a=$('a_m_sav');if(a)a.textContent=tr('Auto')+': '+inr(R.mo.autoSav)+' '+tr('left after the last semester')+(M.carry===false?' ('+tr('not carried: it cuts the loan at graduation instead')+')':'')+(M.sav!=null?'. '+tr('You edited this.'):'')}
+  const e=$('ssm');if(e)e.textContent=G.msvc?tf('You pay {0}',inr(R.mp)):tf('{0} paid · {1} added',inr(R.msp),inr(mint(R)))}
+ $('auto').checked=!!G.auto;$('ovw').checked=!!G.ovw;
+ document.querySelectorAll('[data-base]').forEach(b=>b.classList.toggle('on',b.dataset.base===G.base));
+ const bT=bset(R),top=sum(bT,own),wr=top>0?sum(bT,t=>own(t)*t.r)/top:0;
+ $('ebase').textContent=tf('EMI is charged on {0} ({1}, plus interest added during the {2}-month moratorium). Average rate {3}%.',inr(top),tr(G.base==='net'?'after using your savings':'full loan outstanding'),G.mor,wr.toFixed(2));
+ $('tiles').innerHTML=YS.map(y=>tile(tf('All loans over {0} years ({1}m)',y,y*12),plan(bT,y))).join('');
+ $('cres').innerHTML=tile(tf('All loans over {0} ({1}m)',fmtT(custY()),Math.round(custY()*12)),plan(bT,custY()));
+ $('mix').innerHTML=tile(tr('Your plan: each loan on its own tenure (set in Plan)'),plan(bT,0));
+ $('ch-emi').innerHTML=chEmi();$('loans').innerHTML=loans();
+ $('t6on').checked=!!G.t6on;$('t6b').style.display=G.t6on?'block':'none';if(G.t6on){$('t6ten').value=G.t6;$('t6mode').value=G.t6m;t6render()}
+ if(TAB==='cmp')renderCmp();
+}
+
+/* ===== [V8] dashboard: KPI cards with sparklines, chip strip, EMI-period pills, money-flow bars, attention panel ===== */
+const IC={bank:'<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',wallet:'<path d="M3 7h15a3 3 0 013 3v7a3 3 0 01-3 3H6a3 3 0 01-3-3V7z"/><path d="M3 7l12-3v3M16 13.5h2"/>',pct:'<path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4M9 15h2"/>'};
+const KCOL={a:['linear-gradient(135deg,#34d399,#059669)','#10b981','#2563eb'],b:['linear-gradient(135deg,#38bdf8,#2563eb)','#2563eb','#10b981'],c:['linear-gradient(135deg,#fbbf24,#f97316)','#f97316','#8b5cf6'],d:['linear-gradient(135deg,#a78bfa,#7c3aed)','#8b5cf6','#ef4444']};
+const hyY=()=>G.hy==='plan'?0:G.hy==='cust'?custY():+G.hy;
+const cw=id=>{const e=$(id),w=e&&e.clientWidth;return w>200?Math.min(760,Math.round(w)):340};
+function spark(a,b){const W=200,H=46,line=(d,cls,dash)=>{const mx=Math.max(...d,1);return`<polyline fill="none" class="${cls}"${dash?` stroke-dasharray="${dash}"`:''} stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="${d.map((v,i)=>((d.length===1?W/2:i*W/(d.length-1)).toFixed(1))+','+(H-5-(H-10)*Math.max(0,v)/mx).toFixed(1)).join(' ')}"/>`};
+ return`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${line(a,'s1')}${b?line(b,'s2','4 3'):''}</svg>`}
+const KV=[];
+function countUp(el,to,i){const from=KV[i]==null?to:KV[i];KV[i]=to;
+ if(from===to||typeof requestAnimationFrame==='undefined'||(typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches)){el.textContent=inr(to);return}
+ const t0=performance.now(),step=t=>{const k=Math.min(1,(t-t0)/380),e=1-Math.pow(1-k,3);el.textContent=inr(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function renderDash(){
+ const bT=bset(R),top=sum(bT,own),hy=hyY(),p=plan(bT,hy),last=A()[G.n-1],wr=top>0?sum(bT,t=>own(t)*t.r)/top:0,net=last.stipend-last.exp+last.extra,hi=heroItems();
+ $('dsub').textContent=new Date().toLocaleDateString(LOC[LG],{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+tr('Here is your loan plan and what needs your attention today.');
+ $('strip').innerHTML=[['Total fees',inr(R.full)],['Loan when EMIs start',inr(top)],['Average rate',wr.toFixed(2)+'%'],['Course + moratorium',`${G.n*6} + ${G.mor} ${tr('mo')}`],['Net income / mo',inr(net)],['EMI ÷ stipend',last.stipend>0?(p.e/last.stipend*100).toFixed(0)+'%':'–']].map(c=>`<div class="sc"><span>${tr(c[0])}</span><b>${c[1]}</b></div>`).join('');
+ $('hy').innerHTML=[['plan',tr('Your plan')],['3','3Y'],['5','5Y'],['7','7Y'],['10','10Y'],['14','14Y'],['cust',tr('Custom')]].map(x=>`<button data-hy="${x[0]}"${G.hy===x[0]?' class="on"':''}>${x[1]}</button>`).join('');
+ $('hinfo').textContent=tf('Course {0} months · moratorium {1} months · EMI period {2}',G.n*6,G.mor,G.hy==='plan'?tr('Your plan'):fmtT(hy));
+ $('vbase').value=G.base;
+ const ys=YS.slice().reverse(),C=[
+  {c:'a',ic:'bank',l:'Net debt at graduation',v:R.net,a:R.rows.map(r=>r.owed),b:R.rows.map(r=>Math.max(0,r.res)),t:['Loan owed','Savings'],f:hi[0][2]},
+  {c:'b',ic:'wallet',l:'Total loan borrowed',v:R.tl,a:R.rows.map(r=>r.fresh),b:R.rows.map(r=>r.s.fee),t:['Borrowed','Fee'],f:hi[1][2]},
+  {c:'c',ic:'pct',l:'Interest before EMIs',v:R.ti+R.macc,a:R.rows.map(r=>r.si),b:R.rows.map(r=>r.sp),t:['Interest accrued','Interest paid'],f:hi[2][2]},
+  {c:'d',ic:'cal',l:'Monthly EMI',v:p.e,a:ys.map(y=>plan(bT,y).e),b:ys.map(y=>costOf(R,plan(bT,y))),t:['Monthly EMI','Total interest'],f:tf('Interest after EMIs start: {0}',inr(p.i))}];
+ $('kcards').innerHTML=C.map((k,i)=>{const g=KCOL[k.c];return`<div class="kc" style="--g:${g[0]};--k1:${g[1]};--k2:${g[2]}"><span class="ic"><svg viewBox="0 0 24 24">${IC[k.ic]}</svg></span><div class="kl">${tr(k.l)}</div><div class="kv" data-i="${i}">${inr(k.v)}</div><div class="sp">${spark(k.a,k.b)}</div><div class="sl"><i>${tr(k.t[0])}</i><i>${tr(k.t[1])}</i></div><div class="kf"><span class="pill"><span class="dot"></span>${tr('Live')}</span><span class="pill">${k.f}</span></div></div>`}).join('');
+ document.querySelectorAll('#kcards .kv').forEach(el=>countUp(el,C[+el.dataset.i].v,+el.dataset.i));
+ const P=[['Total fees',R.full,'#2563eb'],['Covered by savings',R.full-R.tl,'#10b981'],['Loan borrowed',R.tl,'#38bdf8'],['Interest in the course',R.ti,'#f97316'],['Moratorium interest',R.macc,'#8b5cf6'],['Interest after EMIs start',p.i,'#ec4899']],pm=Math.max(1,...P.map(x=>x[1]));
+ $('pipe').innerHTML=P.map(x=>`<div class="pbr" style="--cl:${x[2]}"><div class="pr"><span>${tr(x[0])}</span><b>${inr(x[1])}</b></div><div class="pbar"><i style="width:${Math.max(1,Math.round(100*Math.max(0,x[1])/pm))}%"></i></div></div>`).join('');
+ const w=warnList();$('attn').innerHTML=w.length?`<div class="attn warn"><span class="ai">⚠</span><div><b>${tr('Needs attention')}</b>${w.map(x=>`<div>${x}</div>`).join('')}</div></div>`:`<div class="attn ok"><span class="ai">✓</span><div><b>${tr('All clear: no warnings')}</b></div></div>`;
+ $('story').textContent=story();
+ $('ch-fund').innerHTML=chFund(R.rows,cw('ch-fund'));
+ $('ch-int').innerHTML=barC({W:cw('ch-int'),cats:R.rows.map(r=>'S'+r.k),series:[{n:tr('Interest accrued'),v:R.rows.map(r=>r.si),i:3},{n:tr('Paid from stipend/savings'),v:R.rows.map(r=>r.sp),i:0}]});
+ $('ch-cost').innerHTML=chCost();
+ $('sched').innerHTML=sched()+'<h3>'+tr('Moratorium period')+'</h3>'+morT()}
+
+/* ===== [V8] jump search (top bar) and theme switch ===== */
+const JUMPS=[['Dashboard','dash',''],['Basics','plan','sec-basics'],['Semester-by-semester plan','plan','sec-sems'],['Repaying after residency','pay','sec-repay'],['EMI amortisation schedule','pay','sec-t6'],['Compare scenarios side by side','cmp',''],['Compare plan','cp-plan',''],['Interest rate','cmp','sec-rate'],['Repayment period','cmp','sec-period'],['Loan amount (fee per semester)','cmp','sec-amt'],['Simple vs compound interest','cmp','sec-type'],['Report','rep',''],['⬇ Download PDF (A4)','pdf','']];
+function jumpSearch(v){const q=v.trim().toLowerCase(),r=$('qr'),m=JUMPS.map((j,i)=>[i,tr(j[0])]).filter(x=>!q||x[1].toLowerCase().includes(q)||JUMPS[x[0]][0].toLowerCase().includes(q)).slice(0,8);r.innerHTML=m.map(x=>`<button data-jump="${x[0]}">${x[1]}</button>`).join('');r.hidden=!m.length}
+function doJump(i){const j=JUMPS[i];$('qr').hidden=true;$('q').value='';if(j[1]==='pdf'){exportPDF();return}showTab(j[1]);if(j[2])setTimeout(()=>{const e=$(j[2]);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},60)}
+let TH='auto';try{TH=localStorage.getItem('rlp-theme')||'auto'}catch(e){}
+function applyTheme(){document.documentElement.setAttribute('data-theme',TH==='auto'?'':TH);const b=$('theme');if(b){b.innerHTML='<svg viewBox="0 0 24 24">'+{auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',dark:'<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>'}[TH]+'</svg>';b.title=TH}}
+/* ---------- Engine ---------- */
+const own=t=>t.p+t.a,sum=(T,f)=>T.reduce((a,t)=>a+f(t),0);
+function pay(T,x){let r=x;[...T].sort((a,b)=>b.r-a.r).forEach(t=>{let u=Math.min(r,t.a);t.a-=u;r-=u;u=Math.min(r,t.p);t.p-=u;r-=u});return x-r}
+/* [UPDATE 3] moratorium: each month stipend (+ carried savings) is deducted toward interest first;
+   the unpaid part accrues (simple or compound) and is added to the loan when EMIs start. svc=1: borrower pays all interest from own pocket. */
+function morat(T,mo,svc,c){let paid=0,spaid=0,acc=0,res=c.res0;const M=T.map(t=>({...t})),a0=sum(M,t=>t.a);
+ for(let m=0;m<mo;m++){let I=0;const it=M.map(t=>{const i=(t.c?t.p+t.a:t.p)*t.r/1200;I+=i;return i});acc+=I;
+  const cash=(res>0?res*(1+c.rf):res)+c.net;
+  if(svc){paid+=I;res=cash}
+  else{const pd=Math.min(I,Math.max(0,cash));M.forEach((t,j)=>t.a+=it[j]*(I>0?1-pd/I:0));res=cash-pd;spaid+=pd}}
+ const int=sum(M,t=>t.a)-a0;
+ let sh=0;if(res<0&&M.length){sh=-res;[...M].sort((a,b)=>b.r-a.r)[0].a+=sh;res=0}
+ return{M,paid,spaid,acc,int,res,sh}}
+function sim(o={}){
+ const dr=o.dr||0,T=[],rows=[],rf=G.fd/1200;let res=G.open,tl=0,ti=0,tp=0,full=0;
+ (o.fm?A().map(s=>({...s,fee:s.fee*o.fm,loan:null})):A()).forEach((s,k)=>{
+  const net=s.stipend-s.exp+s.extra,rate=o.rate!=null?o.rate:Math.max(0,s.rate+dr),prevEnd=res;let used=0,pre=0,lump=0,fresh=s.fee,auto=s.fee,inn=res,autoSav=(!o.base&&k>0&&s.carry===false)?0:prevEnd;
+  if(!o.base){
+   /* [CHANGE 1] carry-forward checkbox + editable carried-in savings */
+   if(k>0&&s.carry===false)res=0;
+   if(s.sav!=null)res=s.sav;
+   inn=res;lump=s.lump;res+=lump-pay(T,lump);
+   /* [CHANGE 2] required loan = fee - (savings + other funds); manual override supported */
+   const Av=res+(s.oth||0);let ar=Av,af=s.fee;if(ar<0){af-=ar;ar=0}const au=Math.min(s.fee,ar);af-=au;ar-=au;auto=af;
+   if(s.loan==null){fresh=af;used=au;res=ar;pre=pay(T,res);res-=pre}
+   else{fresh=s.loan;used=clamp(s.fee-fresh,0,Math.max(0,Av));res=Av+fresh-s.fee}
+  }else if(res<0){fresh-=res;res=0}
+  if(fresh>.005)T.push({k:k+1,p:fresh,a:0,r:rate,c:(o.type||s.type)==='c',y:s.ten+(s.tm||0)/12,b:fresh});
+  let si=0,sp=0;
+  for(let m=0;m<6;m++){let I=0;const it=T.map(t=>{const i=(t.c?t.p+t.a:t.p)*t.r/1200;I+=i;return i});
+   const cash=(res>0?res*(1+rf):res)+net,pd=G.svc?Math.min(I,Math.max(0,cash)):0;
+   T.forEach((t,j)=>t.a+=it[j]*(I>0?1-pd/I:0));res=cash-pd;si+=I;sp+=pd}
+  tl+=fresh;ti+=si;tp+=sp;full+=s.fee;
+  rows.push({k:k+1,s,net,rate,prev:prevEnd,inn,autoSav,lump,oth:s.oth||0,used,fresh,auto,pre,si,sp,owed:sum(T,own),res});
+ });
+ const ls=A()[G.n-1];
+ if(res<0){T.push({k:G.n,p:-res,a:0,r:o.rate!=null?o.rate:Math.max(0,ls.rate+dr),c:(o.type||ls.type)==='c',y:ls.ten+(ls.tm||0)/12,b:-res,sf:1});tl-=res;res=0}
+ /* [UPDATE 3] savings left after the last semester either flow into the moratorium (carry on) or cut the loan at graduation (carry off) */
+ const carried=M.carry!==false,minn=M.sav!=null?M.sav:(carried?res:0),cm={net:M.stipend-M.exp+M.extra,rf,res0:minn};
+ const gT=T.map(t=>({...t}));pay(gT,Math.max(0,res));
+ const nT=carried?T.map(t=>({...t})):gT;
+ const mg=morat(T,G.mor,G.msvc,cm),mn=morat(nT,G.mor,G.msvc,cm),bs=G.base==='net'?mn:mg;
+ pay(mn.M,Math.max(0,mn.res));
+ return{rows,T,nT,mT:mg.M,mnT:mn.M,mi:mg.int,mni:mn.int,mp:bs.paid,msp:bs.spaid,macc:bs.acc,msh:bs.sh,mleft:G.base==='net'?mn.res:0,mo:{inn:minn,autoSav:carried?res:0},res,tl,ti,tp,full,owed:sum(T,own),net:sum(gT,own)};
+}
+function emi(P,r,n){if(P<=0)return{e:0,t:0,i:0};const q=r/1200,e=q===0?P/n:P*(q*Math.pow(1+q,n))/(Math.pow(1+q,n)-1);return{e,t:e*n,i:Math.max(0,e*n-P)}}
+function plan(T,y){let e=0,t=0,P=0;T.forEach(x=>{const o=own(x);if(o>.5){const m=emi(o,x.r,Math.round(12*(y||x.y)));e+=m.e;t+=m.t;P+=o}});return{e,t,i:Math.max(0,t-P),P}}
+const bset=x=>G.base==='net'?x.mnT:x.mT,mint=x=>G.base==='net'?x.mni:x.mi;
+
+/* ===== [CHANGE 3] Table 6: EMI amortisation after the moratorium, with lump-sum prepayments =====
+   Each loan keeps its own rate and EMI. A lump sum paid with installment m is applied after that EMI,
+   to the highest-rate loan first. mode 'tenure' = keep EMI (loan ends sooner); 'emi' = keep tenure (EMI drops). */
+const t6y=()=>G.t6==='plan'?0:(G.t6==='cust'?custY():+G.t6);
+function amort(T,y,lumps,mode){
+ const Ls=T.filter(t=>own(t)>.5).map(t=>{const b=own(t),n=Math.round(12*(y||t.y));return{b,r:t.r,n,e:emi(b,t.r,n).e}});
+ const lm={};lumps.forEach(x=>{lm[x.m]=(lm[x.m]||0)+x.a});
+ const rows=[],asked=lumps.reduce((a,x)=>a+x.a,0);let ci=0,cp=0,open=sum(Ls,l=>l.b),e0=sum(Ls,l=>l.e),eNow=e0,applied=0;
+ for(let m=1;m<=720&&open>.5;m++){
+  let I=0,Pr=0,E=0;
+  Ls.forEach(l=>{if(l.b<=.005)return;const i=l.b*l.r/1200,p=(m>=l.n||l.e-i>=l.b)?l.b:l.e-i;I+=i;Pr+=p;E+=i+p;l.b-=p});
+  let lp=0;
+  if(lm[m]){let rest=lm[m];[...Ls].sort((a,b)=>b.r-a.r).forEach(l=>{const u=Math.min(rest,Math.max(0,l.b));l.b-=u;rest-=u;lp+=u;if(u>0&&mode==='emi'&&l.n>m&&l.b>.005)l.e=emi(l.b,l.r,l.n-m).e});applied+=lp;eNow=sum(Ls.filter(l=>l.b>.005),l=>l.e)}
+  const close=sum(Ls,l=>Math.max(0,l.b));ci+=I;cp+=Pr+lp;
+  rows.push({m,open,e:E,i:I,p:Pr,lump:lp,close,ci,cp});open=close}
+ return{rows,n:rows.length,e0,eNow,ti:ci,asked,applied}}
+function applyTen(){const base=G.ten*12+(G.tm||0);S.forEach((s,k)=>{if(s.ed.ten||s.ed.tm)return;const tot=G.tmode==='dec'?Math.max(6,base-6*k):base;s.ten=Math.floor(tot/12);s.tm=tot%12})}
+function putv(o,k){const el=document.querySelector(`input[data-o="${o}"][data-k="${k}"]`);if(el)el.value=cur(o)[k]}
+function setT(o,ky,km,tot){tot=clamp(Math.round(tot),1,300);set(o,ky,Math.floor(tot/12),1);set(o,km,tot%12,1);putv(o,ky);putv(o,km)}
+/* ===== helpers ===== */
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2800)}
+function syncNow(){S.forEach(s=>{SKG.forEach(k=>{if(G.ovw||!s.ed[k]){s[k]=G[k];delete s.ed[k]}});if(G.ovw){s.loan=null;s.sav=null;s.carry=true}});applyTen();buildSems();calc();toast(tr(G.ovw?'Synced: manual edits overwritten':'Synced: your manual edits were kept'))}
+function addLump(){const m=Math.round(+$('lm').value),a=Math.round(+$('la').value);if(!(m>=1)||!(a>0)){toast(tr('Enter an installment number (1 or more) and an amount'));return}G.lumps.push({m,a});G.lumps.sort((x,y)=>x.m-y.m);$('la').value='';calc()}
+const badge=(t,c='')=>`<span class="badge ${c}">${t}</span>`;
+
+/* ===== [V7-2] COMPARE TAB: every scenario re-runs the full plan (savings, moratorium, EMI) ===== */
+const TN=[3,5,7,10,14,15];
+function scen(o,Y){const x=sim(o),p=plan(bset(x),Y);return{x,p,emi:p.e,int:costOf(x,p),tl:x.tl,cov:x.full-x.tl}}
+function renderCmp(){
+ const Y=G.cmpT||10,auto=[G.rate-1,G.rate,G.rate+1,G.rate+2].map(v=>Math.max(0,rnd(v,2))),rates=auto.map((a,i)=>G.cmpR[i]!=null?G.cmpR[i]:a);
+ $('cmpT').value=String(Y);
+ const ci=$('cr-in');if(ci.dataset.lg!==LG){ci.dataset.lg=LG;ci.innerHTML=rates.map((_,i)=>`<div class="f"><label>${tr('Rate')} ${i+1} (%)</label><input type="number" step="0.1" min="0" data-cr="${i}"></div>`).join('')}
+ ci.querySelectorAll('input').forEach((el,i)=>{if(document.activeElement!==el)el.value=rates[i]});
+ /* A. interest rate */
+ const rs=rates.map(r=>scen({rate:r},Y)),dr=rates[3]-rates[0];
